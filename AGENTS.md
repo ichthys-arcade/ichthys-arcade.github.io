@@ -1,5 +1,5 @@
 # Ichthys
-- Verlinke nur echte, eigenständige Spiele. Pro Spiel in games.js einen Eintrag mit title und vollständiger HTTPS-url ergänzen. Reihenfolge entspricht der Anzeige.
+- Verlinke nur echte, eigenständige Spiele. Pro Spiel in games.js einen Eintrag mit title und vollständiger HTTPS-url ergänzen. Reihenfolge entspricht der Anzeige. Für die Spielkarte optional preview ergänzen, z. B. "./previews/name.webp" im Format 16:9. Nur eigene Bilder aus dem Galerieordner previews verwenden. Ohne Bild erscheint die Initiale. Beim ersten Spiel den Hinweis zur leeren Galerie im Datenschutz in beiden Sprachen anpassen.
 - Keine eingebetteten Spiele oder Trackingdienste. Relative Pfade beibehalten.
 - In index.html Version und datierten Verlauf aktualisieren. Made by LH (Eitoon) beibehalten.
 - Neue Offline-Dateien in sw.js aufnehmen. Mobile Ansicht, leere und gefüllte Galerie, Direktlinks, Dialoge und Offline-Start prüfen.
@@ -18,4 +18,4 @@ Die Galerie liegt auf https://ichthys-arcade.github.io/. Jedes Spiel bekommt ein
 ## Sprachen für Galerie und neue Webapps
 - Deutsch und Englisch für alle Oberflächentexte, Installationshinweise, Versionseinträge und rechtlichen Hinweise anbieten. Sprache aus den Browserpräferenzen ermitteln, bei fehlender Übereinstimmung Englisch verwenden.
 - Über 🌐 zwischen Automatisch, Deutsch und Englisch wechseln. Manuelle Auswahl nur lokal speichern. Automatisch entfernt die Auswahl.
-- Übersetzungen lokal und offline verfügbar halten. In der Galerie bei jeder Textänderung die deutschen Schlüssel und englischen Texte in i18n.js abgleichen. Auch bei deaktiviertem Speicher muss die Sprachwahl auf der aktuellen Seite funktionieren.
+- Übersetzungen lokal und offline verfügbar halten. In der Galerie bei jeder Textänderung für übersetzbare Texte stabile data-i-Kennungen in den HTML-Dateien setzen und die englischen Werte in i18n.js pflegen. Auch bei deaktiviertem Speicher muss die Sprachwahl auf der aktuellen Seite funktionieren.
