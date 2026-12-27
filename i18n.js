@@ -1,6 +1,8 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date163": "1.6.3 · 27 Dec 2026",
+  "pines": "Two small pines stand in front of the column bases.",
   "date162": "1.6.2 · 27 Dec 2026",
   "terrace": "The columns stand on stone terraces built into the hillside.",
   "date161": "1.6.1 · 27 Dec 2026",
