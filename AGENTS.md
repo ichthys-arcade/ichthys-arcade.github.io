@@ -14,3 +14,8 @@ Die Galerie liegt auf https://ichthys-arcade.github.io/. Jedes Spiel bekommt ein
 - Im Footer jeder App die zentrale Seite https://ichthys-arcade.github.io/datenschutz/ mit eigenen Links für Datenschutz und Impressum (#impressum) verlinken. Vor Veröffentlichung beide Ziele testen.
 - Vor jeder Funktionsänderung Datenflüsse, Empfänger, Speicherfristen, Rechtsgrundlage und mögliche Einwilligung prüfen. Besonderheiten je Spiel vor Freischaltung zentral dokumentieren. Einwilligungspflichtige Funktionen erst nach Zustimmung starten und Widerruf ermöglichen.
 - Kontaktangaben nur nach ausdrücklicher Freigabe öffentlich speichern. Keine Entwürfe mit Platzhaltern live stellen.
+
+## Sprachen für Galerie und neue Webapps
+- Deutsch und Englisch für alle Oberflächentexte, Installationshinweise, Versionseinträge und rechtlichen Hinweise anbieten. Sprache aus den Browserpräferenzen ermitteln, bei fehlender Übereinstimmung Englisch verwenden.
+- Über 🌐 zwischen Automatisch, Deutsch und Englisch wechseln. Manuelle Auswahl nur lokal speichern. Automatisch entfernt die Auswahl.
+- Übersetzungen lokal und offline verfügbar halten. In der Galerie bei jeder Textänderung die deutschen Schlüssel und englischen Texte in i18n.js abgleichen. Auch bei deaktiviertem Speicher muss die Sprachwahl auf der aktuellen Seite funktionieren.
