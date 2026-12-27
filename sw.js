@@ -3,13 +3,13 @@ const key = 'ichthys-' + home
 const paths = ['./','datenschutz/','games.js','i18n.js','app.webmanifest','icon.svg']
 const urls = paths.map(path => new URL(path, home).href)
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(key).then(cache => cache.addAll(urls)))
+  event.waitUntil(caches.open(key).then(cache => cache.addAll(urls.map(url => new Request(url, {cache:'reload'})))))
 })
 
 async function serve(request, url) {
   let response
   try {
-    response = await fetch(request)
+    response = await fetch(request, {cache:'no-cache'})
   } catch (error) {
     return (await caches.match(url,{cacheName:key}).catch(()=>null)) || Response.error()
   }
