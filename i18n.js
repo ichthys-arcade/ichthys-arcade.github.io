@@ -1,6 +1,8 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date161": "1.6.1 · 27 Dec 2026",
+  "columns": "The columns on both sides of the landscape are now clear of the foreground trees.",
   "title": "Ichthys · Game Gallery",
   "install": "↓ Install",
   "gallery": "Game Gallery",
