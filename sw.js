@@ -1,6 +1,6 @@
 const home = self.registration.scope
 const key = 'ichthys-' + home
-const paths = ['./','datenschutz/','games.js','i18n.js','app.webmanifest']
+const paths = ['./','datenschutz/','games.js','i18n.js','app.webmanifest','icon.svg']
 const urls = paths.map(path => new URL(path, home).href)
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(key).then(cache => cache.addAll(urls)))
@@ -33,6 +33,11 @@ self.addEventListener('fetch', event => {
   url.hash = ''
   if (url.href === home+'index.html' || url.href === home+'datenschutz/index.html') {
     url.pathname = url.pathname.slice(0,-10)
+  }
+  // Only gallery-owned thumbnails may be cached, never other games.
+  if (request.destination === 'image' && url.href.startsWith(home+'previews/')) {
+    event.respondWith(serve(request,request.url))
+    return
   }
   if (urls.includes(url.href)) event.respondWith(serve(request,url.href))
 })
