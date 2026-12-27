@@ -1,6 +1,6 @@
 const key='ichthys-'+self.registration.scope
 const home=self.registration.scope
-const urls=['./','./datenschutz/','games.js','app.webmanifest'].map(path=>new URL(path,home).href)
+const urls=['./','./datenschutz/','games.js','i18n.js','app.webmanifest'].map(path=>new URL(path,home).href)
 self.addEventListener('install',event=>event.waitUntil(caches.open(key).then(cache=>cache.addAll(urls))))
 self.addEventListener('fetch',event=>{
  const request=event.request
