@@ -1,0 +1,345 @@
+#seal {
+  position: absolute;
+  bottom: calc(6px + var(--safe-bottom));
+  left: calc(23px + env(safe-area-inset-left, 0px));
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #793837;
+  display: grid;
+  place-items: center;
+}
+#seal:before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: url(cross.svg) center/contain no-repeat;
+  mask: url(cross.svg) center/contain no-repeat;
+}
+#seal:active {
+  transform: scale(0.88);
+}
+body.crusade {
+  color: #f5e5c4;
+  background: radial-gradient(ellipse at top, #283443, #10151e 75%);
+  font-family: Georgia, serif;
+}
+.crusade h1 {
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: min(10.6cqw, 48px);
+  letter-spacing: -0.035em;
+  color: #ffda8b;
+  text-shadow: 0 3px #000;
+}
+.crusade h1:before,
+.crusade h1:after,
+.crusade i:before,
+.crusade i:after {
+  display: none;
+}
+.crusade :is(small, #seal, output) {
+  color: #e5c17e;
+}
+.crusade :is(nav button, button.picker, footer button, .score, dialog),
+.crusade :is(#options, #victory, #options button, #inspect) {
+  background: #222a36;
+  color: #faecd3;
+  border-color: #bb965c;
+  border-radius: 10px;
+  box-shadow: 0 3px #080c12;
+}
+.crusade nav button:not(.picker) {
+  border-radius: 50%;
+}
+.crusade :is(#start, #options button[aria-pressed='true'], #second, dialog form button) {
+  background: #e8bc65;
+  color: #251811;
+}
+.crusade main header .score.active,
+.crusade #victory #again {
+  background: #781f2a;
+  color: #fff4d8;
+}
+.crusade main header .score.active:last-child {
+  background: #745320;
+}
+.crusade section {
+  background: linear-gradient(130deg, #59606a, #303a48 55%, #414b56);
+  border-color: #c49b58;
+  box-shadow:
+    inset 0 3px #ffffff38,
+    0 6px #745633,
+    0 9px #080b11;
+}
+.crusade b {
+  background: #10151d;
+  border-color: #090d14;
+  box-shadow:
+    inset 0 5px #0005,
+    0 2px #ffffff25;
+}
+.crusade :is(i, b.red, b.yellow) {
+  background: #b52532 url(cross.svg) center/73% no-repeat;
+  border-color: #e4bb79;
+  box-shadow:
+    inset 0 3px #fff3,
+    inset 0 -4px #0003;
+}
+.crusade :is(i.yellow, b.yellow) {
+  background-color: #f6c349;
+  background-image: url(crescent.svg);
+  background-size: 80%;
+}
+.crusade :focus-visible {
+  outline-color: #fff1c8;
+}
+@media (max-height: 500px) {
+  .crusade h1 {
+    font-size: min(10.3cqw, 8dvh);
+  }
+}
+
+.crusade #victory {
+  overflow: visible;
+  border: 2px solid #d5ab61;
+}
+.crusade #winner {
+  color: #ffdc95;
+  font-family: Georgia, serif;
+}
+.crusade #champ {
+  transform: scale(1.9);
+}
+.crusade header .score {
+  gap: 4px;
+  padding-inline: 5px;
+}
+.crusade #choice {
+  gap: 7px;
+}
+.crusade #choice .picker {
+  min-width: 120px;
+  padding-inline: 10px;
+}
+@container (max-width:315px) {
+  .crusade #choice .picker {
+    min-width: 0;
+    font-size: 15px;
+  }
+}
+.crusade section b.win {
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 5px #090d14;
+}
+.crusade #victory #winner {
+  line-height: 1.1;
+  letter-spacing: 0;
+  font-size: clamp(21px, 5vw, 26px);
+  text-wrap: balance;
+}
+.crusade #victory #second {
+  background: #e8bc65;
+  color: #251811;
+}
+.crusade #options button:last-child {
+  background: transparent;
+  box-shadow: none;
+}
+
+.banner {
+  display: none;
+}
+.crusade #victory[open] .banner {
+  display: flex;
+  position: absolute;
+  top: 8%;
+  width: clamp(72px, 14vw, 144px);
+  aspect-ratio: 1.55;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 4px #0007);
+}
+.banner.left {
+  right: 103%;
+}
+.banner.right {
+  left: 103%;
+}
+.banner:before {
+  content: '';
+  position: absolute;
+  top: -12%;
+  height: 220%;
+  width: 5px;
+  background: linear-gradient(90deg, #95652b, #ffe5a0, #80511b);
+  border-radius: 4px;
+  z-index: 1;
+}
+.banner.left:before {
+  right: -2px;
+}
+.banner.right:before {
+  left: -2px;
+}
+/* Keep the fabric continuous, with the pole edge anchored. */
+.banner:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background:
+    linear-gradient(100deg, #0004 8%, #fff3 26%, #0004 48%, #fff2 70%, #0003) 0 center/155% 100%,
+    url(cross.svg) center/auto 68% no-repeat,
+    #b52532;
+  box-shadow: inset 0 0 0 2px #e8bc65;
+  clip-path: polygon(
+    0 6%,
+    17% 3%,
+    34% 1%,
+    51% 3%,
+    68% 7%,
+    85% 10%,
+    100% 11%,
+    100% 99%,
+    85% 98%,
+    68% 95%,
+    51% 91%,
+    34% 89%,
+    17% 91%,
+    0 94%
+  );
+}
+.banner.gold:after {
+  background-color: #f6c349;
+  background-image:
+    linear-gradient(100deg, #0004 8%, #fff3 26%, #0004 48%, #fff2 70%, #0003), url(crescent.svg);
+}
+.banner.left:after {
+  transform-origin: right center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banner:after {
+    animation: wave 1.7s ease-in-out infinite alternate;
+  }
+  .banner.left:after {
+    animation-delay: -0.65s;
+    animation-name: waveLeft;
+  }
+}
+@keyframes wave {
+  from {
+    transform: skewY(-3deg);
+    background-position:
+      0% center,
+      center;
+  }
+  to {
+    transform: skewY(4deg);
+    background-position:
+      100% center,
+      center;
+    clip-path: polygon(
+      0 6%,
+      17% 9%,
+      34% 11%,
+      51% 9%,
+      68% 5%,
+      85% 2%,
+      100% 1%,
+      100% 89%,
+      85% 90%,
+      68% 93%,
+      51% 97%,
+      34% 99%,
+      17% 97%,
+      0 94%
+    );
+  }
+}
+@keyframes waveLeft {
+  from {
+    transform: skewY(3deg);
+    background-position:
+      100% center,
+      center;
+  }
+  to {
+    transform: skewY(-4deg);
+    background-position:
+      0% center,
+      center;
+    clip-path: polygon(
+      0 11%,
+      17% 9%,
+      34% 4%,
+      51% 1%,
+      68% 2%,
+      85% 4%,
+      100% 6%,
+      100% 94%,
+      85% 92%,
+      68% 90%,
+      51% 89%,
+      34% 92%,
+      17% 97%,
+      0 99%
+    );
+  }
+}
+@media (max-width: 550px), (max-height: 380px) {
+  .crusade #victory[open] .banner {
+    width: min(17vw, 72px);
+    top: 9%;
+  }
+  .banner.left {
+    right: calc(50% + 45px);
+  }
+  .banner.right {
+    left: calc(50% + 45px);
+  }
+  .banner:before {
+    height: 138%;
+  }
+  .crusade #victory {
+    padding-top: 18px;
+  }
+}
+@media (max-height: 380px) {
+  .crusade #champ {
+    transform: scale(1.4);
+  }
+  .crusade #victory {
+    max-height: 94dvh;
+    overflow: auto;
+  }
+  .crusade #victory[open] .banner {
+    width: 53px;
+    top: 6%;
+  }
+}
+
+.crusade output {
+  text-wrap: balance;
+}
+@media (max-height: 380px) {
+  .crusade #victory #winner {
+    font-size: 19px;
+  }
+}
+@media (orientation: portrait) and (max-height: 800px) {
+  .crusade h1 {
+    font-size: min(10.6cqw, 33px);
+  }
+  .crusade output {
+    font-size: clamp(15px, 4.1vw, 18px);
+  }
+}
+@media (orientation: portrait) and (max-height: 635px) {
+  .crusade h1 {
+    font-size: 26px;
+  }
+}

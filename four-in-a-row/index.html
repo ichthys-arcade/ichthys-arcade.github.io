@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Four in a Row</title>
+    <link rel="apple-touch-icon" sizes="152x152" href="./icon-152.png" />
+    <link rel="apple-touch-icon" sizes="167x167" href="./icon-167.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" sizes="32x32" href="./icon-32.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Four in a Row" />
+    <meta name="theme-color" content="#fff9ec" />
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body>
+    <main>
+      <div class="title"><h1>Four in a Row</h1></div>
+      <nav>
+        <button id="sound" aria-label="Game sounds and music">
+          <svg
+            width="21"
+            height="21"
+            style="vertical-align: middle"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path id="waves" />
+          </svg></button
+        ><button class="picker" aria-haspopup="dialog"></button
+        ><select hidden aria-label="Game mode">
+          <option>2 Players</option>
+          <option>Vs Computer</option>
+          <option>Play online</option></select
+        ><button id="instructions" aria-label="How to play">?</button>
+      </nav>
+      <div id="choice">
+        <span id="starter-caption"></span> <button class="picker" aria-haspopup="dialog"></button
+        ><select hidden id="starter" aria-labelledby="starter-caption">
+          <option>Player 1</option>
+          <option>Player 2</option>
+        </select>
+        <button class="picker" hidden aria-haspopup="dialog"></button
+        ><select hidden id="difficulty" aria-label="Difficulty">
+          <option>Easy</option>
+          <option selected>Medium</option>
+          <option>Hard</option>
+        </select>
+      </div>
+      <header>
+        <div class="score"><i></i><span>Player 1</span><strong>0</strong></div>
+        <div class="score"><i class="yellow"></i><span>Player 2</span><strong>0</strong></div>
+      </header>
+      <section aria-label="Game board, columns read from bottom to top"></section>
+      <output aria-live="polite"></output>
+      <footer>
+        <button id="undo">↶ Undo</button><button id="react" hidden>React</button
+        ><button id="start">New game</button>
+      </footer>
+    </main>
+    <button id="seal" aria-label="Crusader theme" aria-pressed="false"></button
+    ><small>Made by LH (Eitoon) · <span id="version">v2.2.1</span></small>
+    <dialog id="help" aria-labelledby="help-title">
+      <h2 id="help-title">How to play</h2>
+      <p><a href="../datenschutz/">Privacy</a> · <a href="../datenschutz/#impressum">Legal notice</a></p>
+      <p id="release">Version 2.2.1 · <time datetime="2026-12-29">29 December 2026</time></p>
+      <p>
+        Tap any column to drop a disc. Connect four of your color across, down, or diagonally to
+        win.
+      </p>
+      <p>Take turns on one device or select Vs Computer. Changing modes resets the scores.</p>
+      <h3>Vs Computer</h3>
+      <p>
+        Tap Difficulty to change the bot’s next move without restarting. Easy plays casually, Medium
+        blocks immediate threats and Hard plans up to six moves ahead. All three work offline.
+      </p>
+      <h3>
+        Private online play <span class="beta"><span aria-hidden="true">β</span> Beta</span>
+      </h3>
+      <p>
+        Choose who starts, then select Play online. The host plays red and shares a private link or
+        QR code. Open it in Safari or Chrome and tap Join game. Keep both tabs open. The host can
+        switch themes until the guest joins. Both players tap Rematch to play again, alternating who
+        starts.
+      </p>
+      <p>
+        Invites expire after 15 minutes. After sharing, return to the game and keep both screens
+        awake. If the host replies but the connection fails, try Wi-Fi on one device and mobile data
+        on the other. Some networks block direct play. Local games still work offline.
+      </p>
+      <p>
+        Tap React to send an emoji or turn reactions off. Tap Match info to check round-trip time or
+        leave. If joining fails, both players can copy error details. Route types show which
+        connection options the browser found without revealing addresses.
+      </p>
+      <details id="history">
+        <summary>Version log</summary>
+        <h4>v2.2.1 · 29 December 2026</h4>
+        <p>Online play retries stalled connections. If joining fails, try the same invite
+          again or choose Host instead and send your friend a new link.</p>
+        <h4>v2.2.0 · 27 December 2026</h4>
+        <ul>
+          <li>Send optional emoji reactions in private games.</li>
+          <li>Check round-trip time and share more detailed connection errors.</li>
+        </ul>
+        <h4>v2.1.0 · 27 December 2026</h4>
+        <ul>
+          <li>Choose Easy, Medium or Hard in Vs Computer. Your device remembers the level.</li>
+        </ul>
+        <h4>v2.0.4 · 26 December 2026</h4>
+        <ul>
+          <li>Both players now see a note about network restrictions while connecting.</li>
+        </ul>
+        <h4>v2.0.3 · 26 December 2026</h4>
+        <ul>
+          <li>Marked online play as beta and clarified the F11 connection message.</li>
+        </ul>
+        <h4>v2.0.2 · 26 December 2026</h4>
+        <ul>
+          <li>
+            Copy a connection error code and troubleshooting details without sharing your invite.
+          </li>
+        </ul>
+        <h4>v2.0.1 · 26 December 2026</h4>
+        <ul>
+          <li>
+            More time for remote connections, a second address discovery service and clearer join
+            errors.
+          </li>
+        </ul>
+        <h4>v2.0.0 · 26 December 2026</h4>
+        <ul>
+          <li>Private online games with links, QR codes, shared themes and rematches.</li>
+        </ul>
+        <h4>v1.1.0 · 26 December 2026</h4>
+        <ul>
+          <li>Share the game link from Help.</li>
+          <li>Check this log for release notes.</li>
+        </ul>
+        <h4>v1.0.0 · 26 December 2026</h4>
+        <ul>
+          <li>Play a friend on one device or challenge the computer.</li>
+          <li>Choose who starts, undo moves and keep score across rounds.</li>
+          <li>Added victory celebrations, sound effects and a hidden theme.</li>
+          <li>Install the game and play offline, including music.</li>
+        </ul>
+      </details>
+      <h3>Install the game</h3>
+      <details name="install">
+        <summary>Android phones &amp; tablets (Pixel)</summary>
+        <ol>
+          <li>Open ichthys-arcade.github.io/four-in-a-row/ in <strong>Chrome</strong>.</li>
+          <li>
+            Tap <strong>⋮</strong> at the top right and choose <strong>Add to Home screen</strong>.
+          </li>
+          <li>
+            Choose <strong>Install</strong> and confirm. Some versions show
+            <strong>Install app</strong> directly in the menu.
+          </li>
+        </ol>
+      </details>
+      <details name="install">
+        <summary>iPhone &amp; iPad</summary>
+        <ol>
+          <li>Open ichthys-arcade.github.io/four-in-a-row/ in <strong>Safari</strong>.</li>
+          <li>
+            Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Scroll down if
+            needed.
+          </li>
+          <li>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+        </ol>
+      </details>
+      <details name="install">
+        <summary>Windows, Mac &amp; Chromebook</summary>
+        <p>
+          In Chrome or Edge, click the install icon in the address bar and confirm. In Safari on
+          macOS Sonoma or later, choose <strong>File → Add to Dock</strong>.
+        </p>
+      </details>
+      <h3>Play offline</h3>
+      <p>
+        Open the installed game while online. Tap <strong>?</strong> and wait for “Ready to play
+        offline” below.
+      </p>
+      <p id="offline" role="status">Preparing offline play…</p>
+      <form method="dialog">
+        <div id="share-status" role="status"></div>
+        <input id="share-link" aria-label="Game link" readonly hidden />
+        <div class="help-actions">
+          <button type="button" id="share">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2" />
+            </svg>
+            Share game
+          </button>
+          <button>Got it</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="options" aria-labelledby="question">
+      <h2 id="question"></h2>
+      <button></button><button></button><button></button><button>Cancel</button>
+    </dialog>
+    <dialog id="victory" aria-labelledby="winner">
+      <div id="rain" aria-hidden="true"></div>
+      <div class="banner left" aria-hidden="true"></div>
+      <div class="banner right" aria-hidden="true"></div>
+      <i id="champ" aria-hidden="true"></i>
+      <h2 id="winner"></h2>
+      <div id="rematch-title">Play again</div>
+      <div id="rematch" role="group" aria-labelledby="rematch-title">
+        <button id="again"></button><button id="second"></button>
+      </div>
+      <button id="inspect">View board</button>
+    </dialog>
+    <audio id="march" loop preload="none" src="march.mp3"></audio>
+    <dialog id="room" aria-labelledby="roomTitle">
+      <h2 id="roomTitle">Play online</h2>
+      <p id="health" hidden></p>
+      <button id="resume" hidden>Back to game</button>
+      <p id="roomStatus" role="status"></p>
+      <p id="connectionHint" hidden>
+        Some networks block direct connections, even when both players are online.
+      </p>
+      <div id="problem" hidden>
+        <strong id="problemCode" aria-live="polite"></strong>
+        <button id="retryJoin" hidden>Retry same invite</button>
+        <button id="hostInstead" hidden>Host instead</button>
+        <button id="copyProblem">Copy error details</button>
+        <textarea
+          id="problemText"
+          aria-label="Connection error details"
+          rows="4"
+          readonly
+          hidden
+        ></textarea>
+        <p>
+          Only you can see this until you share it. No names, IP addresses or invite links are
+          included.
+        </p>
+      </div>
+      <div id="setup">
+        <label
+          >Your name (optional)<input
+            maxlength="10"
+            id="nickname"
+            autocomplete="off"
+            placeholder="Player"
+        /></label>
+        <button id="create">Create private game</button>
+        <details id="joinBox">
+          <summary>Join with an invite link</summary>
+          <input
+            type="url"
+            aria-label="Invite link"
+            id="invite"
+            placeholder="Paste invite link"
+          /><button id="join">Join game</button>
+        </details>
+        <p>
+          Only play with people you trust. Direct connections can reveal your IP address to your
+          opponent. PeerJS, Google STUN and Cloudflare STUN help connect devices.
+        </p>
+      </div>
+      <div id="waiting" hidden>
+        <div id="qr"></div>
+        <button id="sendLink">Share invite</button>
+        <input readonly id="link" aria-label="Private invite link" hidden />
+        <button id="swap">Change theme</button>
+      </div>
+      <button id="exitRoom">Cancel</button>
+    </dialog>
+    <dialog id="reactions" aria-labelledby="reactTitle">
+      <h2 id="reactTitle">Quick reaction</h2>
+      <div id="emojiList">
+        <button aria-label="Thumbs up">👍</button><button aria-label="Laugh">😂</button
+        ><button aria-label="Surprised">😮</button><button aria-label="Handshake">🤝</button>
+      </div>
+      <label><input id="allowEmoji" type="checkbox" checked /> Allow reactions</label>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <div id="bubble" role="status" hidden></div>
+    <script src="game.js"></script>
+  </body>
+</html>
