@@ -1,6 +1,8 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date164": "1.6.4 · 29 Dec 2026",
+  "four": "Four in a Row is now playable in the Arcade.",
   "date163": "1.6.3 · 27 Dec 2026",
   "pines": "Two small pines stand in front of the column bases.",
   "date162": "1.6.2 · 27 Dec 2026",
@@ -26,7 +28,7 @@ const en = {
   "iphone": "On iPhone, open the gallery in Safari. Tap Share, then Add to Home Screen and Add.",
   "android": "On Android, use the install option in your browser menu.",
   "privacyTitle": "Privacy and legal notice · Ichthys Arcade",
-  "updated": "Last updated 27 December 2026",
+  "updated": "Last updated 29 December 2026",
   "scope": "This notice covers the game gallery at ichthys-arcade.github.io. For the identity and contact details of the operator and data controller, see the",
   "cookies": "You can use the gallery without an account. It sets no cookies of its own and uses no ads, analytics or tracking services. There is no automated decision-making or profiling.",
   "visit": "When you open the gallery",
@@ -39,7 +41,7 @@ const en = {
   "device": "What stays on your device",
   "clear": "To clear this data, open your browser’s site data settings and delete the entry for ichthys-arcade.github.io. This may also delete saved games on the same domain. To remove progress for just one game, use its own delete option.",
   "games": "Games and external links",
-  "links": "No games are linked yet. When you open an external link, your browser connects to the provider, whose privacy policy applies.",
+  "links": "Four in a Row runs on GitHub Pages. It stores sound, difficulty and reaction preferences locally and caches game files for offline play until you clear site data or the browser removes them. Online play uses PeerJS for signaling and Google and Cloudflare STUN servers to establish a direct connection. These services and the other player may see your IP address. Keep invite links private. Local play does not require these connections. When you open an external link, your browser connects to the provider, whose privacy policy applies.",
   "email": "When you email me",
   "correspondence": "I use your email address, message and any details you provide to respond to you. My legal basis is a legitimate interest in answering enquiries (Article 6(1)(f) GDPR). The email providers involved process your message for delivery. Once your enquiry is resolved, I delete the correspondence unless legal obligations or specific legal claims require longer retention.",
   "rights": "Your rights",
