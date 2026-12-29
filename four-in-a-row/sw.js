@@ -1,5 +1,5 @@
 // Increment on each change to the offline bundle.
-const version = 'four-offline-2.2.1-arcade'
+const version = 'four-offline-2.2.2-arcade'
 const files = [
   '/',
   '/game.js',
