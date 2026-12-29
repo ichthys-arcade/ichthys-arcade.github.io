@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<title>Four in a Row</title>
+<defs>
+<g id="r"><circle cy="9" r="96" fill="#284cba"/><circle r="96" fill="#171d39"/><circle r="85" fill="#d93645"/><ellipse cy="-7" rx="84" ry="78" fill="#ff605b"/><g transform="rotate(-12)"><path d="M-52 -44 Q-37 -65 -9 -68" fill="none" stroke="#fff1ce" stroke-width="9" stroke-linecap="round"/><ellipse cx="-29" cy="-13" rx="10" ry="16" fill="#171d39"/><ellipse cx="29" cy="-13" rx="10" ry="16" fill="#171d39"/><path d="M-25 16 Q0 52 25 16" fill="none" stroke="#171d39" stroke-width="12" stroke-linecap="round"/></g></g>
+<g id="y"><circle cy="9" r="96" fill="#284cba"/><circle r="96" fill="#171d39"/><circle r="85" fill="#ee9219"/><ellipse cy="-7" rx="84" ry="78" fill="#ffcf39"/><g transform="rotate(12)"><path d="M-52 -44 Q-37 -65 -9 -68" fill="none" stroke="#fff1ce" stroke-width="9" stroke-linecap="round"/><ellipse cx="-29" cy="-13" rx="10" ry="16" fill="#171d39"/><path d="M17 -8 Q28 -25 42 -10" fill="none" stroke="#171d39" stroke-width="11" stroke-linecap="round"/><path d="M-25 16 Q0 52 25 16" fill="none" stroke="#171d39" stroke-width="12" stroke-linecap="round"/></g></g>
+<g id="o"><circle cy="9" r="96" fill="#284cba"/><circle r="96" fill="#171d39"/><circle r="85" fill="#c8bed0"/><ellipse cy="7" rx="84" ry="78" fill="#fff9ec"/></g>
+<path id="spark" d="M0 -24 Q4 -4 20 0 Q4 4 0 24 Q-4 4 -20 0 Q-4 -4 0 -24Z" fill="#fff9da" stroke="#171d39" stroke-width="4"/>
+</defs>
+<rect width="960" height="540" fill="#4577f6"/>
+<g transform="translate(480 270) rotate(-7)">
+<rect x="-280" y="-77" width="560" height="154" rx="77" fill="#ffce35" stroke="#171d39" stroke-width="7"/>
+<use href="#o" transform="translate(-483 -276) scale(.62)"/>
+<use href="#o" transform="translate(-345 -276) scale(.62)"/>
+<use href="#o" transform="translate(-207 -276) scale(.62)"/>
+<use href="#o" transform="translate(-69 -276) scale(.62)"/>
+<use href="#o" transform="translate(69 -276) scale(.62)"/>
+<use href="#o" transform="translate(207 -276) scale(.62)"/>
+<use href="#o" transform="translate(345 -276) scale(.62)"/>
+<use href="#o" transform="translate(483 -276) scale(.62)"/>
+<use href="#o" transform="translate(-483 -138) scale(.62)"/>
+<use href="#o" transform="translate(-345 -138) scale(.62)"/>
+<use href="#y" transform="translate(-207 -138) scale(.62)"/>
+<use href="#o" transform="translate(-69 -138) scale(.62)"/>
+<use href="#o" transform="translate(69 -138) scale(.62)"/>
+<use href="#o" transform="translate(207 -138) scale(.62)"/>
+<use href="#y" transform="translate(345 -138) scale(.62)"/>
+<use href="#o" transform="translate(483 -138) scale(.62)"/>
+<use href="#o" transform="translate(-483 0) scale(.62)"/>
+<use href="#y" transform="translate(-345 0) scale(.62)"/>
+<use href="#r" transform="translate(-207 0) scale(.62)"/>
+<use href="#r" transform="translate(-69 0) scale(.62)"/>
+<use href="#r" transform="translate(69 0) scale(.62)"/>
+<use href="#r" transform="translate(207 0) scale(.62)"/>
+<use href="#y" transform="translate(345 0) scale(.62)"/>
+<use href="#o" transform="translate(483 0) scale(.62)"/>
+<use href="#y" transform="translate(-483 138) scale(.62)"/>
+<use href="#r" transform="translate(-345 138) scale(.62)"/>
+<use href="#y" transform="translate(-207 138) scale(.62)"/>
+<use href="#r" transform="translate(-69 138) scale(.62)"/>
+<use href="#y" transform="translate(69 138) scale(.62)"/>
+<use href="#y" transform="translate(207 138) scale(.62)"/>
+<use href="#r" transform="translate(345 138) scale(.62)"/>
+<use href="#o" transform="translate(483 138) scale(.62)"/>
+<use href="#r" transform="translate(-483 276) scale(.62)"/>
+<use href="#y" transform="translate(-345 276) scale(.62)"/>
+<use href="#y" transform="translate(-207 276) scale(.62)"/>
+<use href="#r" transform="translate(-69 276) scale(.62)"/>
+<use href="#r" transform="translate(69 276) scale(.62)"/>
+<use href="#y" transform="translate(207 276) scale(.62)"/>
+<use href="#r" transform="translate(345 276) scale(.62)"/>
+<use href="#y" transform="translate(483 276) scale(.62)"/>
+<use href="#spark" x="-262" y="-54"/><use href="#spark" x="253" y="62"/><use href="#spark" x="65" y="-74"/>
+</g></svg>
