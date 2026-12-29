@@ -1,6 +1,8 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date166": "1.6.6 · 29 Dec 2026",
+  "cardTitle": "Removed the arrow beside game titles.",
   "date165": "1.6.5 · 29 Dec 2026",
   "fourCover": "The Four in a Row card now shows a winning row of red discs.",
   "date164": "1.6.4 · 29 Dec 2026",
