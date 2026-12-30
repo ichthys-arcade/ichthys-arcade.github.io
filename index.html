@@ -40,14 +40,71 @@ nav a{border:1px solid #454764;border-radius:16px;overflow:hidden;background:#20
 .language:focus-within{outline:3px solid #ffdc91;outline-offset:3px}
 .language:hover,header button:hover{border-color:#ffda9d}
 .language svg{width:18px;height:18px;color:inherit}
+#shareArcade{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px}
+#shareDialog input{display:block;width:100%;border:1px solid #767895;background:#101225;color:#fff4d8;border-radius:10px;padding:12px 10px;font:16px system-ui}
+#shareDialog form{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#shareDialog .scroll{padding-bottom:18px}
+#shareDialog p{margin:10px 0 0}
+@media(max-width:520px){
+  #shareArcade{padding:0;width:44px}
+  #shareArcade span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  header{gap:6px}
+  .language{padding-inline:8px}
+}
+@media(max-width:390px){header>span{font-size:0;letter-spacing:0}header>span svg{width:42px}}
 </style>
-<header><span><svg width="48" height="32" viewBox="0 0 56 32"><path d="M51 3Q25 30 3 16Q25 -2 51 29" fill="none" stroke="currentColor" stroke-width="3"/></svg> ICHTHYS</span><button onclick="install.showModal()"><span data-i="install">↓ &nbsp; Als App</span></button></header>
+<header><span><svg width="48" height="32" viewBox="0 0 56 32"><path d="M51 3Q25 30 3 16Q25 -2 51 29" fill="none" stroke="currentColor" stroke-width="3"/></svg> ICHTHYS</span><button id="shareArcade" type="button"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2"/></svg><span data-i="share">Teilen</span></button><button onclick="install.showModal()"><span data-i="install">↓ &nbsp; Als App</span></button></header>
 <main><section><canvas aria-hidden="true"></canvas><small>✦ ΙΧΘΥΣ ✦</small><h1>ICHTHYS</h1></section>
 <h2><span data-i="gallery">Spielgalerie</span></h2><nav></nav>
 <aside><svg width="58" height="40" viewBox="0 0 29 20" fill="currentColor"><path fill-rule="evenodd" d="M4 2h21v3h2v5h2v8h-7v-2h-2v-2H9v2H7v2H0v-8h2V5h2zm2 2v3H4v5H2v4h4v-2h2v-2h13v2h2v2h4v-4h-2V7h-2V4z"/><path d="M8 5h2v2h2v2h-2v2H8V9H6V7h2zm9 3h2v2h-2zm3-3h2v2h-2z"/></svg><strong><span data-i="comingSoon">Das erste Spiel kommt bald</span></strong><span data-i="empty">Hier findest du künftig alle Spiele von Eitoon.</span></aside></main>
-<footer><span>Made by LH (Eitoon)</span><div><a href="./datenschutz/"><span data-i="privacy">Datenschutz</span></a><a href="./datenschutz/#impressum"><span data-i="legal">Impressum</span></a></div><button onclick="versions.showModal()">Version 1.6.6 ↗</button></footer>
-<dialog id="versions" aria-labelledby="versions-heading"><h2 id="versions-heading"><span data-i="history">Versionsverlauf</span></h2><div class="scroll" tabindex="0" autofocus><b><span data-i="date166">1.6.6 · 29.12.2026</span></b><p><span data-i="cardTitle">Der Pfeil neben den Spieltiteln wurde entfernt.</span></p><b><span data-i="date165">1.6.5 · 29.12.2026</span></b><p><span data-i="fourCover">Die Spielkarte von Four in a Row zeigt jetzt vier rote Steine in einer Reihe.</span></p><b><span data-i="date164">1.6.4 · 29.12.2026</span></b><p><span data-i="four">Four in a Row ist jetzt in der Arcade spielbar.</span></p><b><span data-i="date163">1.6.3 · 27.12.2026</span></b><p><span data-i="pines">Zwei kleine Kiefern ragen vor die Säulensockel.</span></p><b><span data-i="date162">1.6.2 · 27.12.2026</span></b><p><span data-i="terrace">Die Säulen stehen auf Steinterrassen, die in den Hang übergehen.</span></p><b><span data-i="date161">1.6.1 · 27.12.2026</span></b><p><span data-i="columns">Die Bäume verdecken die Säulen auf beiden Seiten des Titelbilds nicht mehr.</span></p><b><span data-i="date16">1.6 · 27.12.2026</span></b><p><span data-i="refresh">Kompaktere Navigation, Spielkarten mit Vorschau und zuverlässigerer Offline-Start.</span></p><b><span data-i="date15">1.5 · 27.12.2026</span></b><p><span data-i="language">Deutsch und Englisch mit automatischer Spracherkennung und gespeicherter Auswahl.</span></p><b><span data-i="date14">1.4 · 27.12.2026</span></b><p><span data-i="icons">Galerie und Datenschutzseite zeigen das Webapp-Symbol im Browser-Tab.</span></p><b><span data-i="date13">1.3 · 27.12.2026</span></b><p><span data-i="footer">Datenschutz und Impressum sind direkt über die Fußzeile erreichbar.</span></p><b><span data-i="date12">1.2 · 27.12.2026</span></b><p><span data-i="moved">Die Galerie ist jetzt unter ichthys-arcade.github.io erreichbar.</span></p><b><span data-i="date11">1.1 · 27.12.2026</span></b><p><span data-i="list">Separate Spieleliste und</span> <a style="font:inherit" href="https://github.com/ichthys-arcade/ichthys-arcade.github.io"><span data-i="source">Quellcode auf GitHub</span></a></p><b><span data-i="date10">1.0 · 27.12.2026</span></b><p><span data-i="launch">Die Spielgalerie startet mit Direktlinks und einem eigenen App-Symbol.</span></p></div><form method="dialog"><button><span data-i="close">Schließen</span></button></form></dialog>
+<footer><span>Made by LH (Eitoon)</span><div><a href="./datenschutz/"><span data-i="privacy">Datenschutz</span></a><a href="./datenschutz/#impressum"><span data-i="legal">Impressum</span></a></div><button onclick="versions.showModal()">Version 1.7 ↗</button></footer>
+<dialog id="shareDialog" aria-labelledby="shareTitle">
+  <h2 id="shareTitle" data-i="shareTitle">Arcade teilen</h2>
+  <div class="scroll">
+    <input id="arcadeURL" type="url" aria-label="URL" readonly value="https://ichthys-arcade.github.io/">
+    <div role="status">
+      <p id="copySuccess" data-i="copySuccess" hidden>Link kopiert!</p>
+      <p id="copyManual" data-i="copyManual" hidden>Kopiere den markierten Link über das Menü deines Geräts.</p>
+    </div>
+  </div>
+  <form method="dialog">
+    <button id="copyArcade" type="button" data-i="copyLink" autofocus>Link kopieren</button>
+    <button data-i="close">Schließen</button>
+  </form>
+</dialog>
+<dialog id="versions" aria-labelledby="versions-heading"><h2 id="versions-heading"><span data-i="history">Versionsverlauf</span></h2><div class="scroll" tabindex="0" autofocus><b><span data-i="date17">1.7 · 30.12.2026</span></b><p data-i="shareNote">Teile die Arcade direkt über dein Gerät oder kopiere den Link.</p><b><span data-i="date166">1.6.6 · 29.12.2026</span></b><p><span data-i="cardTitle">Der Pfeil neben den Spieltiteln wurde entfernt.</span></p><b><span data-i="date165">1.6.5 · 29.12.2026</span></b><p><span data-i="fourCover">Die Spielkarte von Four in a Row zeigt jetzt vier rote Steine in einer Reihe.</span></p><b><span data-i="date164">1.6.4 · 29.12.2026</span></b><p><span data-i="four">Four in a Row ist jetzt in der Arcade spielbar.</span></p><b><span data-i="date163">1.6.3 · 27.12.2026</span></b><p><span data-i="pines">Zwei kleine Kiefern ragen vor die Säulensockel.</span></p><b><span data-i="date162">1.6.2 · 27.12.2026</span></b><p><span data-i="terrace">Die Säulen stehen auf Steinterrassen, die in den Hang übergehen.</span></p><b><span data-i="date161">1.6.1 · 27.12.2026</span></b><p><span data-i="columns">Die Bäume verdecken die Säulen auf beiden Seiten des Titelbilds nicht mehr.</span></p><b><span data-i="date16">1.6 · 27.12.2026</span></b><p><span data-i="refresh">Kompaktere Navigation, Spielkarten mit Vorschau und zuverlässigerer Offline-Start.</span></p><b><span data-i="date15">1.5 · 27.12.2026</span></b><p><span data-i="language">Deutsch und Englisch mit automatischer Spracherkennung und gespeicherter Auswahl.</span></p><b><span data-i="date14">1.4 · 27.12.2026</span></b><p><span data-i="icons">Galerie und Datenschutzseite zeigen das Webapp-Symbol im Browser-Tab.</span></p><b><span data-i="date13">1.3 · 27.12.2026</span></b><p><span data-i="footer">Datenschutz und Impressum sind direkt über die Fußzeile erreichbar.</span></p><b><span data-i="date12">1.2 · 27.12.2026</span></b><p><span data-i="moved">Die Galerie ist jetzt unter ichthys-arcade.github.io erreichbar.</span></p><b><span data-i="date11">1.1 · 27.12.2026</span></b><p><span data-i="list">Separate Spieleliste und</span> <a style="font:inherit" href="https://github.com/ichthys-arcade/ichthys-arcade.github.io"><span data-i="source">Quellcode auf GitHub</span></a></p><b><span data-i="date10">1.0 · 27.12.2026</span></b><p><span data-i="launch">Die Spielgalerie startet mit Direktlinks und einem eigenen App-Symbol.</span></p></div><form method="dialog"><button><span data-i="close">Schließen</span></button></form></dialog>
 <dialog id="install" aria-labelledby="install-heading"><h2 id="install-heading"><span data-i="installTitle">Als App hinzufügen</span></h2><div class="scroll" tabindex="0" autofocus><p><span data-i="iphone">Öffne die Galerie auf dem iPhone in Safari. Tippe auf „Teilen“, dann auf „Zum Home-Bildschirm“ und „Hinzufügen“.</span></p><span data-i="android">Auf Android findest du die Installation im Browsermenü.</span></div><form method="dialog"><button><span data-i="close">Schließen</span></button></form></dialog>
+<script>
+const shareDialog = document.getElementById('shareDialog')
+const arcadeURL = document.getElementById('arcadeURL')
+const copied = document.getElementById('copySuccess')
+const manual = document.getElementById('copyManual')
+document.getElementById('shareArcade').addEventListener('click', async () => {
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: 'Ichthys Arcade', url: arcadeURL.value })
+      return
+    } catch (error) {
+      if (error.name === 'AbortError') return
+    }
+  }
+  copied.hidden = manual.hidden = true
+  shareDialog.showModal()
+})
+arcadeURL.addEventListener('click', () => arcadeURL.select())
+document.getElementById('copyArcade').addEventListener('click', async () => {
+  copied.hidden = manual.hidden = true
+  try {
+    await navigator.clipboard.writeText(arcadeURL.value)
+    copied.hidden = false
+  } catch {
+    arcadeURL.focus()
+    arcadeURL.select()
+    arcadeURL.setSelectionRange(0, arcadeURL.value.length)
+    manual.hidden = false
+  }
+})
+</script>
 <script src="games.js"></script>
 <script>
 function renderGames(entries) {
@@ -170,4 +227,4 @@ function landscape(){
 }
 new ResizeObserver(landscape).observe(c)
 if(location.protocol.startsWith('http')&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Offline',error))
-</script><script src="./i18n.js?v=1.6.6"></script></html>
+</script><script src="./i18n.js?v=1.7"></script></html>
