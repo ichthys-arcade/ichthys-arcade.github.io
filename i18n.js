@@ -1,6 +1,13 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date17": "1.7 · 30 Dec 2026",
+  "shareNote": "Share the arcade directly from your device or copy the link.",
+  "share": "Share",
+  "shareTitle": "Share the arcade",
+  "copyLink": "Copy link",
+  "copySuccess": "Link copied!",
+  "copyManual": "Use your device’s menu to copy the selected link.",
   "date166": "1.6.6 · 29 Dec 2026",
   "cardTitle": "Removed the arrow beside game titles.",
   "date165": "1.6.5 · 29 Dec 2026",
