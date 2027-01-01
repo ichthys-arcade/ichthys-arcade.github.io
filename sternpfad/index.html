@@ -23,9 +23,26 @@ dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091
 @media(max-width:1000px){main{grid-template-columns:1fr 270px;gap:14px}aside{padding:14px;gap:12px}.player svg{width:36px}}
 @media(max-width:850px){body{max-width:680px}main{display:block}aside{margin-top:12px}#players{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none}.player{padding:4px 9px;gap:6px;font-size:14px}.player b{font-size:20px}header{gap:6px;padding:12px 0}header img{width:39px}h1{font-size:28px}header small{font-size:8px;letter-spacing:1px}header button,select{padding:8px;font-size:14px}h2{font-size:22px}aside hr{display:none}aside{gap:9px}#moves button{padding:10px}footer{margin:15px 0}aside p{font-size:13px}}
 @media(max-width:550px){#board{aspect-ratio: .87;border-radius:18px}#board:before{inset:5.8% 7%}.cell{width:10%;font-size:4.7cqw}.taken.cell{font-size:3cqw}.stack{bottom:45%}.stack.many{bottom:33%}.player svg{width:31px}header img{display:none}aside{padding:10px}header button,select{padding:7px}header small{letter-spacing:.6px}}
+@media (orientation:landscape) and (min-width:851px) and (max-width:1440px) and (min-height:560px){
+ body{width:97%;display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
+ header{padding:10px 0 14px}
+ h1{font-size:34px}
+ main{grid-template-columns:minmax(0,1fr) clamp(252px,25vw,308px);gap:14px;min-height:460px}
+ #board{align-self:stretch;aspect-ratio:auto;container-type:size}
+ .cell{width:min(7.5cqw,11.4cqh);font-size:min(3cqw,4.6cqh)}
+ .taken.cell{font-size:min(2.2cqw,3.3cqh)}
+ aside{padding:14px;gap:12px;min-height:0}
+ aside h2{font-size:22px}
+ aside .flex{gap:4px}
+ .minor{padding:10px 7px}
+ #players{max-height:calc(100dvh - 380px);min-height:132px}
+ .player{padding:6px 10px}
+ .player svg{width:clamp(34px,5.5vh,48px)}
+ footer{margin:9px 0 12px}
+}
 </style>
 <header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
-<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.0.0</button></footer><dialog id="modal"></dialog>
+<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.0.1</button></footer><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='ichthys.sternpfad.',colors=['#ff756b','#56dacf','#ffc452','#bd93ff','#8dce59','#6cb5ff','#ff93cd','#ff9849','#fff1d4','#94a1bf','#cced66','#df617c']
 const fresh=()=>[0,1,2,3].map(i=>({i,n:'',s:0}))
@@ -104,7 +121,7 @@ function confirmReset(all){
  $('yes').onclick=()=>{if(all){team=fresh();mode='';save('lang','');save('team','')}else{team.forEach(p=>p.s=0);save('team',JSON.stringify(team))}active=0;historyList=[];modal.close();draw()}
 }
 function help(){
- openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
+ openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
 }
 $('info').onclick=help;$('reset').onclick=()=>confirmReset(false);mobile.onchange=track;draw()
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
