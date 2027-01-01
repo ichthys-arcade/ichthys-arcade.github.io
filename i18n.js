@@ -1,6 +1,8 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date192":"1.9.2 · 1 Jan 2027",
+  "sharpHero":"The landscape now renders at a resolution suited to your display.",
   "date191":"1.9.1 · 1 Jan 2027",
   "cafeNote":"Küchenzauber now has 15 recipes and saves your Survival high score locally.",
   "date19":"1.9 · 1 Jan 2027",
