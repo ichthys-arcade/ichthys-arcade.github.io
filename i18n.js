@@ -1,9 +1,11 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date191":"1.9.1 · 1 Jan 2027",
+  "cafeNote":"Küchenzauber now has 15 recipes and saves your Survival high score locally.",
   "date19":"1.9 · 1 Jan 2027",
   "kzNote":"Collect ingredients for eleven recipes and unlock animated stickers in Küchenzauber.",
-  "kzData":"Küchenzauber runs on GitHub Pages. Stickers, badges, language and sound settings stay on your device until you delete them under Info & settings or your browser clears them. Offline files remain until updated or removed by your browser. Sharing a duel sends the round seed and score in the URL fragment to your chosen app or recipient. This fragment is not sent to GitHub. No account or game server is required.",
+  "kzData":"Küchenzauber runs on GitHub Pages. Stickers, badges, survival high score, language and sound settings stay on your device until you delete them under Info & settings or your browser clears them. Offline files remain until updated or removed by your browser. Sharing a duel sends the round seed and score in the URL fragment to your chosen app or recipient. This fragment is not sent to GitHub. No account or game server is required.",
   "date18":"1.8 · 1 Jan 2027",
   "starNote":"Sternpfad adds a digital scoreboard to your Dixit cards.",
   "starData":"Sternpfad runs on GitHub Pages. Names, pieces, scores and language stay on your device until you erase them in Help or your browser removes them. Offline files remain until you or the browser clear site data. Game data is never sent to other players or servers.",

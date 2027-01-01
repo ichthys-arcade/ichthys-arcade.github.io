@@ -1,6 +1,7 @@
 'use strict';
 
 const ITEMS={
+ toastbread:{name:translate('Toastbrot')},ham:{name:translate('Schinken')},coffee:{name:translate('Kaffee')},mascarpone:{name:'Mascarpone'},ladyfingers:{name:translate('Biskotten')},cocoa:{name:translate('Kakao')},apple:{name:translate('Apfel')},cinnamon:{name:translate('Zimt')},
  chives:{name:translate('Schnittlauch')},egg:{name:translate('Ei')},butter:{name:'Butter'},milk:{name:translate('Milch')},sugar:{name:translate('Zucker')},bread:{name:'Baguette'},pasta:{name:translate('Nudeln')},bacon:{name:translate('Speck')},pepper:{name:translate('Pfeffer')},meat:{name:translate('Faschiertes')},garlic:{name:translate('Knoblauch')},yeast:{name:translate('Hefe')},ketchup:{name:'Ketchup'},
  walnut:{name:translate('Walnuss')},lemon:{name:translate('Zitrone')},jam:{name:translate('Marmelade')},orange:{name:'Orange'},vanilla:{name:translate('Vanille')},peanut:{name:translate('Erdnuss')},chocolate:{name:translate('Schokolade')},
  flour:{name:translate('Mehl')},mushroom:{name:translate('Pilz')},broccoli:{name:translate('Brokkoli')},
@@ -20,7 +21,10 @@ const COOKBOOK=[
  {id:'waffles',title:translate('Belgische Waffeln'),reward:translate('Belgische Waffeln'),color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter', 'sugar', 'yeast', 'vanilla']},
  {id:'fondue',title:translate('Käsefondue'),reward:translate('Käsefondue'),color:'#ffe6b9',needs:['cheese', 'bread', 'garlic']},
  {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']},
- {id:'schlipfkrapfen',title:'Schlipfkrapfen',reward:'Schlipfkrapfen',color:'#e4efc6',needs:['onion','potato','curd','flour','chives']}
+ {id:'schlipfkrapfen',title:'Schlipfkrapfen',reward:'Schlipfkrapfen',color:'#e4efc6',needs:['onion','potato','curd','flour','chives']},
+ {id:'toast',title:translate('Käse-Schinken-Toast'),reward:translate('Käse-Schinken-Toast'),color:'#ffdf9e',needs:['toastbread','cheese','ham']},
+ {id:'tiramisu',title:'Tiramisu',reward:'Tiramisu',color:'#ecd1bb',needs:['ladyfingers','coffee','mascarpone','egg','sugar','cocoa']},
+ {id:'applecake',title:translate('Apfelkuchen'),reward:translate('Apfelkuchen'),color:'#ffdac0',needs:['apple','flour','butter','egg','sugar','cinnamon','lemon']}
 ];
 function difficulty(n){
  if(!Number.isInteger(n)||n<3||n>9)throw new RangeError('Rezepte brauchen 3 bis 9 Zutaten')
@@ -218,7 +222,8 @@ function collect(i,slot){
   setStatus(item.name+translate(' für ')+target.title+'!')
   if(found[slot].size===target.needs.length){
    served++;streak++
-   unlock(target)
+   if(mode==='free')recent.push({r:target,fresh:false})
+   else unlock(target)
    if(!timed()&&!loveRun()){
     replaceTray(slot)
     setStatus(target.title+translate(' fertig! Neu: ')+RECIPES[slot].title)

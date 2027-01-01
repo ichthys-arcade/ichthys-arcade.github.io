@@ -4,7 +4,20 @@ function randomDraw(){
  return state/4294967296
 }
 function points(){return correct*100+bonus+(timed()&&completed()===RECIPES.length?Math.floor(remaining/1000)*10:0)}
+function savedBest(){
+ const value=Number(pref('survivalBest'))
+ return Number.isSafeInteger(value)&&value>0?value:0
+}
+let best=savedBest(),roundBest=best
+function displayBest(){
+ $('survivalBest').textContent=translate('Rekord')+' · '+best+translate(' Pkt.')
+}
 function hud(){
+ if(mode==='solo'&&points()>best){
+  best=Math.max(points(),savedBest())
+  remember('survivalBest',String(best))
+  displayBest()
+ }
  const meter=$('livesArt')
  if(meter.hidden!==(!hasLives()))meter.hidden=!hasLives()
  if(hasLives()&&meter.shownLives!==lives){
@@ -30,6 +43,7 @@ function home(){
 }
 function begin(m,other=null){
  prepareAudio();mode=m;opponent=other
+ if(m==='solo'){best=Math.max(best,savedBest());roundBest=best}
  seed=other?.seed??crypto.getRandomValues(new Uint32Array(1))[0]
  if($('menu').open)$('menu').close()
  if($('endDialog').open)$('endDialog').close()
@@ -76,6 +90,7 @@ function invite(other){
 }
 function result(){
  const score=points(),duel=mode==='host'||mode==='guest'
+ $('recordResult').hidden=mode!=='solo'
  $('sharing').hidden=!duel
  $('shareStatus').textContent=''
  $('pass').hidden=mode!=='host'
@@ -88,7 +103,8 @@ function result(){
   if(won)$('nextRound').textContent=translate('Noch einmal spielen')
   return
  }
- if(hasLives()){
+ if(mode==='solo'){
+  $('recordResult').textContent=(score>roundBest&&score===best?translate('Neuer Rekord!'):translate('Rekord'))+' · '+best+translate(' Pkt.')
   $('endTitle').textContent=translate('Keine Leben mehr!')
   $('endText').textContent=score+translate(' Punkte · ')+served+translate(' Gerichte · ')+socksCaught+translate(' Socken')
   return
@@ -128,6 +144,6 @@ function route(){
  const other=parseInvite(location.href)
  if(other){home();invite(other);history.replaceState(null,'',location.pathname)}
 }
-initExtras();renderAlbumCount();home();route()
+initExtras();displayBest();renderAlbumCount();home();route()
 window.addEventListener('hashchange',()=>{if($('menu').open)route()})
 $('cookbook').innerHTML=COOKBOOK.map(r=>'<li><strong>'+r.title+'</strong> · '+r.needs.map(id=>ITEMS[id].name).join(', ')+'</li>').join('')
