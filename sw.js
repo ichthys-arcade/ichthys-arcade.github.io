@@ -1,6 +1,6 @@
 const home = self.registration.scope
 const key = 'ichthys-' + home
-const paths = ['./','datenschutz/','games.js','i18n.js','app.webmanifest','icon.svg','previews/sternpfad.webp']
+const paths = ['./','datenschutz/','games.js','i18n.js','app.webmanifest','icon.svg','previews/sternpfad.webp','previews/kuechenzauber.webp','previews/four-in-a-row.svg']
 const urls = paths.map(path => new URL(path, home).href)
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(key).then(cache => cache.addAll(urls.map(url => new Request(url, {cache:'reload'})))))

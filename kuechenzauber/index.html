@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123f37">
+<link rel="icon" href="assets/icon.png"><link rel="apple-touch-icon" href="assets/icon.png">
+<title>Küchenzauber – Snoopy & Woodstock</title>
+<meta name="description" content="Zutaten sammeln, Gerichte kochen und Sticker entdecken.">
+<link rel="stylesheet" href="style.css">
+<style>.reward-art{grid-template-columns:100%;grid-template-rows:100%;isolation:isolate;overflow:hidden}
+.reward-art img{animation:none;z-index:1;min-height:0;min-width:0}
+#rewardDialog[open] #rewardImage{animation:win 1.35s ease-in-out both}
+@keyframes win{0%{opacity:0;transform:translateY(25px) rotate(-17deg) scale(.3)}24%{opacity:1;transform:rotate(8deg) scale(1.09)}41%{transform:rotate(-6deg) scale(.94)}58%{transform:translateY(-8px) rotate(4deg) scale(1.03)}75%{transform:rotate(-2deg)}100%{transform:none}}
+.spark{position:absolute;left:50%;top:50%;z-index:2;pointer-events:none;color:#ed9a22;text-shadow:0 0 3px white;font-size:26px;opacity:0}
+#rewardDialog[open] .spark{animation:burst .93s ease-out var(--delay) both}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}35%{opacity:1}70%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(90deg)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 10px)) rotate(150deg) scale(.1)}}
+@media(prefers-reduced-motion:reduce){.spark{display:none}}
+.reward-art{container-type:inline-size}</style><link rel="stylesheet" href="rain.css"><link rel="stylesheet" href="home.css"><link rel="manifest" href="app.webmanifest"></head>
+<body>
+<div class="app" id="gameScreen" hidden>
+<header>
+  <div class="brand"><div class="brand-icon"><img src="assets/icon.png" alt=""></div><div><div class="eyebrow">SNOOPY & WOODSTOCK</div><h1>Küchenzauber</h1></div></div>
+  <button class="small-btn" id="pauseBtn">Pause</button>
+</header>
+<section class="hero">
+  <div class="hero-copy"><span class="round-label" id="roundLabel">REZEPT-RUNDE 1</span><h2>Heute wird gekocht!</h2><p id="subtitle">Tippe die Zutaten an und fülle eure Rezepttabletts.</p><div class="progress-label"><span>Gerichte fertig</span><b id="progressText">0 / 3</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
+  <aside id="prize" hidden aria-live="polite"><div><img id="rewardImage" alt=""></div><small id="fresh"></small></aside><img class="chef-sticker" src="assets/chefs.png" alt="Snoopy und Woodstock kochen gemeinsam">
+</section>
+<main class="game">
+<section class="play-panel panel" aria-label="Zutaten sammeln">
+  <div class="garden" id="garden" aria-label="Antippbare Zutaten">
+    <i class="plant plant-one" aria-hidden="true">❋</i><i class="plant plant-two" aria-hidden="true">✿</i>
+    <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div><div id="board" class="ingredient-grid"></div>
+  </div>
+  <div id="award" hidden role="status"></div><div id="status" class="status" role="status" aria-live="polite">Wähle eine Zutat aus dem Garten.</div>
+  <div class="basket-row"><div class="basket-top"><span><strong>Fundkorb</strong> <span id="basketCount">0/5</span></span><span class="bonus-note">5 Socken = +250 Pkt.</span><button id="clearBtn" class="small-btn" disabled>Leeren</button></div>
+  <div id="basket" class="basket" aria-label="Fundkorb"></div></div>
+</section>
+<section class="recipes panel" aria-label="Rezepttabletts">
+<div class="section-top"><div><h2>Rezepttabletts</h2><p id="trayHelp">Fülle alle drei Tabletts.</p></div><span class="recipe-emblem" aria-hidden="true">♨</span></div>
+<div class="recipe-list" id="recipes"></div>
+<div class="hint"><img src="assets/burger.png" alt="Woodstock mit Burger"><div><strong>Woodstocks Tipp</strong><p id="hint">Sammle fünf Socken für den Bonus!</p></div></div>
+</section>
+</main>
+<footer><span>Inoffizielles Fanprojekt · 1.0</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
+</div>
+<dialog id="albumDialog">
+<div class="modal"><div class="modal-header"><div><div class="modal-tag">DEINE SAMMLUNG</div><h2>Stickeralbum</h2></div><button class="close-btn" id="albumClose" aria-label="Album schließen">×</button></div>
+<p class="album-intro" id="summary"></p><input id="search" type="search" placeholder="Sticker oder Zutat suchen" aria-label="Sticker oder Zutat suchen">
+<div id="albumGrid" class="album-grid"></div><button class="primary-btn" id="albumDone">Zum Hauptmenü</button></div>
+</dialog>
+<dialog id="endDialog">
+<div class="modal reward"><div class="modal-tag">RUNDE FERTIG</div><h2 id="endTitle">Bon appétit!</h2><div class="end-art"><img id="endPicture" src="assets/chefs.png" alt="Die beiden Köche"></div><small id="finalNew"></small><p id="endText"></p><div id="sharing" hidden><button class="primary-btn" id="pass">Gerät weitergeben</button><button class="secondary-btn" id="share">Einladung teilen</button><input id="link" readonly aria-label="Duell-Link" onclick="this.select()"><p id="shareStatus" role="status"></p><small>Der Link enthält Punktestand und Startzahl.</small></div><button id="nextRound" class="primary-btn">Noch eine Runde</button><button class="text-btn" id="home">Hauptmenü</button></div>
+</dialog>
+<dialog id="resetDialog"><div class="modal"><h2>Neue Runde?</h2><p>Die Zutaten dieser Runde gehen verloren. Deine gesammelten Sticker bleiben erhalten.</p><button id="confirmReset" class="primary-btn">Neu starten</button><button id="cancelReset" class="secondary-btn">Weiterspielen</button></div></dialog>
+<dialog id="menu"><div class="launch">
+<div class="poster"><b>SNOOPY &amp; WOODSTOCK</b><h2>Küchenzauber</h2><img src="assets/kitchen.svg" alt="Snoopy und Woodstock kochen"></div>
+<section><div id="choices"><h3>Was spielen wir?</h3>
+<button id="solo"><img src="assets/pizza.png" alt=""><span>Überleben<small>3 Leben · Steigendes Tempo</small></span></button>
+<button id="multi"><img src="assets/halloween.png" alt=""><span>Küchenduell<small>Zu zweit · vor Ort oder per Link</small></span></button>
+<button id="free"><img src="assets/burger.png" alt=""><span>Freies Spiel<small>Unbegrenzt · Gleichbleibendes Tempo</small></span></button>
+<button id="collection"><img src="assets/pierogi.png" alt=""><span>Stickeralbum<small id="owned"></small></span></button>
+</div>
+<div id="duel" hidden><h3>Küchenduell</h3><p>Spielt nacheinander je 60 Sekunden mit denselben Zutaten. Gib nach deiner Runde das Gerät weiter oder teile deinen Ergebnislink.</p>
+<button class="primary-btn" id="host">Erste Runde starten</button>
+<details><summary>Mit Link beitreten</summary><input type="url" id="joinUrl" placeholder="Einladungslink einfügen" aria-label="Einladungslink"><button class="secondary-btn" id="joinBtn">Einladung öffnen</button></details>
+<p id="error" role="status"></p><button class="text-btn" id="back">Zurück</button></div>
+<div id="challenge" hidden><p id="target"></p><button class="primary-btn" id="accept">Herausforderung starten</button><button class="text-btn" id="decline">Zum Hauptmenü</button></div>
+<button class="text-btn" id="goalsBtn">Herausforderungen</button> · <button class="text-btn" id="guideBtn">Spielanleitung</button><br><button class="text-btn" id="menuAudio"></button>
+<div class="links"><label>🌐 <select id="language" aria-label="Sprache"><option value="auto">Automatisch</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
+<details><summary>Info &amp; Einstellungen</summary>
+<p>Zum Installieren im Browsermenü „App installieren“ oder unter Teilen „Zum Home-Bildschirm“ wählen. Nach dem ersten vollständigen Laden auch offline spielbar.</p>
+<p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
+<button id="erase">Spieldaten löschen</button></details>
+<footer><a href="/">ΙΧΘΥΣ Arcade</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/datenschutz/#impressum">Impressum</a><br>Made by LH (Eitoon) · Inoffizielles Fanprojekt</footer></div></section></div></dialog>
+<dialog id="goals"><div class="modal"><div class="modal-tag">DEINE ABZEICHEN</div><h2>Herausforderungen</h2><div id="goalList"></div><button id="goalClose" class="primary-btn">Zurück</button></div></dialog>
+<dialog id="guide"><div class="modal"><h2>So spielt ihr</h2>
+<p>In jeder Runde werden drei verschiedene Rezepte ausgelost. Im Überleben und im Duell siehst du die Gerichte vor dem Start. Alle Zutaten können fallen. Beim Antippen erhält das erste passende Tablett von links die Zutat. Durch Ziehen wählst du selbst. Jedes Tablett braucht seine eigene Portion.</p>
+<p><strong>Überleben</strong> beginnt mit drei Leben. Das Tempo steigt allmählich. Jeder volle Mischkorb kostet ein Leben. Nach dem dritten ist Schluss. Fünf Socken kosten kein Leben.</p>
+<p><strong>Freies Spiel</strong> läuft ohne Lebenslimit bei konstantem Tempo. In beiden Modi wird jedes fertige Gericht sofort ersetzt. Die drei Tabletts zeigen immer verschiedene Rezepte.</p>
+<p>Gerade nicht benötigte Zutaten und Socken landen im Fundkorb. Er hat fünf Plätze. Mit „Leeren“ entfernst du alles darin, auch deine Socken. Bei vollem Korb ist das Sammeln gesperrt, bis du ihn leerst.</p>
+<p>Fünf Socken gleichzeitig im Korb bringen 250 Punkte und beim ersten Mal den Sticker „Sockenalarm!“. Nach jedem Sockenbonus leert sich der Korb automatisch. Verdiente Punkte bleiben erhalten.</p>
+<details><summary>Alle Rezepte und Zutaten</summary><ul id="cookbook"></ul></details>
+<p>Fange Woodstock für fünf Sekunden Zeitlupe. Im Duell läuft die Uhr dabei weiter. Sticker unterbrechen das Spiel nicht.</p>
+<h3>Wertung</h3><p>Jede passende Zutat zählt 100 Punkte. Im Duell gibt es für alle drei Gerichte zusätzlich 10 Punkte je voller Restsekunde. Im Duell gewinnt die höhere Punktzahl. Die Ergebnisse werden per Link geteilt, ohne Live-Verbindung.</p>
+<button class="primary-btn" id="okGuide">Alles klar</button></div></dialog>
+<dialog id="roundPreview" aria-labelledby="previewTitle">
+ <div class="modal">
+  <div class="modal-tag" id="previewMode"></div>
+  <h2 id="previewTitle">Auf dem Speiseplan</h2>
+  <p id="previewRule"></p><div id="previewList"></div>
+  <button class="primary-btn" id="startCooking">Runde starten</button>
+  <button class="text-btn" id="previewBack">Zum Hauptmenü</button>
+ </div>
+</dialog>
+<dialog id="pause"><div class="modal"><h2>Pause</h2><div id="goalProgress"></div><button class="text-btn" id="pauseAudio"></button><button class="primary-btn" id="resume">Weiterspielen</button><button class="secondary-btn" id="rules">Spielanleitung</button><button class="secondary-btn" id="quit">Runde beenden und zum Menü</button></div></dialog>
+<style>
+#gameScreen[hidden]{display:none}#menu::backdrop{backdrop-filter:none;background:#113f37 radial-gradient(#faefd612 1.5px,transparent 2px) 0 0/24px 24px}
+#menu .text-btn,summary{margin-top:17px;cursor:pointer}
+#guide li{margin:8px 0}dialog input{width:100%;font-size:16px;padding:10px;border:1px solid #bbb;border-radius:10px;margin-top:12px}
+#roundLabel{font-size:.92rem;letter-spacing:0;font-variant-numeric:tabular-nums}
+#pauseBtn{margin-left:auto}#shareStatus{font-size:.85rem}#home{margin-top:14px}
+</style>
+<script src="release.js"></script>
+<script src="english.js"></script><script src="game.js"></script><script src="effects.js"></script><script src="menu.js"></script><script src="scenes.js"></script></body></html>

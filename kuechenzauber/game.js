@@ -1,0 +1,265 @@
+'use strict';
+
+const ITEMS={
+ egg:{name:translate('Ei')},butter:{name:'Butter'},milk:{name:translate('Milch')},sugar:{name:translate('Zucker')},bread:{name:'Baguette'},pasta:{name:translate('Nudeln')},bacon:{name:translate('Speck')},pepper:{name:translate('Pfeffer')},meat:{name:translate('Faschiertes')},garlic:{name:translate('Knoblauch')},yeast:{name:translate('Hefe')},ketchup:{name:'Ketchup'},
+ walnut:{name:translate('Walnuss')},lemon:{name:translate('Zitrone')},jam:{name:translate('Marmelade')},orange:{name:'Orange'},vanilla:{name:translate('Vanille')},peanut:{name:translate('Erdnuss')},chocolate:{name:translate('Schokolade')},
+ flour:{name:translate('Mehl')},mushroom:{name:translate('Pilz')},broccoli:{name:translate('Brokkoli')},
+ tomato:{name:translate('Tomate')},cheese:{name:translate('Käse')},salami:{name:'Salami'},onion:{name:translate('Zwiebel')},potato:{name:translate('Kartoffel')},curd:{name:translate('Topfen')},pumpkin:{name:translate('Kürbis')},spider:{name:translate('Spinne')},sock:{name:translate('Socke')},carrot:{name:translate('Karotte')}
+};
+const itemArt=id=>'<img class="piece" draggable="false" alt="" src="assets/items/'+id+'.svg">'
+let RECIPES=[]
+const COOKBOOK=[
+ {id:'pizza',title:'Pizza',emoji:'🍕',color:'#f9e3b9',needs:['tomato','cheese','salami'],reward:translate('Pizza-Party'),desc:'Woodstock und seine Freunde bringen die fertige Pizza!'},
+ {id:'pierogi',title:'Schlipfkrapfen / Pierogi',emoji:'🥟',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:translate('Pierogi-Liebe'),desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
+ {id:'halloween',title:translate('Halloween-Brühe'),emoji:'🧙',color:'#e4ddf2',needs:['pumpkin','spider','carrot','mushroom','broccoli'],reward:translate('Hexenküche'),desc:'Snoopy und Woodstock haben einen magischen Kessel gebraut.'},
+ {id:'agnes',title:translate('Agnes Kekse'),emoji:'🍪',color:'#ffe0c0',needs:['walnut','lemon','jam','orange','vanilla','peanut','chocolate','flour','egg'],reward:translate('Agnes Kekse'),desc:'Sieben Sorten in einer Dose!'},
+ {id:'sacher',title:'Sachertorte',reward:'Sachertorte',emoji:'🍰',color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
+ {id:'zapiekanka',title:'Zapiekanka',reward:'Zapiekanka',emoji:'🥖',color:'#ffe6b9',needs:['bread', 'mushroom', 'cheese', 'ketchup']},
+ {id:'carbonara',title:'Carbonara',reward:'Carbonara',emoji:'🍝',color:'#ffe6b9',needs:['pasta', 'egg', 'bacon', 'cheese', 'pepper']},
+ {id:'pancake',title:'Pancake',reward:'Pancake',emoji:'🥞',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter']},
+ {id:'waffles',title:translate('Belgische Waffeln'),reward:translate('Belgische Waffeln'),emoji:'🧇',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter', 'sugar', 'yeast', 'vanilla']},
+ {id:'fondue',title:translate('Käsefondue'),reward:translate('Käsefondue'),emoji:'🫕',color:'#ffe6b9',needs:['cheese', 'bread', 'garlic']},
+ {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',emoji:'🍝',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']}
+];
+function difficulty(n){
+ if(!Number.isInteger(n)||n<3||n>9)throw new RangeError('Rezepte brauchen 3 bis 9 Zutaten')
+ return [translate('Leicht'),translate('Mittel'),translate('Schwer'),translate('Profi'),translate('Meister'),translate('Legende'),'Gourmet'][n-3]
+}
+for(const {needs} of COOKBOOK){
+ difficulty(needs.length)
+ if(new Set(needs).size!==needs.length||needs.some(id=>!ITEMS[id]))throw new Error('Ungültige Zutaten')
+}
+function tier(r,detail=false){
+ if(!r.needs)return ''
+ const n=r.needs.length
+ return '<b class="tier level-'+n+'">'+difficulty(n)+(detail?' · '+n+translate(' Zutaten'):'')+'</b>'
+}
+const SOCK_BONUS=250
+const SOCKS={id:'socks',title:translate('Sockenalarm!'),reward:translate('Sockenalarm!'),desc:translate('5 Socken im Korb · +250 Punkte')}
+const REWARDS=[...COOKBOOK,SOCKS];
+const $=id=>document.getElementById(id);
+const readSave=()=>{try{const p=JSON.parse(localStorage.getItem('kuechenzauber.album.v1')||'[]');return Array.isArray(p)?p.filter(k=>REWARDS.some(r=>r.id===k)):[]}catch{return[]}};
+let album=new Set(readSave()),round=0,board=[],found=[],served=0,basket=[],correct=0,bonus=0,finished=false,recent=[],endPending=false;
+function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(randomDraw()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function freshBoard(){
+ const pantry=Object.keys(ITEMS).filter(id=>id!=='sock')
+ const shared=pantry.filter(id=>COOKBOOK.filter(r=>r.needs.includes(id)).length>=3)
+ return shuffle([...pantry,...pantry,...shared,...Array(9).fill('sock')])
+}
+function replaceTray(slot){
+ const choices=COOKBOOK.filter(r=>r.id!==RECIPES[slot].id&&
+  (COOKBOOK.length<5||!RECIPES.some(active=>active.id===r.id)))
+ RECIPES[slot]=choices[Math.floor(randomDraw()*choices.length)]
+ found[slot]=new Set()
+}
+function accepts(slot,id){
+ return RECIPES[slot]?.needs.includes(id)&&!found[slot].has(id)
+}
+function firstTray(id){return RECIPES.findIndex((_,slot)=>accepts(slot,id))}
+let lives=3,activeTime=0,streak=0,socksCaught=0
+const timed=()=>mode==='host'||mode==='guest'
+function speed(){return mode==='solo'?1+2.5*(1-Math.exp(-activeTime/180000)):1}
+function startRound(){hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;updateTasks();setSky();round++;holds.clear();state=seed;RECIPES=shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(translate('Fange Woodstock für Zeitlupe!'));render();hud();}
+function completed(){return served}
+function full(){return basket.length>=5}
+function setStatus(t,bad=false){
+ if(full()){t=mode==='solo'?translate('Korb voll! −1 Leben · Jetzt leeren'):translate('Korb voll! Erst leeren, dann sammeln.');bad=true}
+ $('status').classList.toggle('blocked',full())
+ $('status').textContent=t;$('status').classList.toggle('bad',bad)}
+function unlock(r){const fresh=!album.has(r.id);album.add(r.id);try{localStorage.setItem('kuechenzauber.album.v1',JSON.stringify([...album]))}catch{}recent.push({r,fresh});renderAlbumCount();}
+function renderAlbumCount(){$('owned').textContent=album.size+translate(' von ')+REWARDS.length+translate(' gesammelt')}
+let drops=[],deck=[],clock=0,last=0,slow=0,holds=new Map(),next=0,turn=0
+const field=$('board')
+let fieldHeight=field.clientHeight,dropHeight=field.clientWidth>500?53:44
+function resizeDrops(width){dropHeight=width>500?53:44;for(const d of drops)d.el.style.height=dropHeight+'px'}
+if(window.ResizeObserver){
+ new window.ResizeObserver(([entry])=>{fieldHeight=entry.contentRect.height;resizeDrops(entry.contentRect.width)}).observe(field)
+}else window.onresize=()=>{fieldHeight=field.clientHeight;resizeDrops(field.clientWidth)}
+function renderBoard(){
+ drops=[];clock=next=turn=slow=0;deck=shuffle(board.filter(Boolean));$('board').innerHTML='';$('garden').classList.remove('slow')
+}
+const dropInterval=650,fallDuration=9*dropInterval
+function spawn(born=clock){
+ let id=turn%16===7?'bird':deck.pop()
+ if(!id){deck=freshBoard();id=deck.pop()}
+ const el=document.createElement('button'),lane=(turn++*3)%5
+ el.className='drop';el.style.height=dropHeight+'px';el.style.left=(lane*20+10)+'%'
+ el.innerHTML=id==='bird'?'<img src="assets/woodstock.png" alt="Woodstock">':itemArt(id)
+ el.setAttribute('aria-label',id==='bird'?translate('Woodstock fangen'):ITEMS[id].name)
+ const d={el,id,born,laneLeft:el.style.left};drops.push(d);$('board').append(el)
+ el.onpointerdown=e=>{
+  if(finished||full()||e.button!==0||d.pressed||holds.has(e.pointerId))return
+  d.pressed=true
+  holds.set(e.pointerId,{d,x:e.clientX,y:e.clientY,slop:e.pointerType==='mouse'?9:20})
+  el.setPointerCapture?.(e.pointerId)
+ }
+ el.onlostpointercapture=e=>{if(holds.get(e.pointerId)?.d===d)cancelHold(e)}
+ el.onclick=e=>{if(!e.detail||!d.pressed)take(d)}
+}
+function zone(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.recipe,.basket')}
+function clean(){document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'))}
+window.onpointermove=e=>{
+ const held=holds.get(e.pointerId)
+ if(!held)return
+ if(Math.hypot(e.clientX-held.x,e.clientY-held.y)<held.slop&&!held.drag)return
+ held.drag=true;let el=held.d.el;el.classList.add('held');el.style.left='0';el.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0) translate(-50%,-85%) scale(1.2)';clean();zone(e)?.classList.add('over')
+}
+function removeDrop(d){d.el.remove();drops=drops.filter(x=>x!==d)}
+function cancelHold(e){
+ const held=holds.get(e.pointerId)
+ if(!held)return
+ holds.delete(e.pointerId)
+ const {d}=held
+ d.pressed=false
+ d.el.classList.remove('held')
+ d.el.style.left=d.laneLeft
+ clean()
+}
+window.onpointercancel=cancelHold
+window.onpointerup=e=>{
+ const held=holds.get(e.pointerId)
+ if(!held)return
+ const {d,drag}=held
+ holds.delete(e.pointerId)
+ clean()
+ if(full()){removeDrop(d);setStatus();return}
+ const dest=drag&&d.id!=='bird'?zone(e):null
+ if(dest){
+  const slot=Array.prototype.indexOf.call($('recipes').children,dest)
+  if(slot>=0&&accepts(slot,d.id)){take(d,slot);return}
+  const target=firstTray(d.id)
+  if(target>=0||dest!==$('basket')){
+   removeDrop(d)
+   streak=0;updateTasks()
+   setStatus(target<0?translate('Zieh den Fund in den Korb.'):translate('Versuch es bei ')+RECIPES[target].title+'!',true)
+   return
+  }
+ }
+ take(d)
+}
+function take(d,slot){
+ if(finished||full()||!drops.includes(d))return
+ removeDrop(d)
+ if(d.id==='bird'){sound();slow=5000;$('garden').classList.toggle('slow',true);setStatus(translate('Woodstock gefangen! 5 Sekunden Zeitlupe.'));return}
+ board[0]=d.id;collect(0,slot)
+}
+function tick(t){
+ if(!last&&document.visibilityState)last=t;let elapsed=Math.max(0,t-last),delta=Math.min(60,elapsed);last=t;requestAnimationFrame(tick)
+ if(finished||$('roundPreview').open||document.querySelector('dialog[open]')||document.hidden){last=0;return}
+ if(timed()){
+ remaining=Math.max(0,remaining-elapsed);hud()
+ if(!remaining){finished=true;holds.clear();showEnd();return}
+ }
+ if(slow){slow=Math.max(0,slow-delta);if(!slow)$('garden').classList.remove('slow')}
+ activeTime+=delta
+ clock+=delta*speed()*(slow?0.35:1)
+ while(clock>=next){spawn(next);next+=dropInterval}
+ for(let d of drops){
+ if(d.pressed)continue
+ const progress=(clock-d.born)/fallDuration
+ const y=progress*(fieldHeight+dropHeight)-dropHeight
+ if(progress>=1)removeDrop(d);else d.el.style.transform='translate3d(-50%,'+y+'px,0)'
+ }
+}
+function renderRecipes(){$('recipes').innerHTML=RECIPES.map((r,slot)=>{let count=found[slot].size,done=count===r.needs.length;return '<article class="recipe '+(done?'complete':'')+'" style="--dishcolor:'+r.color+'"><div class="recipe-head"><div class="dish-icon">'+'<img class="dish-art" src="assets/'+r.id+'.png" alt="">'+'</div><div class="recipe-info"><h3>'+r.title+'</h3>'+tier(r)+'</div><span class="pill">'+(done?'✓':count+'/'+r.needs.length)+'</span></div><div class="slots '+(r.needs.length>3?'many':'')+'">'+r.needs.map(id=>'<div class="slot '+(found[slot].has(id)?'filled':'')+'" title="'+ITEMS[id].name+'"><span class="item-emoji">'+itemArt(id)+'</span><small>'+ITEMS[id].name+'</small></div>').join('')+'</div></article>'}).join('')}
+function renderBasket(){$('garden').classList.toggle('locked',full());$('clearBtn').classList.toggle('urgent',full());$('clearBtn').disabled=!basket.length||finished;$('basketCount').textContent=basket.length+'/5';$('basket').innerHTML=Array.from({length:5},(_,i)=>'<div class="basket-slot '+(basket[i]?'is-filled':'')+'"'+(basket[i]?' title="'+ITEMS[basket[i]].name+'"':'')+'>'+ (basket[i]?itemArt(basket[i]):'')+'</div>').join('')}
+function render(){renderRecipes();renderBasket();renderAlbumCount();const n=completed(),free=!timed()
+ $('progressText').textContent=free?String(n):n+' / '+RECIPES.length
+ const ratio=free?Math.max(...RECIPES.map((r,k)=>found[k].size/r.needs.length)):n/RECIPES.length
+ $('progressBar').style.width=ratio*100+'%'
+ $('trayHelp').textContent=free?translate('Fertige Gerichte machen Platz für neue.'):translate('Fülle alle drei Tabletts.')
+ $('hint').textContent=translate('Fünf Socken bringen 250 Punkte. Einen gemischten Korb musst du selbst leeren.')
+}
+function collect(i,slot){
+ if(finished||!board[i]||full())return
+ const id=board[i],item=ITEMS[id]
+ slot=slot??firstTray(id)
+ if(slot>=0&&accepts(slot,id)){
+  const target=RECIPES[slot]
+  board[i]=null
+  found[slot].add(id)
+  correct++
+  setStatus(item.name+translate(' für ')+target.title+'!')
+  if(found[slot].size===target.needs.length){
+   served++;streak++
+   unlock(target)
+   if(!timed()){
+    replaceTray(slot)
+    setStatus(target.title+translate(' fertig! Neu: ')+RECIPES[slot].title)
+   }else if(completed()===RECIPES.length){finished=true;endPending=true}
+  }
+ }
+ else {
+  board[i]=null
+  if(id==='sock')socksCaught++;else streak=0
+  basket.push(id)
+  if(basket.length===5&&basket.every(x=>x==='sock')){
+   bonus+=SOCK_BONUS
+   unlock(SOCKS)
+   basket=[];puff()
+   setStatus(translate('Sockenalarm! +')+SOCK_BONUS+translate(' Punkte'))
+  }else if(full()){
+   if(mode==='solo'&&--lives===0){finished=true;endPending=true;holds.clear()}
+   setStatus()
+  }
+  else if(id==='sock')setStatus(translate('Socken: ')+basket.filter(x=>x==='sock').length+translate(' von 5'))
+  else setStatus(item.name+translate(' landet im Korb.'))
+ }
+ sound(recent.length>0);updateTasks();hud()
+ render();if(endPending)showEnd();else if(recent.length)showReward();
+}
+let prizeTimer
+function hidePrize(){clearTimeout(prizeTimer);$('prize').hidden=true}
+function showReward(){
+ const {r,fresh}=recent.shift()
+ $('rewardImage').src='assets/'+r.id+'.png'
+ $('rewardImage').alt=r.reward
+ $('fresh').textContent=fresh?translate('Neuer Sticker freigeschaltet!'):''
+ $('prize').hidden=false
+ clearTimeout(prizeTimer)
+ prizeTimer=setTimeout(hidePrize,4300)
+}
+function showEnd(){
+ const timeout=(mode==='solo'&&lives===0)||(timed()&&remaining<=0&&completed()<RECIPES.length)
+ const final=timeout?{r:{id:'sandwich',reward:translate('Woodstock im Sandwich')}}:recent.shift()
+ const picture=$('endPicture')
+ picture.src='assets/'+(final?.r.id||'chefs')+'.png'
+ picture.alt=final?.r.reward||translate('Die beiden Köche')
+ $('finalNew').textContent=final?.fresh?translate('Neuer Sticker freigeschaltet!'):''
+ hidePrize()
+ $('endTitle').textContent='Bon appétit!';$('endText').textContent=translate('Alle drei Gerichte sind fertig!');result();$('endDialog').showModal();endPending=false;}
+function openAlbum(){
+ $('summary').textContent=$('owned').textContent+translate(' · Zum Abspielen antippen')
+ $('search').value=''
+ $('albumGrid').innerHTML=[...REWARDS].sort((a,b)=>Number(album.has(b.id))-Number(album.has(a.id))).map(r=>{
+ const known=album.has(r.id)
+ const ingredients=(r.needs||[]).map(id=>ITEMS[id].name).join(' · ')
+ return '<div class="album-card">'+(known?'<img src="assets/'+r.id+'.png" alt="'+r.reward+'"><strong>'+r.reward+'</strong><span>'+(ingredients||r.desc)+'</span>':'<div class="locked-art">?</div><strong>'+(r.title)+'</strong><span>'+(r.needs?translate('Noch gesperrt'):r.desc)+'</span>')+tier(r,true)+'</div>'
+ }).join('')
+ $('albumDialog').showModal()
+}
+$('collection').onclick=()=>openAlbum()
+$('search').oninput=()=>{
+ let n=0
+ for(const card of $('albumGrid').children){
+ const match=card.textContent.toLowerCase().includes($('search').value.trim().toLowerCase())
+ card.style.display=match?'':'none'
+ if(match)n++
+ }
+ $('summary').textContent=n?$('owned').textContent+translate(' · Zum Abspielen antippen'):translate('Keine passenden Sticker gefunden.')
+}
+function closeAlbum(){$('albumDialog').close();}
+$('clearBtn').addEventListener('click',()=>{
+ if(finished||!basket.length)return
+ basket=[]
+ puff();renderBasket()
+ setStatus(translate('Fundkorb geleert!'))
+})
+$('albumClose').addEventListener('click',closeAlbum);$('albumDone').addEventListener('click',closeAlbum);
+$('nextRound').addEventListener('click',()=>{begin(mode==='guest'?'host':mode)});
+$('resetBtn').addEventListener('click',()=>{if(finished){startRound();return}$('resetDialog').showModal()});
+$('confirmReset').addEventListener('click',()=>{$('resetDialog').close();startRound()});$('cancelReset').addEventListener('click',()=>$('resetDialog').close());
+$('albumDialog').addEventListener('cancel',e=>{e.preventDefault();closeAlbum()});$('endDialog').addEventListener('cancel',e=>{e.preventDefault()});
+finished=true;renderAlbumCount();
+
+requestAnimationFrame(tick);

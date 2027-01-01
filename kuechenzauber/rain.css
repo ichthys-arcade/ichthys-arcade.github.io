@@ -1,0 +1,51 @@
+#garden{height:clamp(265px,51dvh,710px);padding:0;background:linear-gradient(#a6dcea,#e5f6e8 80%,#c4dea4)}
+#board{display:block;height:100%;touch-action:none}
+.drop{position:absolute;top:0;width:18%;max-width:70px;height:53px;padding:0;border:none;background:none;display:grid;place-items:center;touch-action:none;cursor:grab;font-size:clamp(30px,8vw,42px);will-change:transform;user-select:none;-webkit-user-select:none}
+.drop img{height:52px;pointer-events:none}
+.drop.held{position:fixed;z-index:20;width:55px;pointer-events:none;transform:translate(-50%,-85%) scale(1.2)}
+.recipe.over,.basket.over{outline:3px solid #e4a032}
+#garden.slow{box-shadow:inset 0 0 30px #ffd04b}
+@media(max-width:720px){
+.hero{min-height:0;padding:7px 14px}.hero h2,.hero p,.brand-icon,.recipes .section-top,.play-panel .section-top p{display:none}
+.chef-sticker{height:78px;margin:-4px 0}.progress-label{margin-top:4px}
+#garden{height:clamp(198px,calc(100dvh - 405px),720px)}
+.garden{min-height:0}.slot .item-emoji{font-size:1.26rem}.status{height:30px}
+.play-panel{padding:9px}.recipe-head{min-height:61px}.drop{height:44px}.drop img{height:44px}
+}
+#rewardDialog[open] #rewardImage{animation:none}
+.scene{display:block;max-width:100%;margin:auto;position:relative;z-index:1;cursor:pointer;touch-action:manipulation}
+.reward-art .scene{max-height:225px}
+.end-art .scene{max-height:36dvh}
+.album-card .scene{height:90px;width:100%;object-fit:contain}
+.hero .scene{height:155px;width:145px;object-fit:contain;margin:-10px 24px}
+@media(max-width:720px){.hero .scene{height:88px;width:83px;margin:-6px 0}}
+.reward-art img.delivery{width:96%;max-width:96%;height:auto;cursor:pointer}
+.album-card img.delivery{cursor:pointer}
+.delivery{cursor:pointer}.end-art .delivery{margin:12px auto}.hero img.delivery{flex-shrink:0}
+@media(max-width:470px){header{gap:5px}.brand h1{font-size:1.13rem}.eyebrow{display:none}.brand{min-width:0}}
+.piece{display:block;pointer-events:none;object-fit:contain}
+.drop .piece{width:1.16em;height:1.16em;max-width:100%}
+.item-emoji .piece,.basket-slot .piece{width:1.25em;height:1.25em}
+.tier{display:inline-block;font-size:.71rem;line-height:1.35;border-radius:10px;padding:1px 7px;margin-top:3px;font-weight:800}
+.level-3{color:#235639;background:#d9eed7}
+.level-4{color:#714606;background:#ffedbb}
+.level-5{color:#8f3321;background:#ffdfcd}
+.level-6{color:#762049;background:#ffdaec}
+.level-7{color:#50247d;background:#ecdfff}
+.slots.many{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:720px){
+.recipe-info .tier{font-size:.61rem;padding:0 5px}
+.slots.many{grid-template-columns:repeat(3,minmax(0,1fr))}
+.slots.many:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.slots.many .slot{min-height:29px;padding:1px}
+}
+#clearBtn{padding:5px 12px;min-height:32px;font-size:.81rem}
+#clearBtn:disabled{opacity:.55}
+.basket-top{margin-top:4px;gap:4px}
+.drop img{max-height:100%}
+@media(max-width:720px){
+.recipes .hint{display:none}
+.basket-top{font-size:clamp(.65rem,3vw,.8rem)}
+#clearBtn{padding:4px 9px}
+}
+.tier.level-8{color:#69420b;background:#ffdc7e;box-shadow:inset 0 0 0 1px #d69a31}
