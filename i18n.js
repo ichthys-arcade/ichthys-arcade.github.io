@@ -1,6 +1,9 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date18":"1.8 · 1 Jan 2027",
+  "starNote":"Sternpfad adds a digital scoreboard to your Dixit cards.",
+  "starData":"Sternpfad runs on GitHub Pages. Names, pieces, scores and language stay on your device until you erase them in Help or your browser removes them. Offline files remain until you or the browser clear site data. Game data is never sent to other players or servers.",
   "date17": "1.7 · 30 Dec 2026",
   "shareNote": "Share the arcade directly from your device or copy the link.",
   "share": "Share",
