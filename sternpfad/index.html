@@ -44,9 +44,13 @@ dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091
 .entry{display:grid;grid-template-columns:30px 32px 1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
 .entry span{overflow-wrap:anywhere}.entry small{color:#adb8d8}.entry b{color:#81e9ca}.entry b.minus{color:#ffa698}
 @media(max-width:410px){header{gap:4px}header h1{font-size:23px}header small{display:none}header select{max-width:85px}#log{padding:6px}}
+#rules,#share{padding:9px;color:var(--gold);gap:7px}
+#rules svg,#share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:680px){#ruleText,header small{display:none}header button,#rules,#share,#log{width:35px;height:38px;padding:5px}header{gap:4px}header h1{font-size:22px}header select{max-width:76px}}
+@media(max-width:390px){header{flex-wrap:wrap}header>div{width:100%}#rules{margin-left:0}header select{margin-left:auto;max-width:106px}}
 </style>
-<header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="log" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
-<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.1.0</button></footer><dialog id="modal"></dialog>
+<header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="rules" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span id="ruleText"></span></button><button id="share"><svg viewBox="0 0 24 24"><path d="M8 10H4V22H20V10H16M12 15V2M7 7L12 2L17 7"/></svg></button><button id="log" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
+<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.2.0</button></footer><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='ichthys.sternpfad.',colors=['#ff756b','#56dacf','#ffc452','#bd93ff','#8dce59','#6cb5ff','#ff93cd','#ff9849','#fff1d4','#94a1bf','#cced66','#df617c']
 const fresh=()=>[0,1,2,3].map(i=>({i,n:'',s:0}))
@@ -67,6 +71,9 @@ function draw(){
  $('sub').textContent=t('Punktebrett für Dixit','Scoreboard for Dixit')
  $('title').textContent=t('Spielrunde','Players')
  $('edit').textContent=t('Figuren wählen','Choose pieces')
+ $('rules').title=$('rules').ariaLabel=t('Dixit-Regeln','Dixit rules')
+ $('ruleText').textContent=t('Regeln','Rules')
+ $('share').title=$('share').ariaLabel=t('Spiel teilen','Share game')
  $('log').title=$('log').ariaLabel=t('Punkteverlauf','Score history')
  $('undo').disabled=!team.some(p=>p.id===historyList.at(-1)?.id);$('undo').title=t('Rückgängig','Undo')
  $('info').title=t('Hilfe','Help')
@@ -96,8 +103,61 @@ function track(){
  el.onclick=()=>move(n);$('board').append(el)
  }
 }
+let soundContext
+function sparkle(){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext
+  const ctx=soundContext??=new Audio()
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  for(let i=0;i<10;i++){
+   const o=ctx.createOscillator(),g=ctx.createGain(),start=ctx.currentTime+i*.042
+   const f=740+110*i+Math.random()*370
+   o.frequency.setValueAtTime(f,start)
+   o.frequency.exponentialRampToValueAtTime(f*1.14,start+.14)
+   g.gain.setValueAtTime(0,start)
+   g.gain.linearRampToValueAtTime(.043,start+.009)
+   g.gain.exponentialRampToValueAtTime(.0001,start+.54)
+   o.connect(g).connect(ctx.destination);o.start(start);o.stop(start+.56)
+  }
+ }catch{}
+}
+$('share').onclick=async()=>{
+ const url='https://ichthys-arcade.github.io/sternpfad/'
+ if(navigator.share)try{await navigator.share({title:'Sternpfad',url});return}catch(e){if(e.name==='AbortError')return}
+ try{
+  await navigator.clipboard.writeText(url)
+  openBox($('share').title,'<p>'+t('Spiellink kopiert. Du kannst ihn jetzt einfügen.','Game link copied. You can paste it now.')+'</p>')
+ }catch{
+  openBox($('share').title,'<p>'+t('Link zum Kopieren auswählen','Select the link to copy it')+'</p><input readonly id="link" value="'+url+'">')
+  $('link').select()
+ }
+}
+$('rules').onclick=()=>{
+ const sections=de?[
+ ['Vorbereitung · 3–8 Personen','Mischt die Bildkarten. Alle bekommen sechs Karten und starten bei 0. Wer zuerst eine Idee für einen Hinweis hat, beginnt. Zu dritt gilt die Variante unten.'],
+ ['1 · Hinweis geben','Wer erzählt, wählt geheim eine eigene Karte und gibt einen Hinweis dazu. Ein Wort, ein Satz oder ein Geräusch genügt. Die Karte bleibt verdeckt.'],
+ ['2 · Karten auslegen','Alle anderen geben je eine passende Karte verdeckt dazu. Die erzählende Person mischt diese Karten mit ihrer eigenen und legt sie offen in einer Reihe aus.'],
+ ['3 · Geheim abstimmen','Alle außer der erzählenden Person tippen auf deren Karte. Eigene Karten sind tabu. Deckt die Stimmen gleichzeitig auf.'],
+ ['4 · Punkte verteilen','Wenn nur ein Teil richtig liegt, bekommen die erzählende Person und alle mit richtigem Tipp je <b>3 Punkte</b>. Liegen alle oder niemand richtig, bekommt die erzählende Person <b>0</b> und alle anderen je <b>2 Punkte</b>.'],
+ ['Bonus in beiden Fällen','Alle außer der erzählenden Person erhalten zusätzlich <b>1 Punkt pro Stimme</b> für ihre ausgelegte Karte.'],
+ ['Rundenende','Wertet die ganze Runde aus. Ab 30 Punkten endet die Partie. Wer die meisten Punkte hat, gewinnt. Bei Gleichstand teilen sich die Führenden den Sieg. Sonst legt die Karten ab, füllt eure Hand auf und wechselt im Uhrzeigersinn. Mischt bei Bedarf den Ablagestapel neu.'],
+ ['Zu dritt','Haltet je sieben Karten auf der Hand. Wer erzählt, legt eine Karte, die beiden anderen je zwei. Stimmt über die fünf Karten wie gewohnt ab.']
+ ]:[
+ ['Setup · 3–8 players','Shuffle the picture cards. Deal six to each player and start at zero. The first person with a clue starts. For three players, see below.'],
+ ['1 · Give a clue','The storyteller secretly picks a card and gives a clue, such as a word, sentence or sound. Keep the card face down.'],
+ ['2 · Lay out the cards','Everyone else submits one matching card face down. The storyteller shuffles these with their own card and lays them out face up in a row.'],
+ ['3 · Vote secretly','Everyone except the storyteller votes for the card they think belongs to the storyteller. You cannot vote for your own card. Reveal votes together.'],
+ ['4 · Score','If some but not all guess correctly, the storyteller and each correct voter earn <b>3 points</b>. If everyone or nobody guesses correctly, the storyteller earns <b>0</b> and everyone else earns <b>2 points</b> each.'],
+ ['Bonus in both cases','Each player except the storyteller also earns <b>1 point per vote</b> for their submitted card.'],
+ ['End of round','Finish scoring the entire round. If anyone has reached 30 or more, the highest score wins. Tied leaders share the win. Otherwise discard played cards, refill hands and pass the storyteller role clockwise. Reshuffle discards if needed.'],
+ ['Three players','Keep seven cards in hand. The storyteller plays one card and each other player submits two. Vote as usual among the five cards.']
+ ]
+ openBox($('rules').title,sections.map(([h,p])=>'<strong style="color:var(--gold)">'+h+'</strong><p>'+p+'</p>').join('')+'<a href="https://gameon.mt/wp-content/uploads/2025/02/DixitRules.pdf" target="_blank" rel="noopener noreferrer">'+t('Spielanleitung (PDF, Englisch)','Rulebook (PDF, English)')+' ↗</a>')
+ modal.scrollTop=0
+}
 function move(s){
  let p=team[active];if(s<0||s===p.s)return
+ if(p.s<30&&s>=30)sparkle()
  historyList.push({id:p.id,from:p.s,to:s,n:p.n,index:active,i:p.i});p.s=s;persist();draw()
 }
 $('undo').onclick=()=>{let last=historyList.pop();active=team.findIndex(p=>p.id===last.id);team[active].s=last.from;persist();draw()}
@@ -140,7 +200,7 @@ $('log').onclick=()=>{
  modal.scrollTop=0
 }
 function help(){
- openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
+ openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.2.0 · '+t('01.01.2027 · Zielklang, Teilen und Dixit-Regeln.','1 Jan 2027 · Finish sound, sharing and Dixit rules.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
 }
 $('info').onclick=help;$('reset').onclick=()=>confirmReset(false);mobile.onchange=track;draw()
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
