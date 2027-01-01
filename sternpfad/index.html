@@ -50,7 +50,7 @@ dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091
 @media(max-width:390px){header{flex-wrap:wrap}header>div{width:100%}#rules{margin-left:0}header select{margin-left:auto;max-width:106px}}
 </style>
 <header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="rules" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span id="ruleText"></span></button><button id="share"><svg viewBox="0 0 24 24"><path d="M8 10H4V22H20V10H16M12 15V2M7 7L12 2L17 7"/></svg></button><button id="log" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
-<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.2.3</button></footer><dialog id="modal"></dialog>
+<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.3.0</button></footer><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='ichthys.sternpfad.',colors=['#ff756b','#56dacf','#ffc452','#bd93ff','#8dce59','#6cb5ff','#ff93cd','#ff9849','#fff1d4','#94a1bf','#cced66','#df617c']
 const fresh=()=>[0,1,2,3].map(i=>({i,n:'',s:0}))
@@ -60,8 +60,8 @@ team.forEach((p,i)=>p.id??=i)
 function persist(){save('team',JSON.stringify({players:team,moves:historyList}))}
 const t=(a,b)=>de?a:b, nameOf=(p,i)=>p.n||t('Spieler ','Player ')+(i+1)
 function save(k,v){try{if(v)localStorage.setItem(key+k,v);else localStorage.removeItem(key+k)}catch{stored=false}}
-function spirit(i){
-return `<svg viewBox="0 0 64 68" aria-hidden="true"><g fill="${colors[i]}" stroke="#31233f" stroke-width="2.4" stroke-linejoin="round"><path d="${['M32 22Q6 21 11 4Q29 3 32 22Q34 3 53 5Q52 21 32 22','M13 31L10 6L30 19H35L54 6L51 31','M21 22L15 5L28 12L33 2L38 12L51 5L44 24','M18 25Q-1 0 26 10L32 20Q44 -4 54 12L45 28'][i%4]}"/><path d="M6 48Q9 16 32 16Q56 16 58 48Q63 67 43 60Q32 69 21 60Q1 67 6 48Z"/></g><path fill="#fff" opacity=".32" d="M14 37Q18 19 34 21Q20 26 14 37"/><g fill="#28203b"><ellipse cx="22" cy="39" rx="3.3" ry="5"/><ellipse cx="42" cy="39" rx="3.3" ry="5"/></g><path d="M28 45Q32 50 36 45" stroke="#28203b" stroke-width="2" fill="none"/><path stroke="#fff9" stroke-width="3" d="M13 46h7M44 46h7"/></svg>`
+function spirit(i,crowned=false){
+return `<svg viewBox="0 0 64 68" aria-hidden="true"><g fill="${colors[i]}" stroke="#31233f" stroke-width="2.4" stroke-linejoin="round"><path d="${['M32 22Q6 21 11 4Q29 3 32 22Q34 3 53 5Q52 21 32 22','M13 31L10 6L30 19H35L54 6L51 31','M27 21V14A7 7 0 1 1 37 14V21','M18 25Q-1 0 26 10L32 20Q44 -4 54 12L45 28'][i%4]}"/><path d="M6 48Q9 16 32 16Q56 16 58 48Q63 67 43 60Q32 69 21 60Q1 67 6 48Z"/></g><path fill="#fff" opacity=".32" d="M14 37Q18 19 34 21Q20 26 14 37"/><g fill="#28203b"><ellipse cx="22" cy="39" rx="3.3" ry="5"/><ellipse cx="42" cy="39" rx="3.3" ry="5"/></g><path d="M28 45Q32 50 36 45" stroke="#28203b" stroke-width="2" fill="none"/><path stroke="#fff9" stroke-width="3" d="M13 46h7M44 46h7"/>${crowned?'<g fill="#ffcf48" stroke="#43264d" stroke-width="2.4" stroke-linejoin="round"><path d="M17 23L12 5L25 13L32 2L39 13L52 5L47 23Z"/><rect x="16" y="21" width="32" height="6" rx="3"/><path fill="#fff5b0" stroke="none" d="M32 10L36 16L32 20L28 16Z"/></g>':''}</svg>`
 }
 function draw(){
  de=(mode||navigator.languages.map(x=>x.split('-')[0]).find(x=>['de','en'].includes(x)))==='de'
@@ -82,7 +82,8 @@ function draw(){
  $('players').replaceChildren()
  team.forEach((p,i)=>{
  let b=document.createElement('button');b.className='player';b.setAttribute('aria-pressed',active===i)
- b.innerHTML=spirit(p.i)+'<span></span><b>'+(p.s>=30?'★ ':'')+p.s+'</b>';b.querySelector('span').textContent=nameOf(p,i)
+ b.innerHTML=spirit(p.i,p.crowned)+'<span></span><b>'+(p.s>=30?'★ ':'')+p.s+'</b>';b.querySelector('span').textContent=nameOf(p,i)
+ if(p.crowned)b.title=t('Letzte Partie gewonnen','Won the previous game')
  b.onclick=()=>{active=i;draw()};$('players').append(b)
  })
  $('hint').textContent=(stored?'':t('Speicher aus. ','Storage off. '))+t('Figur wählen, dann Punkte oder Zielfeld antippen.','Select a piece, then tap points or a target space.')
@@ -99,7 +100,7 @@ function track(){
  const group=team.filter(p=>Math.min(p.s,30)===n),el=document.createElement('button')
  el.style.left=x+a*(100-2*x)+'%';el.style.top=y+b*(100-2*y)+'%'
  el.className='cell'+(n%5?'':' special')+(n===30?' end':'')+(group.length?' taken':'')
- el.innerHTML='<div class="stack '+(group.length>2?'many':'')+'">'+group.map(p=>spirit(p.i)).join('')+'</div>'+n
+ el.innerHTML='<div class="stack '+(group.length>2?'many':'')+'">'+group.map(p=>spirit(p.i,p.crowned)).join('')+'</div>'+n
  el.onclick=()=>move(n);$('board').append(el)
  }
 }
@@ -191,12 +192,14 @@ function openBox(title,body){
 }
 $('edit').onclick=()=>{draft=structuredClone(team);editTeam()}
 function editTeam(){
- openBox(t('Figuren wählen','Choose pieces'),'<p>'+t('Tippe auf eine Figur, um sie zu wechseln.','Tap a piece to change it.')+'</p><div id="rows"></div><button class="wide" id="add">＋ '+t('Spieler hinzufügen','Add player')+'</button><button class="wide primary" id="apply">'+t('Übernehmen','Apply')+'</button>')
+ openBox(t('Figuren wählen','Choose pieces'),'<p>'+t('Tippe auf eine Figur, um sie zu wechseln.','Tap a piece to change it.')+'</p><div id="rows"></div><button class="wide" id="add">＋ '+t('Spieler hinzufügen','Add player')+'</button><button class="wide minor" id="uncrown">'+t('Krone zurücksetzen','Reset crown')+'</button><button class="wide primary" id="apply">'+t('Übernehmen','Apply')+'</button>')
  draft.forEach((p,i)=>{
  let r=document.createElement('div');r.className='row'
- r.innerHTML=`<button aria-label="${t('Figur','Piece')} ${i+1}" onclick="choose(${i})">${spirit(p.i)}</button><input maxlength="18" placeholder="${nameOf({n:''},i)}"><button ${draft.length<=1?'disabled':''} onclick="draft.splice(${i},1);editTeam()">−</button>`
+ r.innerHTML=`<button aria-label="${t('Figur','Piece')} ${i+1}" onclick="choose(${i})">${spirit(p.i,p.crowned)}</button><input maxlength="18" placeholder="${nameOf({n:''},i)}"><button ${draft.length<=1?'disabled':''} onclick="draft.splice(${i},1);editTeam()">−</button>`
  let input=r.querySelector('input');input.value=p.n;input.oninput=()=>p.n=input.value;$('rows').append(r)
  })
+ $('uncrown').disabled=!draft.some(p=>p.crowned)
+ $('uncrown').onclick=()=>{draft.forEach(p=>p.crowned=false);editTeam()}
  $('add').disabled=draft.length>=colors.length
  $('add').onclick=()=>{draft.push({id:crypto.randomUUID(),i:colors.findIndex((_,j)=>!draft.some(p=>p.i===j)),s:0,n:''});editTeam();$('add').scrollIntoView()}
  $('apply').onclick=()=>{team=draft;team.forEach(p=>p.n=p.n.trim());active=0;persist();modal.close();draw()}
@@ -206,8 +209,10 @@ function choose(i){
 }
 function pick(i,j){let other=draft.find(p=>p.i===j);if(other)other.i=draft[i].i;draft[i].i=j;editTeam()}
 function confirmReset(all){
- openBox(all?t('Daten löschen?','Delete data?'):t('Neues Spiel?','New game?'),'<p>'+(all?t('Namen, Punkte, Figurenwahl und Sprache auf diesem Gerät löschen.','Erase names, points, pieces and language on this device.'):t('Alle Figuren kehren auf Feld 0 zurück.','All pieces go back to space 0.'))+'</p><button class="wide primary" id="yes">'+t('Bestätigen','Confirm')+'</button><button class="wide" onclick="modal.close()">'+t('Abbrechen','Cancel')+'</button>')
- $('yes').onclick=()=>{if(all){team=fresh().map((p,id)=>({...p,id}));mode='';save('lang','');save('team','')}else{team.forEach(p=>p.s=0);historyList=[];persist()}active=0;historyList=[];modal.close();draw()}
+ const best=Math.max(...team.map(p=>p.s))
+ const award=best>=30
+ openBox(all?t('Daten löschen?','Delete data?'):t('Neues Spiel?','New game?'),'<p>'+(all?t('Namen, Punkte, Figurenwahl und Sprache auf diesem Gerät löschen.','Erase names, points, pieces and language on this device.'):t('Alle Figuren kehren auf Feld 0 zurück.','All pieces go back to space 0.')+(award?t(' Wer mit den meisten Punkten abschließt, trägt in der nächsten Partie die Krone.',' The highest scorers wear the crown next game.'):t(' Die Krone bleibt unverändert, solange niemand 30 Punkte erreicht hat.',' The crown stays unchanged until someone reaches 30 points.')))+'</p><button class="wide primary" id="yes">'+t('Bestätigen','Confirm')+'</button><button class="wide" onclick="modal.close()">'+t('Abbrechen','Cancel')+'</button>')
+ $('yes').onclick=()=>{if(all){team=fresh().map((p,id)=>({...p,id}));mode='';save('lang','');save('team','')}else{team.forEach(p=>{if(award)p.crowned=p.s===best;p.s=0});historyList=[];persist()}active=0;historyList=[];modal.close();draw()}
 }
 $('log').onclick=()=>{
  openBox($('log').title,historyList.length?'<div id="entries"></div>':'<p>'+t('Noch keine Punkteänderungen in diesem Spiel.','No score changes in this game yet.')+'</p>')
@@ -222,7 +227,7 @@ $('log').onclick=()=>{
  modal.scrollTop=0
 }
 function help(){
- openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.2.3 · '+t('01.01.2027 · Kleine Farbpunkte im Verlauf.','1 Jan 2027 · Small color dots in score history.')+'</p><p>1.2.2 · '+t('01.01.2027 · Sanfte Schritte und kompakter Punkteverlauf.','1 Jan 2027 · Soft steps and a compact score history.')+'</p><p>1.2.1 · '+t('01.01.2027 · Spielautor in der Anleitung ergänzt.','1 Jan 2027 · Added the game designer to the rules.')+'</p><p>1.2.0 · '+t('01.01.2027 · Zielklang, Teilen und Dixit-Regeln.','1 Jan 2027 · Finish sound, sharing and Dixit rules.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
+ openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.3.0 · '+t('01.01.2027 · Krone für den Sieg in der letzten Partie.','1 Jan 2027 · Crown for the previous game’s winners.')+'</p><p>1.2.3 · '+t('01.01.2027 · Kleine Farbpunkte im Verlauf.','1 Jan 2027 · Small color dots in score history.')+'</p><p>1.2.2 · '+t('01.01.2027 · Sanfte Schritte und kompakter Punkteverlauf.','1 Jan 2027 · Soft steps and a compact score history.')+'</p><p>1.2.1 · '+t('01.01.2027 · Spielautor in der Anleitung ergänzt.','1 Jan 2027 · Added the game designer to the rules.')+'</p><p>1.2.0 · '+t('01.01.2027 · Zielklang, Teilen und Dixit-Regeln.','1 Jan 2027 · Finish sound, sharing and Dixit rules.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
 }
 $('info').onclick=help;$('reset').onclick=()=>confirmReset(false);mobile.onchange=track;draw()
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
