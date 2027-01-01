@@ -1,4 +1,9 @@
 const words={
+ "Rezepte":"Recipes",
+ "Neues Abzeichen freigeschaltet!":"New badge unlocked!",
+ "Deine Abzeichen findest du im Stickeralbum unter Herausforderungen.":"Find your badges under Challenges in the sticker album.",
+ "1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!":"1.5 · 1 Jan 2027 · Album section for badges and Sock alert!",
+
  "Aufgabe wählen · 3 Leben":"Choose a goal · 3 lives",
  "AUFGABE WÄHLEN":"CHOOSE A GOAL",
  "3 Leben":"3 lives",
@@ -31,7 +36,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.4": "Unofficial fan project · 1.4",
+ "Inoffizielles Fanprojekt · 1.5": "Unofficial fan project · 1.5",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",

@@ -164,3 +164,9 @@ html, body, body * { touch-action: manipulation; }
 #goalList button:hover,#goalList button:focus-visible{background:#ffe5a7;border-color:#946035}
 #goalList button:active{transform:translateY(2px);box-shadow:none}
 @media(max-width:390px){#choices #goalsBtn{font-size:1rem;gap:8px}#choices #goalsBtn img{width:46px}}
+.album-tabs{display:grid;grid-template-columns:2fr 3fr;gap:6px;margin:17px auto 12px;max-width:570px}
+.album-tabs button{font-weight:700;color:#315d50;border:1px solid #c9cdb6;border-radius:16px;background:#fffdf6;padding:10px 3px;display:grid;justify-items:center;gap:4px;min-width:0;font-size:clamp(.77rem,3.55vw,1rem)}
+.album-tabs button[aria-pressed=true]{color:#fff7de;background:#205946;border-color:#164436;box-shadow:0 3px #103d32}
+.album-tabs img{width:30px;height:30px}
+.album-tabs small{font-weight:600;font-variant-numeric:tabular-nums}
+.album-tabs button[aria-pressed=true] small{color:#ffda8c}

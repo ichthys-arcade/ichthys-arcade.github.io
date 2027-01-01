@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="250" viewBox="-120 -106 240 250">
+ <style>@media(prefers-reduced-motion:no-preference){
+ .medal{animation:swing 1s ease-in-out 2}.art{animation:hop .85s ease-in-out 2}.glints{animation:shine .75s ease-out 3}
+ @keyframes swing{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}70%{transform:rotate(6deg)}}
+ @keyframes hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-5px)}}
+ @keyframes shine{0%,100%{opacity:.18}45%{opacity:1}}}</style>
+ <g stroke="#382123" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+ <g class="medal">
+ <g fill="#dd5145"><path d="M-56 34L-78 117L-44 105L-26 132L-5 55Z"/><path d="M55 34L78 117L44 105L26 132L5 55Z"/></g>
+ <path stroke="#ffe497" d="M-38 70L-47 97M38 70L47 97"/>
+ <circle r="82" fill="#e69a36"/><circle cy="-4" r="80" fill="#ffcf55"/>
+ <circle cy="-4" r="63" fill="#8dd0b3"/>
+ <path stroke="#fff4b1" fill="none" stroke-width="7" d="M-63 -38Q-49 -64 -24 -71"/>
+ <g class="art" stroke-width="4"><path fill="#fff9e7" d="M-31 28L-34 0C-66 -8 -47 -48 -23 -37C-16 -65 23 -61 25 -37C53 -47 61 -5 34 1L30 28Z"/>
+ <path fill="#ffdfaa" d="M-32 14Q0 21 32 14L30 29Q0 37 -31 29Z"/>
+ <path d="M-17 1L-20 -13M0 2V-16M17 1L20 -13" stroke="#bc9463"/>
+ <path fill="#5ac18a" d="M-26 27L-16 17L-4 28L20 4L31 14L-4 49Z"/></g></g>
+ <g class="glints" fill="#ffe673" stroke-width="3.5"><path d="M82 -85Q84 -65 102 -62Q84 -59 82 -40Q78 -59 62 -62Q78 -65 82 -85Z"/><path d="M-94 18Q-92 32 -80 35Q-92 37 -94 51Q-97 37 -109 35Q-97 32 -94 18Z"/></g>
+ </g></svg>

@@ -42,11 +42,12 @@ const goals=[
  {id:'ten',name:translate('Sockenjäger'),desc:translate('Sammle zehn Socken in einer Runde. Leeren setzt den Zähler nicht zurück.'),limit:10,value:()=>socksCaught}
 ]
 const medals=new Set(goals.filter(g=>pref(g.id)==='yes').map(g=>g.id))
-let selectedGoal=goals[0]
+let selectedGoal=goals[0],newMedal=false
 function activeGoal(){return mode==='mission'?selectedGoal:null}
 function updateTasks(){
  const g=activeGoal()
  if(!g||lives<=0||g.value()<g.limit)return
+ newMedal=!medals.has(g.id)
  medals.add(g.id)
  remember(g.id,'yes')
  finished=true

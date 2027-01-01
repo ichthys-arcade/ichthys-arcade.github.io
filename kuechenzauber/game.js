@@ -61,7 +61,7 @@ let lives=3,activeTime=0,streak=0,socksCaught=0
 const hasLives=()=>mode==='solo'||mode==='mission'
 const timed=()=>mode==='host'||mode==='guest'
 function speed(){return hasLives()?1+2.5*(1-Math.exp(-activeTime/180000)):1}
-function startRound(){hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(translate('Fange Woodstock für Zeitlupe!'));render();hud();}
+function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(translate('Fange Woodstock für Zeitlupe!'));render();hud();}
 function completed(){return served}
 function full(){return basket.length>=5}
 function setStatus(t,bad=false,lostLife=false){
@@ -69,7 +69,9 @@ function setStatus(t,bad=false,lostLife=false){
  $('status').classList.toggle('blocked',full())
  $('status').textContent=t;$('status').classList.toggle('bad',bad)}
 function unlock(r){const fresh=!album.has(r.id);album.add(r.id);try{localStorage.setItem('kuechenzauber.album.v1',JSON.stringify([...album]))}catch{}recent.push({r,fresh});renderAlbumCount();}
-function renderAlbumCount(){$('owned').textContent=album.size+translate(' von ')+REWARDS.length+translate(' gesammelt')}
+function renderAlbumCount(){
+ $('owned').textContent=(album.size+medals.size)+translate(' von ')+(REWARDS.length+goals.length)+translate(' gesammelt')
+}
 let drops=[],deck=[],clock=0,last=0,slow=0,holds=new Map(),next=0,turn=0
 const field=$('board')
 let fieldHeight=field.clientHeight,dropHeight=field.clientWidth>500?53:44
@@ -230,22 +232,36 @@ function showEnd(){
  const timeout=(hasLives()&&lives===0)||(timed()&&remaining<=0&&completed()<RECIPES.length)
  const final=timeout?{r:{id:'sandwich',reward:translate('Woodstock im Sandwich')}}:recent.shift()
  const picture=$('endPicture')
- picture.src='assets/'+(final?.r.id||'chefs')+'.png'
- picture.alt=final?.r.reward||translate('Die beiden Köche')
- $('finalNew').textContent=final?.fresh?translate('Neuer Sticker freigeschaltet!'):''
+ const badge=activeGoal()&&!timeout&&selectedGoal.value()>=selectedGoal.limit
+ picture.src=badge?'assets/'+selectedGoal.id+'.svg':'assets/'+(final?.r.id||'chefs')+'.png'
+ picture.alt=badge?selectedGoal.name:final?.r.reward||translate('Die beiden Köche')
+ $('finalNew').textContent=[badge&&newMedal?translate('Neues Abzeichen freigeschaltet!'):'',final?.fresh?translate('Neuer Sticker freigeschaltet!'):''].filter(Boolean).join(' ')
  hidePrize()
  $('endTitle').textContent='Bon appétit!';$('endText').textContent=translate('Alle drei Gerichte sind fertig!');result();$('endDialog').showModal();endPending=false;}
-function openAlbum(){
- $('summary').textContent=$('owned').textContent+translate(' · Zum Abspielen antippen')
+let albumSummary=''
+function openAlbum(challenges=false){
+ const recipes=COOKBOOK.map(r=>({...r,known:album.has(r.id),src:'assets/'+r.id+'.png'}))
+ const awards=goals.map(g=>({id:g.id,title:g.name,reward:g.name,desc:g.desc,known:medals.has(g.id),src:'assets/'+g.id+'.svg'}))
+ awards.push({...SOCKS,known:album.has(SOCKS.id),src:'assets/socks.png'})
+ const count=list=>list.filter(r=>r.known).length
+ const entries=challenges?awards:recipes
+ $('recipeCount').textContent=count(recipes)+' / '+recipes.length
+ $('badgeCount').textContent=count(awards)+' / '+awards.length
+ $('recipesTab').setAttribute('aria-pressed',String(!challenges))
+ $('badgesTab').setAttribute('aria-pressed',String(challenges))
+ albumSummary=count(entries)+translate(' von ')+entries.length+translate(' gesammelt')+(count(entries)?translate(' · Zum Abspielen antippen'):'')
+ $('summary').textContent=albumSummary
  $('search').value=''
- $('albumGrid').innerHTML=[...REWARDS].sort((a,b)=>Number(album.has(b.id))-Number(album.has(a.id))).map(r=>{
- const known=album.has(r.id)
- const ingredients=(r.needs||[]).map(id=>ITEMS[id].name).join(' · ')
- return '<div class="album-card">'+(known?'<img src="assets/'+r.id+'.png" alt="'+r.reward+'"><strong>'+r.reward+'</strong><span>'+(ingredients||r.desc)+'</span>':'<div class="locked-art" aria-hidden="true"></div><strong>'+(r.title)+'</strong><span>'+(r.needs?translate('Noch gesperrt'):r.desc)+'</span>')+tier(r,true)+'</div>'
+ $('albumGrid').innerHTML=entries.sort((a,b)=>Number(b.known)-Number(a.known)).map(r=>{
+  const ingredients=(r.needs||[]).map(id=>ITEMS[id].name).join(' · ')
+  const art=r.known?'<img src="'+r.src+'" alt="'+r.reward+'">':'<div class="locked-art" aria-hidden="true"></div>'
+  return '<div class="album-card">'+art+'<strong>'+(r.known?r.reward:r.title)+'</strong><span>'+(r.needs&&!r.known?translate('Noch gesperrt'):ingredients||r.desc)+'</span>'+tier(r,true)+'</div>'
  }).join('')
- $('albumDialog').showModal()
+ if(!$('albumDialog').open)$('albumDialog').showModal()
+ $('albumDialog').scrollTop=0
 }
-$('collection').onclick=()=>openAlbum()
+$('collection').onclick=$('recipesTab').onclick=()=>openAlbum()
+$('badgesTab').onclick=()=>openAlbum(true)
 $('search').oninput=()=>{
  let n=0
  for(const card of $('albumGrid').children){
@@ -253,7 +269,7 @@ $('search').oninput=()=>{
  card.style.display=match?'':'none'
  if(match)n++
  }
- $('summary').textContent=n?$('owned').textContent+translate(' · Zum Abspielen antippen'):translate('Keine passenden Sticker gefunden.')
+ $('summary').textContent=n?albumSummary:translate('Keine passenden Sticker gefunden.')
 }
 function closeAlbum(){$('albumDialog').close();}
 $('clearBtn').addEventListener('click',()=>{
@@ -267,6 +283,6 @@ $('nextRound').addEventListener('click',()=>{begin(mode==='guest'?'host':mode)})
 $('resetBtn').addEventListener('click',()=>{if(finished){startRound();return}$('resetDialog').showModal()});
 $('confirmReset').addEventListener('click',()=>{$('resetDialog').close();startRound()});$('cancelReset').addEventListener('click',()=>$('resetDialog').close());
 $('albumDialog').addEventListener('cancel',e=>{e.preventDefault();closeAlbum()});$('endDialog').addEventListener('cancel',e=>{e.preventDefault()});
-finished=true;renderAlbumCount();
+finished=true;
 
 requestAnimationFrame(tick);

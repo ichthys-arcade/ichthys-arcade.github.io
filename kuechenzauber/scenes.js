@@ -7,7 +7,7 @@ function mount(img){
  parent.querySelector('canvas,.delivery')?.remove()
  img.onload=null
  const original=img.src
- const asset=({sandwich:'peek',sacher:'sacher',zapiekanka:'zapiekanka',carbonara:'carbonara',pancake:'pancake',waffles:'waffles',fondue:'fondue',ragu:'ragu',pierogi:'dumplings',schlipfkrapfen:'tyrol',pizza:'delivery',chefs:'stir',halloween:'magic',socks:'laundry',agnes:'cookies',burger:'snack'})[original.split('/').pop().split('.')[0]]
+ const asset=({perfect:'perfect',ten:'ten',sandwich:'peek',sacher:'sacher',zapiekanka:'zapiekanka',carbonara:'carbonara',pancake:'pancake',waffles:'waffles',fondue:'fondue',ragu:'ragu',pierogi:'dumplings',schlipfkrapfen:'tyrol',pizza:'delivery',chefs:'stir',halloween:'magic',socks:'laundry',agnes:'cookies',burger:'snack'})[original.split('/').pop().split('.')[0]]
  if(asset&&!reduce.matches){
  img.hidden=false;img.style.display=''
  const movie=new Image()

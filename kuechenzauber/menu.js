@@ -126,6 +126,6 @@ function route(){
  const other=parseInvite(location.href)
  if(other){home();invite(other);history.replaceState(null,'',location.pathname)}
 }
-initExtras();home();route()
+initExtras();renderAlbumCount();home();route()
 window.addEventListener('hashchange',()=>{if($('menu').open)route()})
 $('cookbook').innerHTML=COOKBOOK.map(r=>'<li><strong>'+r.title+'</strong> · '+r.needs.map(id=>ITEMS[id].name).join(', ')+'</li>').join('')
