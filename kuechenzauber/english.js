@@ -1,4 +1,5 @@
 const words={
+ "1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen":"1.6.1 · 1 Jan 2027 · Translucent glasses without frames",
  "Wasserglas": "Tumbler",
  "Weinglas": "Wine glass",
  "Cocktailglas": "Cocktail glass",
@@ -50,7 +51,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.6": "Unofficial fan project · 1.6",
+ "Inoffizielles Fanprojekt · 1.6.1": "Unofficial fan project · 1.6.1",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",

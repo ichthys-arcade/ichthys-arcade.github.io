@@ -173,5 +173,4 @@ html, body, body * { touch-action: manipulation; }
 .glass-guide{display:flex;justify-content:space-evenly;gap:4px;padding:8px;background:#d9efe7;border-radius:16px}
 .glass-guide img{width:min(16%,47px)}
 #garden .drop.glass{pointer-events:auto;opacity:1;cursor:pointer}
-#garden .drop.glass img{filter:drop-shadow(0 1px 2px #fff);width:auto}
-.drop.glass:after{content:"";position:absolute;inset:0 6%;background:#fff9cc8c;border:1.5px solid #fff9dc;border-radius:50%;z-index:-1}
+#garden .drop.glass img{filter:none;width:auto}
