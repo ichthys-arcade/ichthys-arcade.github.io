@@ -39,7 +39,7 @@ function begin(m,other=null){
  startRound()
  if(mode==='free')return
  $('previewMode').textContent=timed()?translate('60 SEKUNDEN'):translate('ÜBERLEBEN · 3 LEBEN')
- $('previewRule').textContent=timed()?translate('Koche alle drei Gerichte vor Ablauf der Zeit.'):translate('Das Tempo steigt. Jeder volle Mischkorb kostet ein Leben.')
+ $('previewRule').textContent=timed()?translate('Koche alle drei Gerichte vor Ablauf der Zeit.'):translate('Das Tempo steigt. Jede überzählige Zutat kostet ein Leben und landet im Korb. Socken sind sicher.')
  $('previewList').innerHTML=RECIPES.map(r=>
   '<article><img src="assets/'+r.id+'.png" alt=""><div><h3>'+r.title+'</h3>'+tier(r,true)+
   '<div class="preview-items" role="img" aria-label="'+r.needs.map(id=>ITEMS[id].name).join(', ')+'">'+r.needs.map(itemArt).join('')+'</div></div></article>'

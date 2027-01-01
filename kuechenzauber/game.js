@@ -62,8 +62,8 @@ function speed(){return mode==='solo'?1+2.5*(1-Math.exp(-activeTime/180000)):1}
 function startRound(){hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;updateTasks();setSky();round++;holds.clear();state=seed;RECIPES=shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(translate('Fange Woodstock für Zeitlupe!'));render();hud();}
 function completed(){return served}
 function full(){return basket.length>=5}
-function setStatus(t,bad=false){
- if(full()){t=mode==='solo'?translate('Korb voll! −1 Leben · Jetzt leeren'):translate('Korb voll! Erst leeren, dann sammeln.');bad=true}
+function setStatus(t,bad=false,lostLife=false){
+ if(full()){t=lostLife?translate('Korb voll! −1 Leben · Jetzt leeren'):translate('Korb voll! Erst leeren, dann sammeln.');bad=true}
  $('status').classList.toggle('blocked',full())
  $('status').textContent=t;$('status').classList.toggle('bad',bad)}
 function unlock(r){const fresh=!album.has(r.id);album.add(r.id);try{localStorage.setItem('kuechenzauber.album.v1',JSON.stringify([...album]))}catch{}recent.push({r,fresh});renderAlbumCount();}
@@ -128,7 +128,7 @@ window.onpointerup=e=>{
   const slot=Array.prototype.indexOf.call($('recipes').children,dest)
   if(slot>=0&&accepts(slot,d.id)){take(d,slot);return}
   const target=firstTray(d.id)
-  if(target>=0||dest!==$('basket')){
+  if(target>=0||(mode!=='solo'&&dest!==$('basket'))){
    removeDrop(d)
    streak=0;updateTasks()
    setStatus(target<0?translate('Zieh den Fund in den Korb.'):translate('Versuch es bei ')+RECIPES[target].title+'!',true)
@@ -193,15 +193,18 @@ function collect(i,slot){
   board[i]=null
   if(id==='sock')socksCaught++;else streak=0
   basket.push(id)
+  const lostLife=mode==='solo'&&id!=='sock'&&firstTray(id)<0
+  if(lostLife){
+   lives--
+   if(lives===0){finished=true;endPending=true;holds.clear()}
+  }
   if(basket.length===5&&basket.every(x=>x==='sock')){
    bonus+=SOCK_BONUS
    unlock(SOCKS)
    basket=[];puff()
    setStatus(translate('Sockenalarm! +')+SOCK_BONUS+translate(' Punkte'))
-  }else if(full()){
-   if(mode==='solo'&&--lives===0){finished=true;endPending=true;holds.clear()}
-   setStatus()
-  }
+  }else if(lostLife)setStatus(item.name+translate(' im Korb · −1 Leben'),true,true)
+  else if(full())setStatus()
   else if(id==='sock')setStatus(translate('Socken: ')+basket.filter(x=>x==='sock').length+translate(' von 5'))
   else setStatus(item.name+translate(' landet im Korb.'))
  }
