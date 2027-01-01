@@ -40,14 +40,20 @@ dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091
  .player svg{width:clamp(34px,5.5vh,48px)}
  footer{margin:9px 0 12px}
 }
+#log{padding:9px;color:var(--gold)}
+.entry{display:grid;grid-template-columns:30px 32px 1fr auto auto;gap:8px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.entry span{overflow-wrap:anywhere}.entry small{color:#adb8d8}.entry b{color:#81e9ca}.entry b.minus{color:#ffa698}
+@media(max-width:410px){header{gap:4px}header h1{font-size:23px}header small{display:none}header select{max-width:85px}#log{padding:6px}}
 </style>
-<header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
-<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.0.1</button></footer><dialog id="modal"></dialog>
+<header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="log" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
+<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.1.0</button></footer><dialog id="modal"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='ichthys.sternpfad.',colors=['#ff756b','#56dacf','#ffc452','#bd93ff','#8dce59','#6cb5ff','#ff93cd','#ff9849','#fff1d4','#94a1bf','#cced66','#df617c']
 const fresh=()=>[0,1,2,3].map(i=>({i,n:'',s:0}))
 let team=fresh(),active=0,mode='',draft,historyList=[],de,stored=true
-try{team=JSON.parse(localStorage.getItem(key+'team'))||team;mode=localStorage.getItem(key+'lang')||''}catch{stored=false}
+try{const state=JSON.parse(localStorage.getItem(key+'team'));if(state){team=state.players||state;historyList=state.moves||[]}mode=localStorage.getItem(key+'lang')||''}catch{stored=false}
+team.forEach((p,i)=>p.id??=i)
+function persist(){save('team',JSON.stringify({players:team,moves:historyList}))}
 const t=(a,b)=>de?a:b, nameOf=(p,i)=>p.n||t('Spieler ','Player ')+(i+1)
 function save(k,v){try{if(v)localStorage.setItem(key+k,v);else localStorage.removeItem(key+k)}catch{stored=false}}
 function spirit(i){
@@ -61,7 +67,8 @@ function draw(){
  $('sub').textContent=t('Punktebrett für Dixit','Scoreboard for Dixit')
  $('title').textContent=t('Spielrunde','Players')
  $('edit').textContent=t('Figuren wählen','Choose pieces')
- $('undo').disabled=!historyList.length;$('undo').title=t('Rückgängig','Undo')
+ $('log').title=$('log').ariaLabel=t('Punkteverlauf','Score history')
+ $('undo').disabled=!team.some(p=>p.id===historyList.at(-1)?.id);$('undo').title=t('Rückgängig','Undo')
  $('info').title=t('Hilfe','Help')
  $('privacy').textContent=t('Datenschutz','Privacy');$('legal').textContent=t('Impressum','Legal notice')
  $('reset').textContent=t('Neues Spiel','New game')
@@ -91,9 +98,9 @@ function track(){
 }
 function move(s){
  let p=team[active];if(s<0||s===p.s)return
- historyList.push([active,p.s]);p.s=s;save('team',JSON.stringify(team));draw()
+ historyList.push({id:p.id,from:p.s,to:s,n:p.n,index:active,i:p.i});p.s=s;persist();draw()
 }
-$('undo').onclick=()=>{let [i,s]=historyList.pop();active=i;team[i].s=s;save('team',JSON.stringify(team));draw()}
+$('undo').onclick=()=>{let last=historyList.pop();active=team.findIndex(p=>p.id===last.id);team[active].s=last.from;persist();draw()}
 $('lang').onchange=e=>{mode=e.target.value;save('lang',mode);draw()}
 const modal=$('modal')
 function openBox(title,body){
@@ -109,8 +116,8 @@ function editTeam(){
  let input=r.querySelector('input');input.value=p.n;input.oninput=()=>p.n=input.value;$('rows').append(r)
  })
  $('add').disabled=draft.length>=colors.length
- $('add').onclick=()=>{draft.push({i:colors.findIndex((_,j)=>!draft.some(p=>p.i===j)),s:0,n:''});editTeam();$('add').scrollIntoView()}
- $('apply').onclick=()=>{team=draft;team.forEach(p=>p.n=p.n.trim());active=0;historyList=[];save('team',JSON.stringify(team));modal.close();draw()}
+ $('add').onclick=()=>{draft.push({id:crypto.randomUUID(),i:colors.findIndex((_,j)=>!draft.some(p=>p.i===j)),s:0,n:''});editTeam();$('add').scrollIntoView()}
+ $('apply').onclick=()=>{team=draft;team.forEach(p=>p.n=p.n.trim());active=0;persist();modal.close();draw()}
 }
 function choose(i){
  openBox(t('Figur auswählen','Choose piece'),'<div id="choices">'+colors.map((_,j)=>`<button aria-label="${j+1}" aria-pressed="${draft[i].i===j}" onclick="pick(${i},${j})">${spirit(j)}</button>`).join('')+'</div><p>'+t('Vergebene Figuren werden getauscht.','Taken pieces will be swapped.')+'</p>')
@@ -118,10 +125,22 @@ function choose(i){
 function pick(i,j){let other=draft.find(p=>p.i===j);if(other)other.i=draft[i].i;draft[i].i=j;editTeam()}
 function confirmReset(all){
  openBox(all?t('Daten löschen?','Delete data?'):t('Neues Spiel?','New game?'),'<p>'+(all?t('Namen, Punkte, Figurenwahl und Sprache auf diesem Gerät löschen.','Erase names, points, pieces and language on this device.'):t('Alle Figuren kehren auf Feld 0 zurück.','All pieces go back to space 0.'))+'</p><button class="wide primary" id="yes">'+t('Bestätigen','Confirm')+'</button><button class="wide" onclick="modal.close()">'+t('Abbrechen','Cancel')+'</button>')
- $('yes').onclick=()=>{if(all){team=fresh();mode='';save('lang','');save('team','')}else{team.forEach(p=>p.s=0);save('team',JSON.stringify(team))}active=0;historyList=[];modal.close();draw()}
+ $('yes').onclick=()=>{if(all){team=fresh().map((p,id)=>({...p,id}));mode='';save('lang','');save('team','')}else{team.forEach(p=>p.s=0);historyList=[];persist()}active=0;historyList=[];modal.close();draw()}
+}
+$('log').onclick=()=>{
+ openBox($('log').title,historyList.length?'<p>'+t('Aktuelles Spiel · Neueste Züge zuerst','Current game · Latest moves first')+'</p><div id="entries"></div>':'<p>'+t('Noch keine Punkteänderungen in diesem Spiel.','No score changes in this game yet.')+'</p>')
+ for(let k=historyList.length-1;k>=0;k--){
+  const m=historyList[k],p=team.find(player=>player.id===m.id)||m,d=m.to-m.from
+  const row=document.createElement('div')
+  row.className='entry'
+  row.innerHTML='<small>#'+(k+1)+'</small>'+spirit(p.i)+'<span></span><b class="'+(d<0?'minus':'')+'">'+(d>0?'+':'')+d+'</b><strong>'+m.from+' → '+m.to+'</strong>'
+  row.querySelector('span').textContent=nameOf(p,team.includes(p)?team.indexOf(p):m.index)
+  $('entries').append(row)
+ }
+ modal.scrollTop=0
 }
 function help(){
- openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
+ openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
 }
 $('info').onclick=help;$('reset').onclick=()=>confirmReset(false);mobile.onchange=track;draw()
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
