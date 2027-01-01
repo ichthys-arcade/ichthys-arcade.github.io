@@ -66,7 +66,7 @@ document.querySelector('#instructions').onclick = () => {
   help.scrollTop = 0
 }
 
-document.querySelector('#share').onclick = async () => {
+async function shareGame(fromMain = false) {
   // Always share the public game root, without a query string or a fragment.
   const url = new URL('./', location.href).href
   shareStatus.textContent = ''
@@ -86,10 +86,18 @@ document.querySelector('#share').onclick = async () => {
     shareStatus.textContent = 'Select and copy the game link below.'
     shareLink.value = url
     shareLink.hidden = false
+  }
+  if (fromMain && !help.open) {
+    help.showModal()
+    shareStatus.scrollIntoView?.({ block: 'center' })
+  }
+  if (!shareLink.hidden) {
     shareLink.focus()
     shareLink.select()
   }
 }
+document.querySelector('#share').onclick = () => shareGame()
+document.querySelector('#share-main')?.addEventListener('click', () => shareGame(true))
 const output = document.querySelector('output')
 const seal = document.querySelector('#seal')
 seal.onclick = () => {
