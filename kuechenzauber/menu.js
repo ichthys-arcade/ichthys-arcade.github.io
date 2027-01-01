@@ -6,14 +6,14 @@ function randomDraw(){
 function points(){return correct*100+bonus+(timed()&&completed()===RECIPES.length?Math.floor(remaining/1000)*10:0)}
 function hud(){
  const meter=$('livesArt')
- if(meter.hidden!==(mode!=='solo'))meter.hidden=mode!=='solo'
- if(mode==='solo'&&meter.shownLives!==lives){
+ if(meter.hidden!==(!hasLives()))meter.hidden=!hasLives()
+ if(hasLives()&&meter.shownLives!==lives){
   meter.shownLives=lives
   meter.innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<lives?'life':'lost')+'" aria-hidden="true"></i>').join('')
   meter.setAttribute('role','img')
   meter.setAttribute('aria-label',translate('Leben')+': '+lives+'/3')
  }
- const label=mode==='solo'?''+(correct*100+bonus)+translate(' Pkt.'):mode==='free'?translate('Freies Spiel · ')+(correct*100+bonus)+translate(' Pkt.'):Math.ceil(remaining/1000)+' s · '+(correct*100+bonus)+translate(' Pkt.')
+ const label=hasLives()?''+(correct*100+bonus)+translate(' Pkt.'):mode==='free'?translate('Freies Spiel · ')+(correct*100+bonus)+translate(' Pkt.'):Math.ceil(remaining/1000)+' s · '+(correct*100+bonus)+translate(' Pkt.')
  if($('roundLabel').textContent!==label)$('roundLabel').textContent=label
 }
 function screen(id){for(const key of ['choices','duel','challenge'])$(key).hidden=key!==id}
@@ -40,6 +40,10 @@ function begin(m,other=null){
  if(mode==='free')return
  $('previewMode').textContent=timed()?translate('60 SEKUNDEN'):translate('ÜBERLEBEN · 3 LEBEN')
  $('previewRule').textContent=timed()?translate('Koche alle drei Gerichte vor Ablauf der Zeit.'):translate('Das Tempo steigt. Jede überzählige Zutat kostet ein Leben und landet im Korb. Socken sind sicher.')
+ if(activeGoal()){
+  $('previewMode').textContent=selectedGoal.name+' · '+translate('3 Leben')
+  $('previewRule').textContent=selectedGoal.desc+' '+$('previewRule').textContent
+ }
  $('previewList').innerHTML=RECIPES.map(r=>
   '<article><img src="assets/'+r.id+'.png" alt=""><div><h3>'+r.title+'</h3>'+tier(r,true)+
   '<div class="preview-items" role="img" aria-label="'+r.needs.map(id=>ITEMS[id].name).join(', ')+'">'+r.needs.map(itemArt).join('')+'</div></div></article>'
@@ -74,7 +78,15 @@ function result(){
  $('shareStatus').textContent=''
  $('pass').hidden=mode!=='host'
  $('nextRound').textContent=duel?translate('Neues Duell'):translate('Noch eine Runde')
- if(mode==='solo'){
+ if(activeGoal()){
+  const won=lives>0&&selectedGoal.value()>=selectedGoal.limit
+  $('endTitle').textContent=won?translate('Aufgabe geschafft!'):translate('Keine Leben mehr!')
+  $('endText').textContent=selectedGoal.name+' · '+selectedGoal.value()+' / '+selectedGoal.limit+' · '+score+translate(' Punkte')
+  $('nextRound').textContent=translate('Erneut versuchen')
+  if(won)$('nextRound').textContent=translate('Noch einmal spielen')
+  return
+ }
+ if(hasLives()){
   $('endTitle').textContent=translate('Keine Leben mehr!')
   $('endText').textContent=score+translate(' Punkte · ')+served+translate(' Gerichte · ')+socksCaught+translate(' Socken')
   return
@@ -106,7 +118,7 @@ $('joinBtn').onclick=()=>invite(parseInvite($('joinUrl').value.trim()))
 $('back').onclick=$('decline').onclick=()=>screen('choices')
 $('home').onclick=$('quit').onclick=home
 $('menu').oncancel=e=>e.preventDefault()
-$('pauseBtn').onclick=()=>{if(!finished){$('goalProgress').innerHTML=goalCards(true);$('pause').showModal()}}
+$('pauseBtn').onclick=()=>{if(!finished){$('goalProgress').innerHTML=activeGoal()?'<div class="goal">'+goalCard(selectedGoal,true)+'</div>':'';$('pause').showModal()}}
 $('resume').onclick=()=>$('pause').close()
 $('guideBtn').onclick=$('rules').onclick=()=>$('guide').showModal()
 $('okGuide').onclick=()=>$('guide').close()

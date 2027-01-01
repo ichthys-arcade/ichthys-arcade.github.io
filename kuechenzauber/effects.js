@@ -1,6 +1,6 @@
 const pref=k=>{try{return localStorage.getItem('kuechenzauber.'+k)}catch{return null}}
 function remember(k,v){try{localStorage.setItem('kuechenzauber.'+k,v)}catch{}}
-let audioOn=pref('audio')!=='off',audioCtx,awardTimer
+let audioOn=pref('audio')!=='off',audioCtx
 function prepareAudio(){
  const Audio=window.AudioContext||window.webkitAudioContext
  if(!Audio||!audioOn)return
@@ -42,18 +42,30 @@ const goals=[
  {id:'ten',name:translate('Sockenjäger'),desc:translate('Sammle zehn Socken in einer Runde. Leeren setzt den Zähler nicht zurück.'),limit:10,value:()=>socksCaught}
 ]
 const medals=new Set(goals.filter(g=>pref(g.id)==='yes').map(g=>g.id))
+let selectedGoal=goals[0]
+function activeGoal(){return mode==='mission'?selectedGoal:null}
 function updateTasks(){
- for(const g of goals){
-  if(g.value()<g.limit||medals.has(g.id))continue
-  medals.add(g.id);remember(g.id,'yes')
-  $('award').textContent=g.name+translate(' geschafft!')
-  $('award').hidden=false
-  clearTimeout(awardTimer)
-  awardTimer=setTimeout(()=>$('award').hidden=true,2600)
- }
+ const g=activeGoal()
+ if(!g||lives<=0||g.value()<g.limit)return
+ medals.add(g.id)
+ remember(g.id,'yes')
+ finished=true
+ endPending=true
+ holds.clear()
 }
-function goalCards(progress){
- return goals.map(g=>'<div class="goal"><b class="badge'+(medals.has(g.id)?' earned':'')+'">'+g.name+'</b><strong>'+(progress?Math.min(g.limit,g.value())+' / '+g.limit:medals.has(g.id)?translate('Geschafft'):translate('Offen'))+'</strong><p>'+g.desc+'</p></div>').join('')
+function goalCard(g,playing=false){
+ const done=medals.has(g.id)
+ const status=playing?g.value()+' / '+g.limit:done?translate('Geschafft'):translate('Offen')
+ return '<b class="badge'+(done?' earned':'')+'">'+g.name+'</b><strong>'+status+'</strong><p>'+g.desc+'</p>'
+}
+function chooseGoal(){
+ $('goalList').innerHTML=goals.map(g=>'<button type="button" class="goal" id="pick-'+g.id+'">'+goalCard(g)+'</button>').join('')
+ for(const g of goals)$('pick-'+g.id).onclick=()=>{
+  selectedGoal=g
+  $('goals').close()
+  begin('mission')
+ }
+ $('goals').showModal()
 }
 function initExtras(){
  const labels=()=>{for(const id of ['menuAudio','pauseAudio']){
@@ -64,6 +76,6 @@ function initExtras(){
  $('menuAudio').onclick=$('pauseAudio').onclick=()=>{
   audioOn=!audioOn;remember('audio',audioOn?'on':'off');labels();prepareAudio();sound()
  }
- $('goalsBtn').onclick=()=>{$('goalList').innerHTML=goalCards(false);$('goals').showModal()}
+ $('goalsBtn').onclick=chooseGoal
  $('goalClose').onclick=()=>$('goals').close()
 }
