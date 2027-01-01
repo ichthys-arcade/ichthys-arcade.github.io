@@ -23,13 +23,13 @@
   <button class="small-btn" id="pauseBtn">Pause</button>
 </header>
 <section class="hero">
-  <div class="hero-copy"><span class="round-label" id="roundLabel">REZEPT-RUNDE 1</span><h2>Heute wird gekocht!</h2><p id="subtitle">Tippe die Zutaten an und fülle eure Rezepttabletts.</p><div class="progress-label"><span>Gerichte fertig</span><b id="progressText">0 / 3</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
+  <div class="hero-copy"><span id="livesArt" hidden></span><span class="round-label" id="roundLabel">REZEPT-RUNDE 1</span><h2>Heute wird gekocht!</h2><p id="subtitle">Tippe die Zutaten an und fülle eure Rezepttabletts.</p><div class="progress-label"><span>Gerichte fertig</span><b id="progressText">0 / 3</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
   <aside id="prize" hidden aria-live="polite"><div><img id="rewardImage" alt=""></div><small id="fresh"></small></aside><img class="chef-sticker" src="assets/chefs.png" alt="Snoopy und Woodstock kochen gemeinsam">
 </section>
 <main class="game">
 <section class="play-panel panel" aria-label="Zutaten sammeln">
   <div class="garden" id="garden" aria-label="Antippbare Zutaten">
-    <i class="plant plant-one" aria-hidden="true">❋</i><i class="plant plant-two" aria-hidden="true">✿</i>
+    <i class="plant plant-one" aria-hidden="true"></i><i class="plant plant-two" aria-hidden="true"></i>
     <div class="clouds" aria-hidden="true"><i></i><i></i><i></i></div><div id="board" class="ingredient-grid"></div>
   </div>
   <div id="award" hidden role="status"></div><div id="status" class="status" role="status" aria-live="polite">Wähle eine Zutat aus dem Garten.</div>
@@ -37,15 +37,15 @@
   <div id="basket" class="basket" aria-label="Fundkorb"></div></div>
 </section>
 <section class="recipes panel" aria-label="Rezepttabletts">
-<div class="section-top"><div><h2>Rezepttabletts</h2><p id="trayHelp">Fülle alle drei Tabletts.</p></div><span class="recipe-emblem" aria-hidden="true">♨</span></div>
+<div class="section-top"><div><h2>Rezepttabletts</h2><p id="trayHelp">Fülle alle drei Tabletts.</p></div><span class="recipe-emblem" aria-hidden="true"></span></div>
 <div class="recipe-list" id="recipes"></div>
 <div class="hint"><img src="assets/burger.png" alt="Woodstock mit Burger"><div><strong>Woodstocks Tipp</strong><p id="hint">Sammle fünf Socken für den Bonus!</p></div></div>
 </section>
 </main>
-<footer><span>Inoffizielles Fanprojekt · 1.0</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
+<footer><span>Inoffizielles Fanprojekt · 1.1</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
 </div>
 <dialog id="albumDialog">
-<div class="modal"><div class="modal-header"><div><div class="modal-tag">DEINE SAMMLUNG</div><h2>Stickeralbum</h2></div><button class="close-btn" id="albumClose" aria-label="Album schließen">×</button></div>
+<div class="modal"><div class="modal-header"><div><div class="modal-tag">DEINE SAMMLUNG</div><h2>Stickeralbum</h2></div><button class="close-btn" id="albumClose" aria-label="Album schließen"></button></div>
 <p class="album-intro" id="summary"></p><input id="search" type="search" placeholder="Sticker oder Zutat suchen" aria-label="Sticker oder Zutat suchen">
 <div id="albumGrid" class="album-grid"></div><button class="primary-btn" id="albumDone">Zum Hauptmenü</button></div>
 </dialog>
@@ -67,10 +67,10 @@
 <p id="error" role="status"></p><button class="text-btn" id="back">Zurück</button></div>
 <div id="challenge" hidden><p id="target"></p><button class="primary-btn" id="accept">Herausforderung starten</button><button class="text-btn" id="decline">Zum Hauptmenü</button></div>
 <button class="text-btn" id="goalsBtn">Herausforderungen</button> · <button class="text-btn" id="guideBtn">Spielanleitung</button><br><button class="text-btn" id="menuAudio"></button>
-<div class="links"><label>🌐 <select id="language" aria-label="Sprache"><option value="auto">Automatisch</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
+<div class="links"><label><i class="world" aria-hidden="true"></i> <select id="language" aria-label="Sprache"><option value="auto">Automatisch</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
 <details><summary>Info &amp; Einstellungen</summary>
 <p>Zum Installieren im Browsermenü „App installieren“ oder unter Teilen „Zum Home-Bildschirm“ wählen. Nach dem ersten vollständigen Laden auch offline spielbar.</p>
-<p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
+<p>1.1 · 01.01.2027 · Neue handgezeichnete Symbole</p><p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
 <button id="erase">Spieldaten löschen</button></details>
 <footer><a href="/">ΙΧΘΥΣ Arcade</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/datenschutz/#impressum">Impressum</a><br>Made by LH (Eitoon) · Inoffizielles Fanprojekt</footer></div></section></div></dialog>
 <dialog id="goals"><div class="modal"><div class="modal-tag">DEINE ABZEICHEN</div><h2>Herausforderungen</h2><div id="goalList"></div><button id="goalClose" class="primary-btn">Zurück</button></div></dialog>

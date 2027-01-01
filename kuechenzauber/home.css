@@ -127,3 +127,28 @@ body:has(dialog[open]) .clouds i{animation-play-state:paused}
 #menu .links summary{margin:8px 0}
 .links select,.links button{font:inherit;background:#fffdf6;border:1px solid #aac2ac;border-radius:10px;padding:6px;color:inherit}
 #menu .links #erase{color:#982b1e}
+
+/* Kitchen illustrations. Keep decorative art out of the hit targets. */
+#livesArt:not([hidden]){display:inline-flex;gap:2px;vertical-align:middle;margin-right:.45em}
+#livesArt i,.world,.dish-ready,.recipe-emblem,.badge:before,#award:before,summary:before,.locked-art:before{
+ display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;background:center/contain no-repeat;pointer-events:none
+}
+#livesArt i{width:clamp(16px,4.7vw,22px);height:clamp(16px,4.7vw,22px)}
+#livesArt .life{background-image:url(assets/ui/life.svg)}
+#livesArt .lost{background-image:url(assets/ui/lost.svg)}
+.world{background-image:url(assets/ui/globe.svg);width:26px;height:26px;margin-right:3px}
+#language{appearance:none;vertical-align:middle;padding-right:28px;background:#fffdf6 url(assets/ui/down.svg) right 7px center/15px no-repeat}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"";width:1em;height:1em;margin-right:.4em;background-image:url(assets/ui/down.svg);transform:rotate(-90deg)}
+details[open]>summary:before{transform:none}
+.close-btn{background:#ffefd2 url(assets/ui/close.svg) center/21px no-repeat}
+.dish-ready{background-image:url(assets/ui/check.svg)}
+.recipe-emblem{background-image:url(assets/ui/soup.svg)}
+.badge:before,#award:before{content:"";margin-right:.32em;background-image:url(assets/ui/star-outline.svg)}
+.badge.earned:before,#award:before{background-image:url(assets/ui/star.svg)}
+.locked-art:before{content:"";background-image:url(assets/ui/lock.svg);width:1.35em;height:1.35em}
+.plant{width:1em;height:1em;opacity:.24;background:center/contain no-repeat}
+.plant-one{background-image:url(assets/ui/leaves.svg)}
+.plant-two{background-image:url(assets/ui/flower.svg);top:-.26em}
+.spark{width:1em;height:1em;background:center/contain no-repeat url(assets/ui/spark.svg)}

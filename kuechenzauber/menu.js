@@ -5,7 +5,15 @@ function randomDraw(){
 }
 function points(){return correct*100+bonus+(timed()&&completed()===RECIPES.length?Math.floor(remaining/1000)*10:0)}
 function hud(){
- const label=mode==='solo'?'♥'.repeat(lives)+'♡'.repeat(3-lives)+' · '+(correct*100+bonus)+translate(' Pkt.'):mode==='free'?translate('Freies Spiel · ')+(correct*100+bonus)+translate(' Pkt.'):Math.ceil(remaining/1000)+' s · '+(correct*100+bonus)+translate(' Pkt.')
+ const meter=$('livesArt')
+ if(meter.hidden!==(mode!=='solo'))meter.hidden=mode!=='solo'
+ if(mode==='solo'&&meter.shownLives!==lives){
+  meter.shownLives=lives
+  meter.innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<lives?'life':'lost')+'" aria-hidden="true"></i>').join('')
+  meter.setAttribute('role','img')
+  meter.setAttribute('aria-label',translate('Leben')+': '+lives+'/3')
+ }
+ const label=mode==='solo'?''+(correct*100+bonus)+translate(' Pkt.'):mode==='free'?translate('Freies Spiel · ')+(correct*100+bonus)+translate(' Pkt.'):Math.ceil(remaining/1000)+' s · '+(correct*100+bonus)+translate(' Pkt.')
  if($('roundLabel').textContent!==label)$('roundLabel').textContent=label
 }
 function screen(id){for(const key of ['choices','duel','challenge'])$(key).hidden=key!==id}

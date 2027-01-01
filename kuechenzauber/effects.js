@@ -46,14 +46,14 @@ function updateTasks(){
  for(const g of goals){
   if(g.value()<g.limit||medals.has(g.id))continue
   medals.add(g.id);remember(g.id,'yes')
-  $('award').textContent='★ '+g.name+translate(' geschafft!')
+  $('award').textContent=g.name+translate(' geschafft!')
   $('award').hidden=false
   clearTimeout(awardTimer)
   awardTimer=setTimeout(()=>$('award').hidden=true,2600)
  }
 }
 function goalCards(progress){
- return goals.map(g=>'<div class="goal"><b>'+(medals.has(g.id)?'★ ':'☆ ')+g.name+'</b><strong>'+(progress?Math.min(g.limit,g.value())+' / '+g.limit:medals.has(g.id)?translate('Geschafft'):translate('Offen'))+'</strong><p>'+g.desc+'</p></div>').join('')
+ return goals.map(g=>'<div class="goal"><b class="badge'+(medals.has(g.id)?' earned':'')+'">'+g.name+'</b><strong>'+(progress?Math.min(g.limit,g.value())+' / '+g.limit:medals.has(g.id)?translate('Geschafft'):translate('Offen'))+'</strong><p>'+g.desc+'</p></div>').join('')
 }
 function initExtras(){
  const labels=()=>{for(const id of ['menuAudio','pauseAudio']){

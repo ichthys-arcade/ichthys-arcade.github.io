@@ -1,4 +1,7 @@
 const words={
+ "1.1 · 01.01.2027 · Neue handgezeichnete Symbole":"1.1 · 1 Jan 2027 · New hand-drawn icons",
+ "Leben":"Lives",
+ "Fertig":"Complete",
  "Küchenzauber – Snoopy & Woodstock": "Küchenzauber – Snoopy & Woodstock",
  "SNOOPY & WOODSTOCK": "SNOOPY & WOODSTOCK",
  "Küchenzauber": "Küchenzauber",

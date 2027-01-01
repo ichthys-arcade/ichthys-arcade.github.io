@@ -9,17 +9,17 @@ const ITEMS={
 const itemArt=id=>'<img class="piece" draggable="false" alt="" src="assets/items/'+id+'.svg">'
 let RECIPES=[]
 const COOKBOOK=[
- {id:'pizza',title:'Pizza',emoji:'🍕',color:'#f9e3b9',needs:['tomato','cheese','salami'],reward:translate('Pizza-Party'),desc:'Woodstock und seine Freunde bringen die fertige Pizza!'},
- {id:'pierogi',title:'Schlipfkrapfen / Pierogi',emoji:'🥟',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:translate('Pierogi-Liebe'),desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
- {id:'halloween',title:translate('Halloween-Brühe'),emoji:'🧙',color:'#e4ddf2',needs:['pumpkin','spider','carrot','mushroom','broccoli'],reward:translate('Hexenküche'),desc:'Snoopy und Woodstock haben einen magischen Kessel gebraut.'},
- {id:'agnes',title:translate('Agnes Kekse'),emoji:'🍪',color:'#ffe0c0',needs:['walnut','lemon','jam','orange','vanilla','peanut','chocolate','flour','egg'],reward:translate('Agnes Kekse'),desc:'Sieben Sorten in einer Dose!'},
- {id:'sacher',title:'Sachertorte',reward:'Sachertorte',emoji:'🍰',color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
- {id:'zapiekanka',title:'Zapiekanka',reward:'Zapiekanka',emoji:'🥖',color:'#ffe6b9',needs:['bread', 'mushroom', 'cheese', 'ketchup']},
- {id:'carbonara',title:'Carbonara',reward:'Carbonara',emoji:'🍝',color:'#ffe6b9',needs:['pasta', 'egg', 'bacon', 'cheese', 'pepper']},
- {id:'pancake',title:'Pancake',reward:'Pancake',emoji:'🥞',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter']},
- {id:'waffles',title:translate('Belgische Waffeln'),reward:translate('Belgische Waffeln'),emoji:'🧇',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter', 'sugar', 'yeast', 'vanilla']},
- {id:'fondue',title:translate('Käsefondue'),reward:translate('Käsefondue'),emoji:'🫕',color:'#ffe6b9',needs:['cheese', 'bread', 'garlic']},
- {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',emoji:'🍝',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']}
+ {id:'pizza',title:'Pizza',color:'#f9e3b9',needs:['tomato','cheese','salami'],reward:translate('Pizza-Party'),desc:'Woodstock und seine Freunde bringen die fertige Pizza!'},
+ {id:'pierogi',title:'Schlipfkrapfen / Pierogi',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:translate('Pierogi-Liebe'),desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
+ {id:'halloween',title:translate('Halloween-Brühe'),color:'#e4ddf2',needs:['pumpkin','spider','carrot','mushroom','broccoli'],reward:translate('Hexenküche'),desc:'Snoopy und Woodstock haben einen magischen Kessel gebraut.'},
+ {id:'agnes',title:translate('Agnes Kekse'),color:'#ffe0c0',needs:['walnut','lemon','jam','orange','vanilla','peanut','chocolate','flour','egg'],reward:translate('Agnes Kekse'),desc:'Sieben Sorten in einer Dose!'},
+ {id:'sacher',title:'Sachertorte',reward:'Sachertorte',color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
+ {id:'zapiekanka',title:'Zapiekanka',reward:'Zapiekanka',color:'#ffe6b9',needs:['bread', 'mushroom', 'cheese', 'ketchup']},
+ {id:'carbonara',title:'Carbonara',reward:'Carbonara',color:'#ffe6b9',needs:['pasta', 'egg', 'bacon', 'cheese', 'pepper']},
+ {id:'pancake',title:'Pancake',reward:'Pancake',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter']},
+ {id:'waffles',title:translate('Belgische Waffeln'),reward:translate('Belgische Waffeln'),color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter', 'sugar', 'yeast', 'vanilla']},
+ {id:'fondue',title:translate('Käsefondue'),reward:translate('Käsefondue'),color:'#ffe6b9',needs:['cheese', 'bread', 'garlic']},
+ {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']}
 ];
 function difficulty(n){
  if(!Number.isInteger(n)||n<3||n>9)throw new RangeError('Rezepte brauchen 3 bis 9 Zutaten')
@@ -161,7 +161,7 @@ function tick(t){
  if(progress>=1)removeDrop(d);else d.el.style.transform='translate3d(-50%,'+y+'px,0)'
  }
 }
-function renderRecipes(){$('recipes').innerHTML=RECIPES.map((r,slot)=>{let count=found[slot].size,done=count===r.needs.length;return '<article class="recipe '+(done?'complete':'')+'" style="--dishcolor:'+r.color+'"><div class="recipe-head"><div class="dish-icon">'+'<img class="dish-art" src="assets/'+r.id+'.png" alt="">'+'</div><div class="recipe-info"><h3>'+r.title+'</h3>'+tier(r)+'</div><span class="pill">'+(done?'✓':count+'/'+r.needs.length)+'</span></div><div class="slots '+(r.needs.length>3?'many':'')+'">'+r.needs.map(id=>'<div class="slot '+(found[slot].has(id)?'filled':'')+'" title="'+ITEMS[id].name+'"><span class="item-emoji">'+itemArt(id)+'</span><small>'+ITEMS[id].name+'</small></div>').join('')+'</div></article>'}).join('')}
+function renderRecipes(){$('recipes').innerHTML=RECIPES.map((r,slot)=>{let count=found[slot].size,done=count===r.needs.length;return '<article class="recipe '+(done?'complete':'')+'" style="--dishcolor:'+r.color+'"><div class="recipe-head"><div class="dish-icon">'+'<img class="dish-art" src="assets/'+r.id+'.png" alt="">'+'</div><div class="recipe-info"><h3>'+r.title+'</h3>'+tier(r)+'</div><span class="pill">'+(done?'<i class="dish-ready" role="img" aria-label="'+translate('Fertig')+'"></i>' :count+'/'+r.needs.length)+'</span></div><div class="slots '+(r.needs.length>3?'many':'')+'">'+r.needs.map(id=>'<div class="slot '+(found[slot].has(id)?'filled':'')+'" title="'+ITEMS[id].name+'"><span class="item-emoji">'+itemArt(id)+'</span><small>'+ITEMS[id].name+'</small></div>').join('')+'</div></article>'}).join('')}
 function renderBasket(){$('garden').classList.toggle('locked',full());$('clearBtn').classList.toggle('urgent',full());$('clearBtn').disabled=!basket.length||finished;$('basketCount').textContent=basket.length+'/5';$('basket').innerHTML=Array.from({length:5},(_,i)=>'<div class="basket-slot '+(basket[i]?'is-filled':'')+'"'+(basket[i]?' title="'+ITEMS[basket[i]].name+'"':'')+'>'+ (basket[i]?itemArt(basket[i]):'')+'</div>').join('')}
 function render(){renderRecipes();renderBasket();renderAlbumCount();const n=completed(),free=!timed()
  $('progressText').textContent=free?String(n):n+' / '+RECIPES.length
@@ -234,7 +234,7 @@ function openAlbum(){
  $('albumGrid').innerHTML=[...REWARDS].sort((a,b)=>Number(album.has(b.id))-Number(album.has(a.id))).map(r=>{
  const known=album.has(r.id)
  const ingredients=(r.needs||[]).map(id=>ITEMS[id].name).join(' · ')
- return '<div class="album-card">'+(known?'<img src="assets/'+r.id+'.png" alt="'+r.reward+'"><strong>'+r.reward+'</strong><span>'+(ingredients||r.desc)+'</span>':'<div class="locked-art">?</div><strong>'+(r.title)+'</strong><span>'+(r.needs?translate('Noch gesperrt'):r.desc)+'</span>')+tier(r,true)+'</div>'
+ return '<div class="album-card">'+(known?'<img src="assets/'+r.id+'.png" alt="'+r.reward+'"><strong>'+r.reward+'</strong><span>'+(ingredients||r.desc)+'</span>':'<div class="locked-art" aria-hidden="true"></div><strong>'+(r.title)+'</strong><span>'+(r.needs?translate('Noch gesperrt'):r.desc)+'</span>')+tier(r,true)+'</div>'
  }).join('')
  $('albumDialog').showModal()
 }
