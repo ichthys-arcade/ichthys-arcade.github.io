@@ -152,3 +152,7 @@ details[open]>summary:before{transform:none}
 .plant-one{background-image:url(assets/ui/leaves.svg)}
 .plant-two{background-image:url(assets/ui/flower.svg);top:-.26em}
 .spark{width:1em;height:1em;background:center/contain no-repeat url(assets/ui/spark.svg)}
+
+/* Disable double-tap zoom, including inside scrollable dialogs.
+   The board keeps its own drag gestures from rain.css. */
+html, body, body * { touch-action: manipulation; }

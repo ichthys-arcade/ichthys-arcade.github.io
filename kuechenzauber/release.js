@@ -16,3 +16,8 @@ document.getElementById('erase').onclick=()=>{
  if(location.search||location.hash)location.replace(location.pathname);else location.reload()
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+
+// Keep both taps and their click handlers. Only cancel the browser's double-click action.
+document.addEventListener('dblclick', event => {
+ if (!event.target.closest('input, textarea, select, [contenteditable]')) event.preventDefault()
+}, {passive:false})
