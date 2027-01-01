@@ -11,18 +11,22 @@ header{padding:clamp(16px,4vh,44px) 0 24px}header img{width:53px}h1,h2{font:norm
 .cell.special{background:#243055;color:var(--gold);box-shadow:0 3px 0 #452f48,0 0 12px #fff3bb77,inset 0 0 0 2px #243055,inset 0 0 0 3px #ffd28487}
 .cell.end{background:#ffc459;color:#392242;outline:2px solid #ffe59f;outline-offset:3px}
 .stack{position:absolute;display:flex;justify-content:center;bottom:52%;align-items:end;pointer-events:none;width:135%;flex-wrap:wrap}
-.stack svg{width:60%;margin:0 -10%;filter:drop-shadow(0 2px 2px #190e29)}.stack.many svg{width:35%;margin:0 -4%}.taken{align-items:end;padding-bottom:4%;font-size:1.8cqw}.taken.cell{padding-bottom:.25cqw}
+.stack svg{display:block;width:60%;height:auto;aspect-ratio:64/68;filter:drop-shadow(0 2px 2px #190e29)}
+.stack.pair svg{width:49%}
+.stack.many svg{width:30%}
+.stack.crowd svg{width:24%}
+.stack.many,.stack.crowd{bottom:38%}.taken{align-items:end;padding-bottom:4%;font-size:1.8cqw}.taken.cell{padding-bottom:.25cqw}
 aside,dialog{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px;color:inherit}
 aside{display:flex;flex-direction:column;gap:18px;justify-content:center}#players{display:grid;gap:9px;max-height:380px;overflow:auto}
-.player{padding:8px 14px 8px 8px;min-width:0;gap:10px}.player svg,.row svg{width:45px;flex-shrink:0}.player span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player b{margin-left:auto;font: bold 24px Georgia}
+.player{padding:8px 14px 8px 8px;min-width:0;gap:10px}.player svg,.row svg{width:45px;height:auto;aspect-ratio:64/68;flex-shrink:0}.player span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.player b{margin-left:auto;font: bold 24px Georgia}
 [aria-pressed=true]{border-color:var(--gold);background:#ffcf7520;color:var(--gold)}
 .minor{font-size:14px;color:var(--gold);padding:9px 10px}p,footer{font-size:14px;color:#c1cae3;line-height:1.5}p{margin:0}#moves{display:flex;gap:7px}#moves button{flex:1;padding:13px 0;font-weight:700;font-size:19px}
 .primary,#moves button:last-child{background:var(--gold);color:#241b35;font-weight:700}
 footer{justify-content:center;flex-wrap:wrap;margin:23px 0;font-size:12px;gap:14px}a,footer button{color:inherit;text-decoration:none}a:hover{text-decoration:underline}footer button{background:none;border:none;padding:0}
-dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091dbc;backdrop-filter:blur(5px)}dialog .row{margin-bottom:10px}dialog input{width:100%;min-width:0;cursor:text}dialog p,dialog h2{margin-bottom:16px}.row button{padding:6px}.wide{width:100%;margin-top:12px}.danger{color:#ffb5ad}#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#choices svg{width:100%}#choices button{padding:3px}.close{float:right;padding:5px 11px}hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}
+dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091dbc;backdrop-filter:blur(5px)}dialog .row{margin-bottom:10px}dialog input{width:100%;min-width:0;cursor:text}dialog p,dialog h2{margin-bottom:16px}.row button{padding:6px}.wide{width:100%;margin-top:12px}.danger{color:#ffb5ad}#choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#choices svg{width:100%;height:auto}#choices button{padding:3px}.close{float:right;padding:5px 11px}hr{width:100%;border:0;border-top:1px solid var(--line);margin:0}
 @media(max-width:1000px){main{grid-template-columns:1fr 270px;gap:14px}aside{padding:14px;gap:12px}.player svg{width:36px}}
 @media(max-width:850px){body{max-width:680px}main{display:block}aside{margin-top:12px}#players{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none}.player{padding:4px 9px;gap:6px;font-size:14px}.player b{font-size:20px}header{gap:6px;padding:12px 0}header img{width:39px}h1{font-size:28px}header small{font-size:8px;letter-spacing:1px}header button,select{padding:8px;font-size:14px}h2{font-size:22px}aside hr{display:none}aside{gap:9px}#moves button{padding:10px}footer{margin:15px 0}aside p{font-size:13px}}
-@media(max-width:550px){#board{aspect-ratio: .87;border-radius:18px}#board:before{inset:5.8% 7%}.cell{width:10%;font-size:4.7cqw}.taken.cell{font-size:3cqw}.stack{bottom:45%}.stack.many{bottom:33%}.player svg{width:31px}header img{display:none}aside{padding:10px}header button,select{padding:7px}header small{letter-spacing:.6px}}
+@media(max-width:550px){#board{aspect-ratio: .87;border-radius:18px}#board:before{inset:5.8% 7%}.cell{width:10%;font-size:4.7cqw}.taken.cell{font-size:3cqw}.stack{bottom:45%}.stack.many,.stack.crowd{bottom:33%}.player svg{width:31px}header img{display:none}aside{padding:10px}header button,select{padding:7px}header small{letter-spacing:.6px}}
 @media (orientation:landscape) and (min-width:851px) and (max-width:1440px) and (min-height:560px){
  body{width:97%;display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh}
  header{padding:10px 0 14px}
@@ -50,7 +54,7 @@ dialog{width:min(440px,94vw);max-height:89dvh}dialog::backdrop{background:#07091
 @media(max-width:390px){header{flex-wrap:wrap}header>div{width:100%}#rules{margin-left:0}header select{margin-left:auto;max-width:106px}}
 </style>
 <header><img src="icon.svg" alt=""><div><h1>Sternpfad</h1><small id="sub"></small></div><button class="push" id="rules" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg><span id="ruleText"></span></button><button id="share"><svg viewBox="0 0 24 24"><path d="M8 10H4V22H20V10H16M12 15V2M7 7L12 2L17 7"/></svg></button><button id="log" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 2"/></svg></button><button id="undo">↶</button><button id="info">?</button><select id="lang"></select></header>
-<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.3.1</button></footer><dialog id="modal"></dialog>
+<main><div id="board"></div><aside><div class="flex"><h2 id="title"></h2><button class="push minor" id="edit"></button></div><div id="players" aria-live="polite"></div><hr><p id="hint"></p><div id="moves"></div><button id="reset"></button></aside></main><footer><a href="https://ichthys-arcade.github.io/">ΙΧΘΥΣ Arcade</a>Made by LH (Eitoon)<a id="privacy" href="https://ichthys-arcade.github.io/datenschutz/"></a><a id="legal" href="https://ichthys-arcade.github.io/datenschutz/#impressum"></a><button onclick="help()">v1.3.2</button></footer><dialog id="modal" aria-labelledby="modalHeading"></dialog>
 <script>
 const $=id=>document.getElementById(id),key='ichthys.sternpfad.',colors=['#ff756b','#56dacf','#ffc452','#bd93ff','#8dce59','#6cb5ff','#ff93cd','#ff9849','#fff1d4','#94a1bf','#cced66','#df617c']
 const fresh=()=>[0,1,2,3].map(i=>({i,n:'',s:0}))
@@ -60,8 +64,34 @@ team.forEach((p,i)=>p.id??=i)
 function persist(){save('team',JSON.stringify({players:team,moves:historyList}))}
 const t=(a,b)=>de?a:b, nameOf=(p,i)=>p.n||t('Spieler ','Player ')+(i+1)
 function save(k,v){try{if(v)localStorage.setItem(key+k,v);else localStorage.removeItem(key+k)}catch{stored=false}}
+// Keep the space above the forehead clear for the winner's crown.
+const heads=[
+ 'M32 22Q6 21 11 4Q29 3 32 22Q34 3 53 5Q52 21 32 22',
+ 'M13 31L10 6L30 19H35L54 6L51 31',
+ 'M27 21V14A7 7 0 1 1 37 14V21',
+ 'M18 25Q-1 0 26 10L32 20Q44 -4 54 12L45 28'
+]
+const crownedHeads=[
+ 'M22 22Q4 21 5 7Q18 7 22 22M42 22Q60 21 59 7Q46 7 42 22',
+ 'M11 33L6 7L24 20H40L58 7L53 33',
+ '',
+ 'M16 26Q-5 5 13 9L24 21H40Q49 1 60 14L48 26'
+]
 function spirit(i,crowned=false){
-return `<svg viewBox="0 0 64 68" aria-hidden="true"><g fill="${colors[i]}" stroke="#31233f" stroke-width="2.4" stroke-linejoin="round"><path d="${['M32 22Q6 21 11 4Q29 3 32 22Q34 3 53 5Q52 21 32 22','M13 31L10 6L30 19H35L54 6L51 31','M27 21V14A7 7 0 1 1 37 14V21','M18 25Q-1 0 26 10L32 20Q44 -4 54 12L45 28'][i%4]}"/><path d="M6 48Q9 16 32 16Q56 16 58 48Q63 67 43 60Q32 69 21 60Q1 67 6 48Z"/></g><path fill="#fff" opacity=".32" d="M14 37Q18 19 34 21Q20 26 14 37"/><g fill="#28203b"><ellipse cx="22" cy="39" rx="3.3" ry="5"/><ellipse cx="42" cy="39" rx="3.3" ry="5"/></g><path d="M28 45Q32 50 36 45" stroke="#28203b" stroke-width="2" fill="none"/><path stroke="#fff9" stroke-width="3" d="M13 46h7M44 46h7"/>${crowned?'<g fill="#ffcf48" stroke="#43264d" stroke-width="2.4" stroke-linejoin="round"><path d="M17 23L12 5L25 13L32 2L39 13L52 5L47 23Z"/><rect x="16" y="21" width="32" height="6" rx="3"/><path fill="#fff5b0" stroke="none" d="M32 10L36 16L32 20L28 16Z"/></g>':''}</svg>`
+ const head=(crowned?crownedHeads:heads)[i%4]
+ const crown=crowned?`<g stroke="#352039" stroke-width="2.4" stroke-linejoin="round">
+  <path fill="#ffcf48" d="M19 21L15 6L26 12L32 2L38 12L49 6L45 21Z"/>
+  <path fill="#ffad32" d="M18 18Q32 14 46 18L45 23Q32 19 19 23Z"/>
+  <path fill="#fff6bb" stroke="none" d="M29 12L32 7L35 12L32 15Z"/>
+ </g>`:''
+ return `<svg viewBox="0 0 64 68" aria-hidden="true">
+ <g fill="${colors[i]}" stroke="#31233f" stroke-width="2.4" stroke-linejoin="round">
+ ${head?'<path d="'+head+'"/>':''}
+ <path d="M6 48Q9 16 32 16Q56 16 58 48Q63 67 43 60Q32 69 21 60Q1 67 6 48Z"/></g>
+ <path fill="#fff" opacity=".32" d="M14 37Q18 19 34 21Q20 26 14 37"/>
+ <g fill="#28203b"><ellipse cx="22" cy="39" rx="3.3" ry="5"/><ellipse cx="42" cy="39" rx="3.3" ry="5"/></g>
+ <path d="M28 45Q32 50 36 45" stroke="#28203b" stroke-width="2" fill="none"/>
+ <path stroke="#fff9" stroke-width="3" d="M13 46h7M44 46h7"/>${crown}</svg>`
 }
 function draw(){
  de=(mode||navigator.languages.map(x=>x.split('-')[0]).find(x=>['de','en'].includes(x)))==='de'
@@ -75,15 +105,15 @@ function draw(){
  $('ruleText').textContent=t('Regeln','Rules')
  $('share').title=$('share').ariaLabel=t('Spiel teilen','Share game')
  $('log').title=$('log').ariaLabel=t('Punkteverlauf','Score history')
- $('undo').disabled=!team.some(p=>p.id===historyList.at(-1)?.id);$('undo').title=t('Rückgängig','Undo')
- $('info').title=t('Hilfe','Help')
+ $('undo').disabled=lastUndoable()<0;$('undo').ariaLabel=$('undo').title=t('Rückgängig','Undo')
+ $('info').ariaLabel=$('info').title=t('Hilfe','Help')
  $('privacy').textContent=t('Datenschutz','Privacy');$('legal').textContent=t('Impressum','Legal notice')
  $('reset').textContent=t('Neues Spiel','New game')
  $('players').replaceChildren()
  team.forEach((p,i)=>{
  let b=document.createElement('button');b.className='player';b.setAttribute('aria-pressed',active===i)
  b.innerHTML=spirit(p.i,p.crowned)+'<span></span><b>'+(p.s>=30?'★ ':'')+p.s+'</b>';b.querySelector('span').textContent=nameOf(p,i)
- if(p.crowned)b.title=t('Letzte Partie gewonnen','Won the previous game')
+ if(p.crowned)b.ariaDescription=b.title=t('Letzte Partie gewonnen','Won the previous game')
  b.onclick=()=>{active=i;draw()};$('players').append(b)
  })
  $('hint').textContent=(stored?'':t('Speicher aus. ','Storage off. '))+t('Figur wählen, dann Punkte oder Zielfeld antippen.','Select a piece, then tap points or a target space.')
@@ -100,7 +130,7 @@ function track(){
  const group=team.filter(p=>Math.min(p.s,30)===n),el=document.createElement('button')
  el.style.left=x+a*(100-2*x)+'%';el.style.top=y+b*(100-2*y)+'%'
  el.className='cell'+(n%5?'':' special')+(n===30?' end':'')+(group.length?' taken':'')
- el.innerHTML='<div class="stack '+(group.length>2?'many':'')+'">'+group.map(p=>spirit(p.i,p.crowned)).join('')+'</div>'+n
+ el.innerHTML='<div class="stack '+(group.length>6?'crowd':group.length>2?'many':group.length===2?'pair':'')+'">'+group.map(p=>spirit(p.i,p.crowned)).join('')+'</div>'+n
  el.onclick=()=>move(n);$('board').append(el)
  }
 }
@@ -174,7 +204,7 @@ $('rules').onclick=()=>{
  ['End of round','Finish scoring the entire round. If anyone has reached 30 or more, the highest score wins. Tied leaders share the win. Otherwise discard played cards, refill hands and pass the storyteller role clockwise. Reshuffle discards if needed.'],
  ['Three players','Keep seven cards in hand. The storyteller plays one card and each other player submits two. Vote as usual among the five cards.']
  ]
- openBox($('rules').title,'<p>'+t('Ein Spiel von','A game by')+' <b>Jean-Louis Roubira</b></p>'+sections.map(([h,p])=>'<strong style="color:var(--gold)">'+h+'</strong><p>'+p+'</p>').join('')+'<a href="https://gameon.mt/wp-content/uploads/2025/02/DixitRules.pdf" target="_blank" rel="noopener noreferrer">'+t('Spielanleitung (PDF, Englisch)','Rulebook (PDF, English)')+' ↗</a>')
+ openBox($('rules').title,'<p>'+t('Ein Spiel von','A game by')+' <b>Jean-Louis Roubira</b></p>'+sections.map(([h,p])=>'<strong style="color:var(--gold)">'+h+'</strong><p>'+p+'</p>').join('')+'<a href="https://gameon.mt/wp-content/uploads/2025/02/DixitRules.pdf" target="_blank" rel="noopener noreferrer">'+t('Spielanleitung (PDF, Englisch, online)','Rulebook (PDF, English, online)')+' ↗</a>')
  modal.scrollTop=0
 }
 function move(s,steps=0){
@@ -183,11 +213,25 @@ function move(s,steps=0){
  if(p.s<30&&s>=30)sparkle(steps>0?steps*.12:0)
  historyList.push({id:p.id,from:p.s,to:s,n:p.n,index:active,i:p.i});p.s=s;persist();draw()
 }
-$('undo').onclick=()=>{let last=historyList.pop();active=team.findIndex(p=>p.id===last.id);team[active].s=last.from;persist();draw()}
+// Preserve departed players' history without blocking corrections for the rest.
+function lastUndoable(){
+ for(let i=historyList.length-1;i>=0;i--){
+  if(team.some(p=>p.id===historyList[i].id))return i
+ }
+ return -1
+}
+$('undo').onclick=()=>{
+ const index=lastUndoable()
+ if(index<0)return
+ const [last]=historyList.splice(index,1)
+ active=team.findIndex(p=>p.id===last.id)
+ team[active].s=last.from
+ persist();draw()
+}
 $('lang').onchange=e=>{mode=e.target.value;save('lang',mode);draw()}
 const modal=$('modal')
 function openBox(title,body){
- modal.innerHTML='<button class="close" onclick="modal.close()">×</button><h2>'+title+'</h2>'+body
+ modal.innerHTML='<button class="close" aria-label="'+t('Schließen','Close')+'" onclick="modal.close()">×</button><h2 id="modalHeading">'+title+'</h2>'+body
  if(!modal.open)modal.showModal()
 }
 $('edit').onclick=()=>{draft=structuredClone(team);editTeam()}
@@ -195,7 +239,7 @@ function editTeam(){
  openBox(t('Figuren wählen','Choose pieces'),'<p>'+t('Tippe auf eine Figur, um sie zu wechseln.','Tap a piece to change it.')+'</p><div id="rows"></div><button class="wide" id="add">＋ '+t('Spieler hinzufügen','Add player')+'</button><button class="wide minor" id="uncrown">'+t('Krone zurücksetzen','Reset crown')+'</button><button class="wide primary" id="apply">'+t('Übernehmen','Apply')+'</button>')
  draft.forEach((p,i)=>{
  let r=document.createElement('div');r.className='row'
- r.innerHTML=`<button aria-label="${t('Figur','Piece')} ${i+1}" onclick="choose(${i})">${spirit(p.i,p.crowned)}</button><input maxlength="18" placeholder="${nameOf({n:''},i)}"><button ${draft.length<=1?'disabled':''} onclick="draft.splice(${i},1);editTeam()">−</button>`
+ r.innerHTML=`<button aria-label="${t('Figur','Piece')} ${i+1}" onclick="choose(${i})">${spirit(p.i,p.crowned)}</button><input maxlength="18" placeholder="${nameOf({n:''},i)}"><button aria-label="${t('Spieler entfernen','Remove player')} ${i+1}" ${draft.length<=1?'disabled':''} onclick="draft.splice(${i},1);editTeam()">−</button>`
  let input=r.querySelector('input');input.value=p.n;input.oninput=()=>p.n=input.value;$('rows').append(r)
  })
  $('uncrown').disabled=!draft.some(p=>p.crowned)
@@ -226,8 +270,28 @@ $('log').onclick=()=>{
  }
  modal.scrollTop=0
 }
+// The controlling worker checks all cached game resources, not just connectivity.
+function checkOffline(){
+ const label=$('offline')
+ if(!label)return
+ const unavailable=t('Offline-Spiel derzeit nicht bestätigt. Öffne das Spiel online erneut.','Offline play not confirmed. Reopen the game while online.')
+ label.textContent=unavailable
+ if(!('serviceWorker' in navigator))return
+ const worker=navigator.serviceWorker.controller
+ if(!worker||worker.scriptURL!==new URL('./sw.js',location.href).href)return
+ const channel=new MessageChannel()
+ function finish(ready){
+  channel.port1.close()
+  label.textContent=ready?t('Auf diesem Gerät offline spielbar.','Ready to play offline on this device.'):unavailable
+ }
+ label.textContent=t('Offline-Speicher wird geprüft …','Checking offline storage…')
+ const timer=setTimeout(()=>finish(false),4000)
+ channel.port1.onmessage=e=>{clearTimeout(timer);finish(e.data===true)}
+ try{worker.postMessage('check-offline',[channel.port2])}catch{clearTimeout(timer);finish(false)}
+}
 function help(){
- openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Nach dem ersten vollständigen Laden auch offline spielbar. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Play offline after the first full load. Names and scores stay on this device.')+'</p><p>1.3.1 · '+t('01.01.2027 · Der Bildschirm bleibt bei sichtbarem Spiel aktiv, sofern das Gerät es erlaubt.','1 Jan 2027 · The screen stays awake while the game is visible if the device allows it.')+'</p><p>1.3.0 · '+t('01.01.2027 · Krone für den Sieg in der letzten Partie.','1 Jan 2027 · Crown for the previous game’s winners.')+'</p><p>1.2.3 · '+t('01.01.2027 · Kleine Farbpunkte im Verlauf.','1 Jan 2027 · Small color dots in score history.')+'</p><p>1.2.2 · '+t('01.01.2027 · Sanfte Schritte und kompakter Punkteverlauf.','1 Jan 2027 · Soft steps and a compact score history.')+'</p><p>1.2.1 · '+t('01.01.2027 · Spielautor in der Anleitung ergänzt.','1 Jan 2027 · Added the game designer to the rules.')+'</p><p>1.2.0 · '+t('01.01.2027 · Zielklang, Teilen und Dixit-Regeln.','1 Jan 2027 · Finish sound, sharing and Dixit rules.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
+ openBox(t('Spielhilfe','How to play'),'<p>'+t('Spielt mit euren eigenen Karten. Wählt in der Liste eine Figur und tippt auf +1, +2 oder +3. Ein Feld setzt den Punktestand direkt. Ab 30 bleiben Figuren im Ziel und zählen weiter. ↶ nimmt den letzten Zug zurück.','Use your own cards. Pick a piece in the list and tap +1, +2 or +3. Tap a space to set the score directly. Pieces stay at 30 while scores keep counting. ↶ undoes the last move.')+'</p><p>'+t('Installation über das Browsermenü oder Teilen → Zum Home-Bildschirm. Öffne die installierte App einmal online. Namen und Punkte bleiben auf diesem Gerät.','Install via the browser menu or Share → Add to Home Screen. Open the installed app once while online. Names and scores stay on this device.')+'</p><p id="offline" role="status" style="color:var(--gold)"></p><p>1.3.2 · '+t('01.01.2027 · Passende Kronen und geprüfter Offline-Speicher.','1 Jan 2027 · Better crown fit and offline storage check.')+'</p><p>1.3.1 · '+t('01.01.2027 · Der Bildschirm bleibt bei sichtbarem Spiel aktiv, sofern das Gerät es erlaubt.','1 Jan 2027 · The screen stays awake while the game is visible if the device allows it.')+'</p><p>1.3.0 · '+t('01.01.2027 · Krone für den Sieg in der letzten Partie.','1 Jan 2027 · Crown for the previous game’s winners.')+'</p><p>1.2.3 · '+t('01.01.2027 · Kleine Farbpunkte im Verlauf.','1 Jan 2027 · Small color dots in score history.')+'</p><p>1.2.2 · '+t('01.01.2027 · Sanfte Schritte und kompakter Punkteverlauf.','1 Jan 2027 · Soft steps and a compact score history.')+'</p><p>1.2.1 · '+t('01.01.2027 · Spielautor in der Anleitung ergänzt.','1 Jan 2027 · Added the game designer to the rules.')+'</p><p>1.2.0 · '+t('01.01.2027 · Zielklang, Teilen und Dixit-Regeln.','1 Jan 2027 · Finish sound, sharing and Dixit rules.')+'</p><p>1.1.0 · '+t('01.01.2027 · Punkteverlauf bis zum nächsten Spiel lokal gespeichert.','1 Jan 2027 · Score history saved locally until the next game.')+'</p><p>1.0.1 · '+t('01.01.2027 · Größeres Spielfeld im Tablet-Querformat.','1 Jan 2027 · Larger board on landscape tablets.')+'</p><p>1.0.0 · '+t('01.01.2027 · Erste Ausgabe mit zwölf Figuren. Unabhängige Spielhilfe.','1 Jan 2027 · First release with twelve pieces. Independent companion.')+'</p><button class="wide danger" onclick="confirmReset(true)">'+t('Lokale Spieldaten löschen','Delete local game data')+'</button>')
+ checkOffline()
 }
 $('info').onclick=help;$('reset').onclick=()=>confirmReset(false);mobile.onchange=track;draw()
 if ('wakeLock' in navigator) {
@@ -254,5 +318,8 @@ if ('wakeLock' in navigator) {
  document.addEventListener('click',keepAwake,{passive:true})
  keepAwake()
 }
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(modal.open)checkOffline()})
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+}
 </script></html>
