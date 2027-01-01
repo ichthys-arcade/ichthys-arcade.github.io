@@ -44,6 +44,8 @@ function begin(m,other=null){
   $('previewMode').textContent=selectedGoal.name+' · '+translate('3 Leben')
   $('previewRule').textContent=selectedGoal.desc+' '+$('previewRule').textContent
  }
+ if(loveRun())$('previewRule').textContent=selectedGoal.desc
+ if(hasLives())$('previewRule').textContent+=' '+translate('Jedes verpasste Glas kostet ein Leben.')
  $('previewList').innerHTML=RECIPES.map(r=>
   '<article><img src="assets/'+r.id+'.png" alt=""><div><h3>'+r.title+'</h3>'+tier(r,true)+
   '<div class="preview-items" role="img" aria-label="'+r.needs.map(id=>ITEMS[id].name).join(', ')+'">'+r.needs.map(itemArt).join('')+'</div></div></article>'

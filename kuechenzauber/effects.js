@@ -38,6 +38,7 @@ function puff(){
  }
 }
 const goals=[
+ {id:'love',name:'Pierogi Love',desc:translate('Koche drei Portionen Pierogi bei hohem Tempo. Fange nur Zwiebeln, Kartoffeln, Topfen und Mehl sowie alle Gläser.'),limit:3,value:()=>served},
  {id:'perfect',name:translate('Fehlerfrei'),desc:translate('Koche drei Gerichte in Folge ohne Fehlgriff. Socken zählen nicht als Fehler.'),limit:3,value:()=>streak},
  {id:'ten',name:translate('Sockenjäger'),desc:translate('Sammle zehn Socken in einer Runde. Leeren setzt den Zähler nicht zurück.'),limit:10,value:()=>socksCaught}
 ]
@@ -79,4 +80,47 @@ function initExtras(){
  }
  $('goalsBtn').onclick=chooseGoal
  $('goalClose').onclick=()=>$('goals').close()
+}
+
+// Impact frequency, resonance, shard count and spread for each silhouette.
+const glassProfiles=[
+ [830,.045,14,.22], [1350,.095,17,.32], [1070,.066,24,.23],
+ [495,.043,11,.29], [1830,.11,19,.39]
+]
+const brokenGlassBuffers=[]
+function makeCrash(c,index){
+ const [pitch,decay,count,spread]=glassProfiles[index],rate=c.sampleRate
+ const buffer=c.createBuffer(1,Math.ceil(rate*(spread+.38)),rate)
+ const out=buffer.getChannelData(0)
+ // A separate deterministic generator keeps audio independent of the recipe deck.
+ let seed=739+index*131
+ const rand=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296)
+ function hit(at,hz,duration,volume){
+  const start=Math.floor(at*rate),end=Math.min(out.length-start,Math.ceil(duration*7*rate))
+  let previous=0
+  for(let i=0;i<end;i++){
+   const t=i/rate,phase=t*hz*2*Math.PI,noise=rand()-.5
+   const crack=(noise-previous)*Math.exp(-t/.009)
+   const ring=(Math.sin(phase)+.47*Math.sin(phase*1.67)+.21*Math.sin(phase*2.39))*Math.exp(-t/duration)
+   out[start+i]+=volume*(crack*1.6+ring)
+   previous=noise
+  }
+ }
+ hit(0,pitch,decay,.16)
+ hit(.011,pitch*.49,.019,.11)
+ for(let i=0;i<count;i++){
+  const p=(i+rand())/count
+  hit(.02+p*p*spread,1200+rand()*3800,.013+rand()*.035,.066*(1-.65*p))
+ }
+ for(let i=0;i<out.length;i++)out[i]=.6*Math.tanh(out[i]*1.3)
+ return buffer
+}
+function glassBreak(index){
+ if(!audioOn||!audioCtx)return
+ try{
+  const source=audioCtx.createBufferSource()
+  source.buffer=brokenGlassBuffers[index]??=makeCrash(audioCtx,index)
+  source.connect(audioCtx.destination)
+  source.start()
+ }catch{/* Gameplay must continue when audio is unavailable. */}
 }

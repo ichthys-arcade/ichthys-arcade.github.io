@@ -10,7 +10,7 @@ const itemArt=id=>'<img class="piece" draggable="false" alt="" src="assets/items
 let RECIPES=[]
 const COOKBOOK=[
  {id:'pizza',title:'Pizza',color:'#f9e3b9',needs:['tomato','cheese','salami'],reward:translate('Pizza-Party'),desc:'Woodstock und seine Freunde bringen die fertige Pizza!'},
- {id:'pierogi',title:'Pierogi',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:translate('Pierogi-Liebe'),desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
+ {id:'pierogi',title:'Pierogi',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:'Pierogi',desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
  {id:'halloween',title:translate('Halloween-Brühe'),color:'#e4ddf2',needs:['pumpkin','spider','carrot','mushroom','broccoli'],reward:translate('Hexenküche'),desc:'Snoopy und Woodstock haben einen magischen Kessel gebraut.'},
  {id:'agnes',title:translate('Agnes Kekse'),color:'#ffe0c0',needs:['walnut','lemon','jam','orange','vanilla','peanut','chocolate','flour','egg'],reward:translate('Agnes Kekse'),desc:'Sieben Sorten in einer Dose!'},
  {id:'sacher',title:'Sachertorte',reward:'Sachertorte',color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
@@ -42,8 +42,14 @@ const $=id=>document.getElementById(id);
 const readSave=()=>{try{const p=JSON.parse(localStorage.getItem('kuechenzauber.album.v1')||'[]');return Array.isArray(p)?p.filter(k=>REWARDS.some(r=>r.id===k)):[]}catch{return[]}};
 let album=new Set(readSave()),round=0,board=[],found=[],served=0,basket=[],correct=0,bonus=0,finished=false,recent=[],endPending=false;
 function shuffle(list){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(randomDraw()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const loveRun=()=>activeGoal()?.id==='love'
 function freshBoard(){
  const pantry=Object.keys(ITEMS).filter(id=>id!=='sock')
+ if(loveRun()){
+  const needs=RECIPES[0].needs
+  const others=shuffle(pantry.filter(id=>!needs.includes(id)))
+  return shuffle([...needs,...others.slice(0,8)])
+ }
  const shared=pantry.filter(id=>COOKBOOK.filter(r=>r.needs.includes(id)).length>=3)
  return shuffle([...pantry,...pantry,...shared,...Array(9).fill('sock')])
 }
@@ -60,8 +66,8 @@ function firstTray(id){return RECIPES.findIndex((_,slot)=>accepts(slot,id))}
 let lives=3,activeTime=0,streak=0,socksCaught=0
 const hasLives=()=>mode==='solo'||mode==='mission'
 const timed=()=>mode==='host'||mode==='guest'
-function speed(){return hasLives()?1+2.5*(1-Math.exp(-activeTime/180000)):1}
-function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(translate('Fange Woodstock für Zeitlupe!'));render();hud();}
+function speed(){return loveRun()?2.6+0.9*(1-Math.exp(-activeTime/60000)):hasLives()?1+2.5*(1-Math.exp(-activeTime/180000)):1}
+function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'));render();hud();}
 function completed(){return served}
 function full(){return basket.length>=5}
 function setStatus(t,bad=false,lostLife=false){
@@ -79,19 +85,27 @@ function resizeDrops(width){dropHeight=width>500?53:44;for(const d of drops)d.el
 if(window.ResizeObserver){
  new window.ResizeObserver(([entry])=>{fieldHeight=entry.contentRect.height;resizeDrops(entry.contentRect.width)}).observe(field)
 }else window.onresize=()=>{fieldHeight=field.clientHeight;resizeDrops(field.clientWidth)}
+const glassNames=['Wasserglas','Weinglas','Cocktailglas','Glaskrug','Sektflöte']
+let glassBag=[]
 function renderBoard(){
+ glassBag=[]
  drops=[];clock=next=turn=slow=0;deck=shuffle(board.filter(Boolean));$('board').innerHTML='';$('garden').classList.remove('slow')
 }
 const dropInterval=650,fallDuration=9*dropInterval
 function spawn(born=clock){
- let id=turn%16===7?'bird':deck.pop()
+ const glassTurn=hasLives()&&turn%13===5
+ if(glassTurn&&!glassBag.length)glassBag=shuffle([0,1,2,3,4])
+ const glass=glassTurn?glassBag.pop():null
+ let id=glassTurn?'glass':!loveRun()&&turn%16===7?'bird':deck.pop()
  if(!id){deck=freshBoard();id=deck.pop()}
  const el=document.createElement('button'),lane=(turn++*3)%5
  el.className='drop';el.style.height=dropHeight+'px';el.style.left=(lane*20+10)+'%'
- el.innerHTML=id==='bird'?'<img src="assets/woodstock.png" alt="Woodstock">':itemArt(id)
- el.setAttribute('aria-label',id==='bird'?translate('Woodstock fangen'):ITEMS[id].name)
- const d={el,id,born,laneLeft:el.style.left};drops.push(d);$('board').append(el)
+ if(glassTurn)el.className+=' glass'
+ el.innerHTML=glassTurn?'<img draggable="false" alt="" src="assets/glass/'+glass+'.svg">':id==='bird'?'<img src="assets/woodstock.png" alt="Woodstock">':itemArt(id)
+ el.setAttribute('aria-label',glassTurn?translate(glassNames[glass]):id==='bird'?translate('Woodstock fangen'):ITEMS[id].name)
+ const d={el,id,glass,born,laneLeft:el.style.left};drops.push(d);$('board').append(el)
  el.onpointerdown=e=>{
+  if(glassTurn&&e.button===0){take(d);return}
   if(finished||full()||e.button!==0||d.pressed||holds.has(e.pointerId))return
   d.pressed=true
   holds.set(e.pointerId,{d,x:e.clientX,y:e.clientY,slop:e.pointerType==='mouse'?9:20})
@@ -142,7 +156,14 @@ window.onpointerup=e=>{
  take(d)
 }
 function take(d,slot){
- if(finished||full()||!drops.includes(d))return
+ if(finished||!drops.includes(d))return
+ if(d.id==='glass'){
+  removeDrop(d)
+  sound()
+  setStatus(translate('Glas gerettet!'))
+  return
+ }
+ if(full())return
  removeDrop(d)
  if(d.id==='bird'){sound();slow=5000;$('garden').classList.toggle('slow',true);setStatus(translate('Woodstock gefangen! 5 Sekunden Zeitlupe.'));return}
  board[0]=d.id;collect(0,slot)
@@ -162,19 +183,28 @@ function tick(t){
  if(d.pressed)continue
  const progress=(clock-d.born)/fallDuration
  const y=progress*(fieldHeight+dropHeight)-dropHeight
- if(progress>=1)removeDrop(d);else d.el.style.transform='translate3d(-50%,'+y+'px,0)'
+ if(progress>=1){
+  removeDrop(d)
+  if(d.id==='glass'&&hasLives()){
+   lives--
+   glassBreak(d.glass)
+   setStatus(translate('Glas zerbrochen! −1 Leben'),true)
+   hud()
+   if(!lives){finished=true;holds.clear();showEnd();return}
+  }
+ }else d.el.style.transform='translate3d(-50%,'+y+'px,0)'
  }
 }
 function renderRecipes(){$('recipes').innerHTML=RECIPES.map((r,slot)=>{let count=found[slot].size,done=count===r.needs.length;return '<article class="recipe '+(done?'complete':'')+'" style="--dishcolor:'+r.color+'"><div class="recipe-head"><div class="dish-icon">'+'<img class="dish-art" src="assets/'+r.id+'.png" alt="">'+'</div><div class="recipe-info"><h3>'+r.title+'</h3>'+tier(r)+'</div><span class="pill">'+(done?'<i class="dish-ready" role="img" aria-label="'+translate('Fertig')+'"></i>' :count+'/'+r.needs.length)+'</span></div><div class="slots '+(r.needs.length>3?'many':'')+'">'+r.needs.map(id=>'<div class="slot '+(found[slot].has(id)?'filled':'')+'" title="'+ITEMS[id].name+'"><span class="item-emoji">'+itemArt(id)+'</span><small>'+ITEMS[id].name+'</small></div>').join('')+'</div></article>'}).join('')}
 function renderBasket(){$('garden').classList.toggle('locked',full());$('clearBtn').classList.toggle('urgent',full());$('clearBtn').disabled=!basket.length||finished;$('basketCount').textContent=basket.length+'/5';$('basket').innerHTML=Array.from({length:5},(_,i)=>'<div class="basket-slot '+(basket[i]?'is-filled':'')+'"'+(basket[i]?' title="'+ITEMS[basket[i]].name+'"':'')+'>'+ (basket[i]?itemArt(basket[i]):'')+'</div>').join('')}
-function render(){renderRecipes();renderBasket();renderAlbumCount();const n=completed(),free=!timed()
+function render(){renderRecipes();renderBasket();renderAlbumCount();const n=completed(),free=!timed()&&!loveRun()
  const goal=activeGoal()
  $('progressName').textContent=goal?goal.name:translate('Gerichte fertig')
  $('progressText').textContent=goal?goal.value()+' / '+goal.limit:free?String(n):n+' / '+RECIPES.length
  const ratio=goal?goal.value()/goal.limit:free?Math.max(...RECIPES.map((r,k)=>found[k].size/r.needs.length)):n/RECIPES.length
  $('progressBar').style.width=ratio*100+'%'
  $('trayHelp').textContent=free?translate('Fertige Gerichte machen Platz für neue.'):translate('Fülle alle drei Tabletts.')
- $('hint').textContent=translate('Fünf Socken bringen 250 Punkte. Einen gemischten Korb musst du selbst leeren.')
+ $('hint').textContent=loveRun()?translate('Nur Pierogi-Zutaten und Gläser fangen!'):translate('Fünf Socken bringen 250 Punkte. Einen gemischten Korb musst du selbst leeren.')
 }
 function collect(i,slot){
  if(finished||!board[i]||full())return
@@ -189,7 +219,7 @@ function collect(i,slot){
   if(found[slot].size===target.needs.length){
    served++;streak++
    unlock(target)
-   if(!timed()){
+   if(!timed()&&!loveRun()){
     replaceTray(slot)
     setStatus(target.title+translate(' fertig! Neu: ')+RECIPES[slot].title)
    }else if(completed()===RECIPES.length){finished=true;endPending=true}
