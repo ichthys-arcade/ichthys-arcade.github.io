@@ -1,4 +1,6 @@
 const words={
+ "Schnittlauch":"Chives",
+ "1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.":"1.3 · 1 Jan 2027 · Pierogi and Schlipfkrapfen now have separate recipes and stickers.",
  "1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen":"1.2.1 · 1 Jan 2027 · Double-tap zoom disabled",
  " im Korb · −1 Leben":" in basket · −1 life",
  "1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff":"1.2 · 1 Jan 2027 · Survival: One life per mistake",
@@ -21,7 +23,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.2.1": "Unofficial fan project · 1.2.1",
+ "Inoffizielles Fanprojekt · 1.3": "Unofficial fan project · 1.3",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",

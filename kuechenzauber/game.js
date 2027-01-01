@@ -1,7 +1,7 @@
 'use strict';
 
 const ITEMS={
- egg:{name:translate('Ei')},butter:{name:'Butter'},milk:{name:translate('Milch')},sugar:{name:translate('Zucker')},bread:{name:'Baguette'},pasta:{name:translate('Nudeln')},bacon:{name:translate('Speck')},pepper:{name:translate('Pfeffer')},meat:{name:translate('Faschiertes')},garlic:{name:translate('Knoblauch')},yeast:{name:translate('Hefe')},ketchup:{name:'Ketchup'},
+ chives:{name:translate('Schnittlauch')},egg:{name:translate('Ei')},butter:{name:'Butter'},milk:{name:translate('Milch')},sugar:{name:translate('Zucker')},bread:{name:'Baguette'},pasta:{name:translate('Nudeln')},bacon:{name:translate('Speck')},pepper:{name:translate('Pfeffer')},meat:{name:translate('Faschiertes')},garlic:{name:translate('Knoblauch')},yeast:{name:translate('Hefe')},ketchup:{name:'Ketchup'},
  walnut:{name:translate('Walnuss')},lemon:{name:translate('Zitrone')},jam:{name:translate('Marmelade')},orange:{name:'Orange'},vanilla:{name:translate('Vanille')},peanut:{name:translate('Erdnuss')},chocolate:{name:translate('Schokolade')},
  flour:{name:translate('Mehl')},mushroom:{name:translate('Pilz')},broccoli:{name:translate('Brokkoli')},
  tomato:{name:translate('Tomate')},cheese:{name:translate('Käse')},salami:{name:'Salami'},onion:{name:translate('Zwiebel')},potato:{name:translate('Kartoffel')},curd:{name:translate('Topfen')},pumpkin:{name:translate('Kürbis')},spider:{name:translate('Spinne')},sock:{name:translate('Socke')},carrot:{name:translate('Karotte')}
@@ -10,7 +10,7 @@ const itemArt=id=>'<img class="piece" draggable="false" alt="" src="assets/items
 let RECIPES=[]
 const COOKBOOK=[
  {id:'pizza',title:'Pizza',color:'#f9e3b9',needs:['tomato','cheese','salami'],reward:translate('Pizza-Party'),desc:'Woodstock und seine Freunde bringen die fertige Pizza!'},
- {id:'pierogi',title:'Schlipfkrapfen / Pierogi',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:translate('Pierogi-Liebe'),desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
+ {id:'pierogi',title:'Pierogi',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:translate('Pierogi-Liebe'),desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
  {id:'halloween',title:translate('Halloween-Brühe'),color:'#e4ddf2',needs:['pumpkin','spider','carrot','mushroom','broccoli'],reward:translate('Hexenküche'),desc:'Snoopy und Woodstock haben einen magischen Kessel gebraut.'},
  {id:'agnes',title:translate('Agnes Kekse'),color:'#ffe0c0',needs:['walnut','lemon','jam','orange','vanilla','peanut','chocolate','flour','egg'],reward:translate('Agnes Kekse'),desc:'Sieben Sorten in einer Dose!'},
  {id:'sacher',title:'Sachertorte',reward:'Sachertorte',color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
@@ -19,7 +19,8 @@ const COOKBOOK=[
  {id:'pancake',title:'Pancake',reward:'Pancake',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter']},
  {id:'waffles',title:translate('Belgische Waffeln'),reward:translate('Belgische Waffeln'),color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter', 'sugar', 'yeast', 'vanilla']},
  {id:'fondue',title:translate('Käsefondue'),reward:translate('Käsefondue'),color:'#ffe6b9',needs:['cheese', 'bread', 'garlic']},
- {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']}
+ {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']},
+ {id:'schlipfkrapfen',title:'Schlipfkrapfen',reward:'Schlipfkrapfen',color:'#e4efc6',needs:['onion','potato','curd','flour','chives']}
 ];
 function difficulty(n){
  if(!Number.isInteger(n)||n<3||n>9)throw new RangeError('Rezepte brauchen 3 bis 9 Zutaten')
