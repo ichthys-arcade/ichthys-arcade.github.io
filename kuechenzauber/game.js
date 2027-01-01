@@ -70,7 +70,14 @@ function firstTray(id){return RECIPES.findIndex((_,slot)=>accepts(slot,id))}
 let lives=3,activeTime=0,streak=0,socksCaught=0
 const hasLives=()=>mode==='solo'||mode==='mission'
 const timed=()=>mode==='host'||mode==='guest'
-function speed(){return loveRun()?2.6+0.9*(1-Math.exp(-activeTime/60000)):hasLives()?1+2.5*(1-Math.exp(-activeTime/180000)):1}
+let practiceSpeed=1
+function speed(){
+ if(mode==='free')return practiceSpeed
+ if(loveRun())return 2.6+0.9*(1-Math.exp(-activeTime/60000))
+ if(!hasLives())return 1
+ const ramp=1-Math.exp(-activeTime/180000)
+ return 1+2.5*ramp+(mode==='solo'?0.5*ramp*ramp:0)
+}
 function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'));render();hud();}
 function completed(){return served}
 function full(){return basket.length>=5}

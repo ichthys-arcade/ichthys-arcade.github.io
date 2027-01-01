@@ -41,8 +41,19 @@ function home(){
  for(const d of ['pause','endDialog','roundPreview'])if($(d).open)$(d).close()
  screen('choices');if(!$('menu').open)$('menu').showModal()
 }
+function updateTempo(){
+ const text=practiceSpeed.toLocaleString(useEnglish?'en':'de')+'×'
+ $('tempoValue').textContent=text
+ $('tempo').setAttribute('aria-valuetext',text)
+}
+$('tempo').oninput=()=>{
+ practiceSpeed=Math.max(.5,Math.min(4,Number($('tempo').value)||1))
+ updateTempo()
+}
 function begin(m,other=null){
  prepareAudio();mode=m;opponent=other
+ $('tempoBox').hidden=m!=='free'
+ if(m==='free'){$('tempo').value=String(practiceSpeed);updateTempo()}
  if(m==='solo'){best=Math.max(best,savedBest());roundBest=best}
  seed=other?.seed??crypto.getRandomValues(new Uint32Array(1))[0]
  if($('menu').open)$('menu').close()

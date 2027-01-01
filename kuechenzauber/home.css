@@ -178,3 +178,8 @@ html, body, body * { touch-action: manipulation; }
 #choices #survivalBest,#recordResult{color:#52361f;font-weight:800;background:#fff3cc;border-radius:12px;padding:3px 10px;width:fit-content}
 #choices #survivalBest{font-size:.77rem;margin-top:5px}
 #recordResult{margin:8px auto 16px}
+#tempoBox:not([hidden]){display:grid;flex:1;min-width:0;max-width:230px;margin-left:auto;padding:0 6px;color:#164638}
+#tempoBox label{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;font-weight:700}
+#tempoValue{font-variant-numeric:tabular-nums;background:#ffdd93;border-radius:8px;padding:1px 5px}
+#tempo{width:100%;min-width:0;height:26px;margin:0;accent-color:#287052;cursor:pointer;touch-action:pan-y}
+@media(max-width:370px){#gameScreen header:has(#tempoBox:not([hidden])) h1{font-size:.98rem}#tempoBox label{font-size:.7rem}#tempoBox{padding:0 2px}}

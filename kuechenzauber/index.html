@@ -20,6 +20,10 @@
 <div class="app" id="gameScreen" hidden>
 <header>
   <div class="brand"><div class="brand-icon"><img src="assets/icon.png" alt=""></div><div><div class="eyebrow">SNOOPY & WOODSTOCK</div><h1>Küchenzauber</h1></div></div>
+  <div id="tempoBox" hidden>
+   <label for="tempo"><span>Tempo</span><output id="tempoValue" for="tempo">1×</output></label>
+   <input id="tempo" type="range" min="0.5" max="4" step="0.25" value="1">
+  </div>
   <button class="small-btn" id="pauseBtn">Pause</button>
 </header>
 <section class="hero">
@@ -42,7 +46,7 @@
 <div class="hint"><img src="assets/burger.png" alt="Woodstock mit Burger"><div><strong>Woodstocks Tipp</strong><p id="hint">Sammle fünf Socken für den Bonus!</p></div></div>
 </section>
 </main>
-<footer><span>Inoffizielles Fanprojekt · 1.7</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
+<footer><span>Inoffizielles Fanprojekt · 1.8</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
 </div>
 <dialog id="albumDialog">
 <div class="modal"><div class="modal-header"><div><div class="modal-tag">DEINE SAMMLUNG</div><h2>Stickeralbum</h2></div><button class="close-btn" id="albumClose" aria-label="Album schließen"></button></div>
@@ -75,7 +79,7 @@
 <div class="links"><label><i class="world" aria-hidden="true"></i> <select id="language" aria-label="Sprache"><option value="auto">Automatisch</option><option value="de">Deutsch</option><option value="en">English</option></select></label>
 <details><summary>Info &amp; Einstellungen</summary>
 <p>Zum Installieren im Browsermenü „App installieren“ oder unter Teilen „Zum Home-Bildschirm“ wählen. Nach dem ersten vollständigen Laden auch offline spielbar.</p>
-<p>1.7 · 01.01.2027 · Überlebensrekord, drei neue Rezepte und freies Üben ohne Freischaltungen</p><p>1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.</p><p>1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen</p><p>1.6 · 01.01.2027 · Pierogi Love und fünf zerbrechliche Gläser</p><p>1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!</p><p>1.4 · 01.01.2027 · Herausforderungen als eigener Spielmodus</p><p>1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.</p><p>1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen</p><p>1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff</p><p>1.1 · 01.01.2027 · Neue handgezeichnete Symbole</p><p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
+<p>1.8 · 01.01.2027 · Freies Tempo und schnelleres Überleben</p><p>1.7 · 01.01.2027 · Überlebensrekord, drei neue Rezepte und freies Üben ohne Freischaltungen</p><p>1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.</p><p>1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen</p><p>1.6 · 01.01.2027 · Pierogi Love und fünf zerbrechliche Gläser</p><p>1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!</p><p>1.4 · 01.01.2027 · Herausforderungen als eigener Spielmodus</p><p>1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.</p><p>1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen</p><p>1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff</p><p>1.1 · 01.01.2027 · Neue handgezeichnete Symbole</p><p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
 <button id="erase">Spieldaten löschen</button></details>
 <footer><a href="/">ΙΧΘΥΣ Arcade</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/datenschutz/#impressum">Impressum</a><br>Made by LH (Eitoon) · Inoffizielles Fanprojekt</footer></div></section></div></dialog>
 <dialog id="goals"><div class="modal"><div class="modal-tag">AUFGABE WÄHLEN</div><h2>Herausforderungen</h2><p>Deine Abzeichen findest du im Stickeralbum unter Herausforderungen.</p><div id="goalList"></div><button id="goalClose" class="primary-btn">Zurück</button></div></dialog>
@@ -85,7 +89,7 @@
 <p>Herausforderungen spielen sich wie Überleben. Wähle eine Aufgabe. Du gewinnst sofort, wenn du sie erfüllst. Verlierst du alle drei Leben, endet die Runde.</p>
 <p>Bei Überleben und allen Herausforderungen fallen auch Gläser. Tippe jedes Glas an, bevor es ganz unten verschwindet. Sonst verlierst du ein Leben. Gläser brauchen keinen Platz im Korb.</p>
 <div class="glass-guide" aria-hidden="true"><img src="assets/glass/0.svg" alt=""><img src="assets/glass/1.svg" alt=""><img src="assets/glass/2.svg" alt=""><img src="assets/glass/3.svg" alt=""><img src="assets/glass/4.svg" alt=""></div>
-<p><strong>Freies Spiel</strong> läuft ohne Lebenslimit bei konstantem Tempo. Du siehst die Animationen, schaltest aber keine Rezeptsticker frei. In beiden Modi wird jedes fertige Gericht sofort ersetzt. Die drei Tabletts zeigen in diesen beiden Modi verschiedene Rezepte.</p>
+<p><strong>Freies Spiel</strong> läuft ohne Lebenslimit. Mit dem Regler neben Pause bestimmst du jederzeit das Tempo von 0,5× bis 4×. Du siehst die Animationen, schaltest aber keine Rezeptsticker frei. In beiden Modi wird jedes fertige Gericht sofort ersetzt. Die drei Tabletts zeigen in diesen beiden Modi verschiedene Rezepte.</p>
 <p>Gerade nicht benötigte Zutaten und Socken landen im Fundkorb. Er hat fünf Plätze. Mit „Leeren“ entfernst du alles darin, auch deine Socken. Bei vollem Korb ist das Sammeln gesperrt, bis du ihn leerst.</p>
 <p>Fünf Socken gleichzeitig im Korb bringen 250 Punkte. Nach jedem Sockenbonus leert sich der Korb automatisch. Verdiente Punkte bleiben erhalten.</p>
 <details><summary>Alle Rezepte und Zutaten</summary><ul id="cookbook"></ul></details>
