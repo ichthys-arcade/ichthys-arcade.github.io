@@ -1,4 +1,5 @@
 const words={
+ "1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.":"1.6.2 · 1 Jan 2027 · Sock alert now counts as a bonus only.",
  "1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen":"1.6.1 · 1 Jan 2027 · Translucent glasses without frames",
  "Wasserglas": "Tumbler",
  "Weinglas": "Wine glass",
@@ -51,7 +52,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.6.1": "Unofficial fan project · 1.6.1",
+ "Inoffizielles Fanprojekt · 1.6.2": "Unofficial fan project · 1.6.2",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",
@@ -99,7 +100,7 @@ const words={
  "beginnt mit drei Leben. Das Tempo steigt allmählich. Jede Zutat, die gerade kein Tablett braucht, landet im Fundkorb und kostet ein Leben. Nach drei Fehlgriffen endet die Runde. Socken kosten kein Leben.": "starts with three lives. The game speeds up. Each ingredient that no tray needs goes into the basket and costs one life. Three mistakes end the round. Socks never cost a life.",
  "läuft ohne Lebenslimit bei konstantem Tempo. In beiden Modi wird jedes fertige Gericht sofort ersetzt. Die drei Tabletts zeigen in diesen beiden Modi verschiedene Rezepte.": "has unlimited lives and constant speed. In both modes completed dishes are replaced immediately. In these two modes, all three recipes are different.",
  "Gerade nicht benötigte Zutaten und Socken landen im Fundkorb. Er hat fünf Plätze. Mit „Leeren“ entfernst du alles darin, auch deine Socken. Bei vollem Korb ist das Sammeln gesperrt, bis du ihn leerst.": "Unused ingredients and socks go into the five-slot basket. Empty removes everything, including socks. When full, empty it to collect again.",
- "Fünf Socken gleichzeitig im Korb bringen 250 Punkte und beim ersten Mal den Sticker „Sockenalarm!“. Nach jedem Sockenbonus leert sich der Korb automatisch. Verdiente Punkte bleiben erhalten.": "Five socks together earn 250 points and unlock the Sock alert sticker the first time. The basket then empties automatically. You keep your points.",
+ "Fünf Socken gleichzeitig im Korb bringen 250 Punkte. Nach jedem Sockenbonus leert sich der Korb automatisch. Verdiente Punkte bleiben erhalten.": "Five socks together earn 250 points. The basket then empties automatically. You keep your points.",
  "Alle Rezepte und Zutaten": "All recipes and ingredients",
  "Fange Woodstock für fünf Sekunden Zeitlupe. Im Duell läuft die Uhr dabei weiter. Sticker unterbrechen das Spiel nicht.": "Catch Woodstock for five seconds of slow motion. The duel clock keeps ticking. Stickers never pause play.",
  "Wertung": "Scoring",

@@ -37,7 +37,7 @@ function tier(r,detail=false){
 }
 const SOCK_BONUS=250
 const SOCKS={id:'socks',title:translate('Sockenalarm!'),reward:translate('Sockenalarm!'),desc:translate('5 Socken im Korb · +250 Punkte')}
-const REWARDS=[...COOKBOOK,SOCKS];
+const REWARDS=COOKBOOK;
 const $=id=>document.getElementById(id);
 const readSave=()=>{try{const p=JSON.parse(localStorage.getItem('kuechenzauber.album.v1')||'[]');return Array.isArray(p)?p.filter(k=>REWARDS.some(r=>r.id===k)):[]}catch{return[]}};
 let album=new Set(readSave()),round=0,board=[],found=[],served=0,basket=[],correct=0,bonus=0,finished=false,recent=[],endPending=false;
@@ -236,7 +236,7 @@ function collect(i,slot){
   }
   if(basket.length===5&&basket.every(x=>x==='sock')){
    bonus+=SOCK_BONUS
-   unlock(SOCKS)
+   recent.push({r:SOCKS,fresh:false})
    basket=[];puff()
    setStatus(translate('Sockenalarm! +')+SOCK_BONUS+translate(' Punkte'))
   }else if(lostLife)setStatus(item.name+translate(' im Korb · −1 Leben'),true,true)
@@ -272,7 +272,6 @@ let albumSummary=''
 function openAlbum(challenges=false){
  const recipes=COOKBOOK.map(r=>({...r,known:album.has(r.id),src:'assets/'+r.id+'.png'}))
  const awards=goals.map(g=>({id:g.id,title:g.name,reward:g.name,desc:g.desc,known:medals.has(g.id),src:'assets/'+g.id+'.svg'}))
- awards.push({...SOCKS,known:album.has(SOCKS.id),src:'assets/socks.png'})
  const count=list=>list.filter(r=>r.known).length
  const entries=challenges?awards:recipes
  $('recipeCount').textContent=count(recipes)+' / '+recipes.length
