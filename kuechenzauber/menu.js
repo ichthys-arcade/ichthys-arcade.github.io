@@ -59,10 +59,11 @@ function begin(m,other=null){
  if($('menu').open)$('menu').close()
  if($('endDialog').open)$('endDialog').close()
  $('gameScreen').hidden=false
+ window.scrollTo?.(0,0)
  fieldHeight=field.clientHeight
  resizeDrops(field.clientWidth)
  startRound()
- if(mode==='free')return
+ if(mode==='free'){schedulePlay();return}
  $('previewMode').textContent=timed()?translate('60 SEKUNDEN'):translate('ÜBERLEBEN · 3 LEBEN')
  $('previewRule').textContent=timed()?translate('Koche alle drei Gerichte vor Ablauf der Zeit.'):translate('Das Tempo steigt. Jede überzählige Zutat kostet ein Leben und landet im Korb. Socken sind sicher.')
  if(activeGoal()){
@@ -82,6 +83,7 @@ $('startCooking').onclick=()=>{
  if(!$('roundPreview').open)return
  $('roundPreview').close()
  last=performance.now()
+ schedulePlay()
 }
 $('previewBack').onclick=home
 $('roundPreview').oncancel=e=>{e.preventDefault();home()}
@@ -89,9 +91,11 @@ function parseInvite(value){
  try{
  const u=new URL(value)
  if(u.origin!==location.origin||u.pathname!==location.pathname)return null
- const match=/^#duel1=(\d{1,10})-(\d{1,4})$/.exec(u.hash)
- if(!match||+match[1]>4294967295||+match[2]>COOKBOOK.map(r=>r.needs.length).sort((a,b)=>b-a).slice(0,3).reduce((sum,n)=>sum+100*n,600)+4*SOCK_BONUS||+match[2]%10)return null
- return {seed:+match[1],score:+match[2]}
+ const match=/^#duel([12])=(\d{1,10})-(\d{1,4})$/.exec(u.hash)
+ if(!match)return null
+ const [,version,roundSeed,score]=match.map(Number)
+ if(roundSeed>4294967295||score>COOKBOOK.map(r=>r.needs.length).sort((a,b)=>b-a).slice(0,3).reduce((sum,n)=>sum+100*n,600)+4*SOCK_BONUS||score%10)return null
+ return {version,seed:roundSeed,score}
  }catch{return null}
 }
 function invite(other){
@@ -129,9 +133,10 @@ function result(){
  }
  if(!duel)return
  const url=new URL(location.pathname,location.origin)
- url.hash='duel1='+seed+'-'+score
+ const version=opponent?.version??2
+ url.hash='duel'+version+'='+seed+'-'+score
  $('link').value=url.href
- $('pass').onclick=()=>{ home();invite({seed,score}) }
+ $('pass').onclick=()=>{ home();invite({seed,score,version}) }
  $('share').textContent=opponent?translate('Revanche teilen'):translate('Einladung teilen')
  $('share').onclick=async()=>{
  try{if(navigator.share){await navigator.share({title:translate('Küchenduell'),text:score+translate(' Punkte – schaffst du mehr?'),url:url.href});return}
@@ -147,17 +152,24 @@ $('joinBtn').onclick=()=>invite(parseInvite($('joinUrl').value.trim()))
 $('back').onclick=$('decline').onclick=()=>screen('choices')
 $('home').onclick=$('quit').onclick=home
 $('menu').oncancel=e=>e.preventDefault()
-$('pauseBtn').onclick=()=>{if(!finished){$('goalProgress').innerHTML=activeGoal()?'<div class="goal">'+goalCard(selectedGoal,true)+'</div>':'';$('pause').showModal()}}
+$('pauseBtn').onclick=()=>{if(!finished){suspendPlay();$('goalProgress').innerHTML=activeGoal()?'<div class="goal">'+goalCard(selectedGoal,true)+'</div>':'';$('pause').showModal()}}
 $('resume').onclick=()=>$('pause').close()
-$('guideBtn').onclick=$('rules').onclick=()=>$('guide').showModal()
-$('okGuide').onclick=()=>$('guide').close()
+$('guideBtn').onclick=$('rules').onclick=()=>{
+ $('guide').showModal()
+ $('guide').scrollTop=0
+}
+$('closeGuide').onclick=$('okGuide').onclick=()=>$('guide').close()
 function route(){
  const other=parseInvite(location.href)
- if(other){home();invite(other);history.replaceState(null,'',location.pathname)}
+ if(other){home();invite(other);history.replaceState(null,'',location.pathname+location.search)}
 }
 initExtras();displayBest();renderAlbumCount();home();route()
 window.addEventListener('hashchange',()=>{if($('menu').open)route()})
-$('cookbook').innerHTML=COOKBOOK.map(r=>'<li><strong>'+r.title+'</strong> · '+r.needs.map(id=>ITEMS[id].name).join(', ')+'</li>').join('')
+$('cookbook').innerHTML=COOKBOOK.map(r=>
+ '<li><strong>'+r.title+'</strong><div>'+r.needs.map(id=>
+  '<span>'+itemArt(id)+ITEMS[id].name+'</span>'
+ ).join('')+'</div></li>'
+).join('')
 
 $('shareGame').onclick=async()=>{
  const url='https://ichthys-arcade.github.io/kuechenzauber/'

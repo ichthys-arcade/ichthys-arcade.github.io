@@ -79,7 +79,31 @@ function speed(){
  const maximum=mode==='solo'?4:3.5
  return .9+(maximum-.9)*progress*(2-progress)
 }
-function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=heartsCaught=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'));render();hud();}
+function startRound(){
+ newMedal=false
+ hidePrize()
+ $('award').hidden=true
+ lives=3
+ activeTime=streak=heartsCaught=socksCaught=0
+ setSky()
+ round++
+ holds.clear()
+ state=seed
+ RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3)
+ remaining=60000
+ last=performance.now()
+ $('resetBtn').hidden=mode!=='free'
+ board=freshBoard()
+ renderBoard()
+ found=RECIPES.map(()=>new Set())
+ served=correct=bonus=0
+ basket=[]
+ finished=endPending=false
+ recent=[]
+ setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'))
+ render()
+ hud()
+}
 function completed(){return served}
 function full(){return basket.length>=5}
 function setStatus(t,bad=false,lostLife=false){
@@ -99,9 +123,27 @@ if(window.ResizeObserver){
 }else window.onresize=()=>{fieldHeight=field.clientHeight;resizeDrops(field.clientWidth)}
 const glassNames=['Wasserglas','Weinglas','Cocktailglas','Glaskrug','Sektflöte']
 let glassBag=[],glassCount=0,heartDue=false,birdDue=false
+// A duel needs enough copies for ANY three trays. Reserve five socks for
+// the bonus and leave time for all three possible Woodstock slowdowns.
+// Keep the original shuffle for invitations created before version 1.10.1.
+function duelDeck(pool){
+ const early=[],late=[],counts=new Map()
+ for(const id of pool){
+  const count=counts.get(id)||0
+  const limit=id==='sock'?5:Math.min(3,COOKBOOK.filter(r=>r.needs.includes(id)).length)
+  counts.set(id,count+1)
+  if(count<limit)early.push(id)
+  else late.push(id)
+ }
+ return late.concat(early) // spawn consumes the deck from the end
+}
 function renderBoard(){
  glassBag=[];glassCount=0;heartDue=birdDue=false
- drops=[];clock=next=turn=slow=0;deck=shuffle(board.filter(Boolean));$('board').innerHTML='';$('garden').classList.remove('slow')
+ drops=[];clock=next=turn=slow=0
+ deck=shuffle(board.filter(Boolean))
+ if(timed()&&opponent?.version!==1)deck=duelDeck(deck)
+ $('board').innerHTML=''
+ $('garden').classList.remove('slow')
 }
 const dropInterval=650,fallDuration=9*dropInterval
 function spawn(born=clock){
@@ -131,7 +173,7 @@ function spawn(born=clock){
   el.setPointerCapture?.(e.pointerId)
  }
  el.onlostpointercapture=e=>{if(holds.get(e.pointerId)?.d===d)cancelHold(e)}
- el.onclick=e=>{if(!e.detail||!d.pressed)take(d)}
+ el.onclick=e=>{if((!e.detail||!d.pressed)&&!inactive())take(d)}
 }
 function zone(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.recipe,.basket')}
 function clean(){document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'))}
@@ -202,16 +244,45 @@ function take(d,slot){
  if(d.id==='bird'){sound();slow=5000;$('garden').classList.toggle('slow',true);setStatus(translate('Woodstock gefangen! 5 Sekunden Zeitlupe.'));return}
  board[0]=d.id;collect(0,slot)
 }
+let framePending=false
+function inactive(){
+ return finished||document.hidden||document.querySelector('dialog[open]')
+}
+function suspendPlay(){
+ last=null
+ for(const pointerId of holds.keys())cancelHold({pointerId})
+}
+function schedulePlay(){
+ if(framePending||inactive())return
+ framePending=true
+ requestAnimationFrame(function frame(t){
+  if(!tick(t))framePending=false
+  else requestAnimationFrame(frame)
+ })
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)suspendPlay()
+ else schedulePlay()
+})
+// Native close also fires on Escape and Android Back. A nested dialog
+// closing must not resume play while the pause dialog remains open.
+document.addEventListener('close',schedulePlay,true)
 function tick(t){
- if(!last&&document.visibilityState)last=t;let elapsed=Math.max(0,t-last),delta=Math.min(60,elapsed);last=t;requestAnimationFrame(tick)
- if(finished||$('roundPreview').open||document.querySelector('dialog[open]')||document.hidden){last=0;return}
+ if(inactive()){suspendPlay();return}
+ if(last===null)last=t
+ const elapsed=Math.max(0,t-last)
+ const delta=timed()?elapsed:Math.min(60,elapsed)
+ last=t
  if(timed()){
- remaining=Math.max(0,remaining-elapsed);hud()
- if(!remaining){finished=true;holds.clear();showEnd();return}
+  const seconds=Math.ceil(remaining/1000)
+  remaining=Math.max(0,remaining-elapsed)
+  if(Math.ceil(remaining/1000)!==seconds)hud()
+  if(!remaining){finished=true;holds.clear();showEnd();return}
  }
- if(slow){slow=Math.max(0,slow-delta);if(!slow)$('garden').classList.remove('slow')}
+ const slowed=Math.min(slow,delta)
+ if(slow){slow-=slowed;if(!slow)$('garden').classList.remove('slow')}
  activeTime+=delta
- clock+=delta*speed()*(slow?0.35:1)
+ clock+=(delta-slowed*.65)*speed()
  while(clock>=next){spawn(next);next+=dropInterval}
  for(let d of drops){
  if(d.pressed)continue
@@ -228,6 +299,7 @@ function tick(t){
   }
  }else d.el.style.transform='translate3d(-50%,'+y+'px,0)'
  }
+ return true
 }
 function renderRecipes(){$('recipes').innerHTML=RECIPES.map((r,slot)=>{let count=found[slot].size,done=count===r.needs.length;return '<article class="recipe '+(done?'complete':'')+'" style="--dishcolor:'+r.color+'"><div class="recipe-head"><div class="dish-icon">'+'<img class="dish-art" src="assets/'+r.id+'.png" alt="">'+'</div><div class="recipe-info"><h3>'+r.title+'</h3>'+tier(r)+'</div><span class="pill">'+(done?'<i class="dish-ready" role="img" aria-label="'+translate('Fertig')+'"></i>' :count+'/'+r.needs.length)+'</span></div><div class="slots '+(r.needs.length>3?'many':'')+'">'+r.needs.map(id=>'<div class="slot '+(found[slot].has(id)?'filled':'')+'" title="'+ITEMS[id].name+'"><span class="item-emoji">'+itemArt(id)+'</span><small>'+ITEMS[id].name+'</small></div>').join('')+'</div></article>'}).join('')}
 function renderBasket(){$('garden').classList.toggle('locked',full());$('clearBtn').classList.toggle('urgent',full());$('clearBtn').disabled=!basket.length||finished;$('basketCount').textContent=basket.length+'/5';$('basket').innerHTML=Array.from({length:5},(_,i)=>'<div class="basket-slot '+(basket[i]?'is-filled':'')+'"'+(basket[i]?' title="'+ITEMS[basket[i]].name+'"':'')+'>'+ (basket[i]?itemArt(basket[i]):'')+'</div>').join('')}
@@ -345,9 +417,7 @@ $('clearBtn').addEventListener('click',()=>{
 })
 $('albumClose').addEventListener('click',closeAlbum);$('albumDone').addEventListener('click',closeAlbum);
 $('nextRound').addEventListener('click',()=>{begin(mode==='guest'?'host':mode)});
-$('resetBtn').addEventListener('click',()=>{if(finished){startRound();return}$('resetDialog').showModal()});
-$('confirmReset').addEventListener('click',()=>{$('resetDialog').close();startRound()});$('cancelReset').addEventListener('click',()=>$('resetDialog').close());
+$('resetBtn').addEventListener('click',()=>{if(finished)return;suspendPlay();$('resetDialog').showModal()});
+$('confirmReset').addEventListener('click',()=>{$('resetDialog').close();begin('free')});$('cancelReset').addEventListener('click',()=>$('resetDialog').close());
 $('albumDialog').addEventListener('cancel',e=>{e.preventDefault();closeAlbum()});$('endDialog').addEventListener('cancel',e=>{e.preventDefault()});
 finished=true;
-
-requestAnimationFrame(tick);

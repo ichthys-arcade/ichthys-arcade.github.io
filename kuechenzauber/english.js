@@ -1,4 +1,6 @@
 const words={
+ "Schließen":"Close",
+ "1.10.1 · 02.01.2027 · Faire Duelle, kompaktere Tabletts und ein bebildertes Rezeptbuch":"1.10.1 · 2 Jan 2027 · Fairer duels, compact trays and an illustrated cookbook",
  "Voller Liebe":"Full of Love",
  "Fange drei Herzen in einer Runde. Auch bei vollen Leben zählt jedes Herz. Nach je 20 Gläsern erscheint eines.":"Catch three hearts in one round. Hearts count even at full health. One appears after every 20 glasses.",
  "Teilen":"Share",
@@ -79,7 +81,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.10": "Unofficial fan project · 1.10",
+ "Inoffizielles Fanprojekt · 1.10.1": "Unofficial fan project · 1.10.1",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",
