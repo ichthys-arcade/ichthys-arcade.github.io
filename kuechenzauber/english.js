@@ -1,4 +1,8 @@
 const words={
+ "1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen":"1.9 · 2 Jan 2027 · Fewer glasses, slower acceleration and hearts to restore lives",
+ "Herz fangen":"Catch heart",
+ "Ein Leben zurück!":"One life restored!",
+ "Alle Leben voll!":"Full lives!",
  "Tempo":"Speed",
  "1.8 · 01.01.2027 · Freies Tempo und schnelleres Überleben":"1.8 · 1 Jan 2027 · Adjustable Free Play speed and faster Survival",
  "Toastbrot": "Toast bread",
@@ -29,7 +33,7 @@ const words={
  "Jedes verpasste Glas kostet ein Leben.": "Each missed glass costs one life.",
  "Koche drei Portionen Pierogi bei hohem Tempo. Fange nur Zwiebeln, Kartoffeln, Topfen und Mehl sowie alle Gläser.": "Make three servings of pierogi at high speed. Catch only onions, potatoes, quark and flour, plus every glass.",
  "1.6 · 01.01.2027 · Pierogi Love und fünf zerbrechliche Gläser": "1.6 · 1 Jan 2027 · Pierogi Love and five breakable glasses",
- "Bei Überleben und allen Herausforderungen fallen auch Gläser. Tippe jedes Glas an, bevor es ganz unten verschwindet. Sonst verlierst du ein Leben. Gläser brauchen keinen Platz im Korb.": "Glasses fall in Survival and all challenges. Tap each glass before it leaves the bottom of the field or lose a life. Glasses take no space in the basket."
+ "Bei Überleben und allen Herausforderungen fallen auch Gläser. Tippe jedes Glas an, bevor es ganz unten verschwindet. Sonst verlierst du ein Leben. Nach jeweils 20 Gläsern fällt ein Herz. Es gibt dir ein Leben zurück, wenn du weniger als drei hast. Gläser und Herzen brauchen keinen Platz im Korb.": "Glasses fall in Survival and all challenges. Tap each glass before it leaves the bottom of the field or lose a life. A heart falls after every 20 glasses. It restores one life if you have fewer than three. Glasses and hearts take no space in the basket."
 ,
  "Rezepte":"Recipes",
  "Neues Abzeichen freigeschaltet!":"New badge unlocked!",
@@ -68,7 +72,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.8": "Unofficial fan project · 1.8",
+ "Inoffizielles Fanprojekt · 1.9": "Unofficial fan project · 1.9",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",
@@ -113,7 +117,7 @@ const words={
  "DEINE ABZEICHEN": "YOUR BADGES",
  "So spielt ihr": "How to play",
  "Außer bei Pierogi Love werden drei verschiedene Rezepte ausgelost. Im Überleben und im Duell siehst du die Gerichte vor dem Start. Alle Zutaten können fallen. Beim Antippen erhält das erste passende Tablett von links die Zutat. Durch Ziehen wählst du selbst. Jedes Tablett braucht seine eigene Portion.": "Except in Pierogi Love, each round draws three different recipes. Survival and duels show them before the start. Any ingredient can fall. Tap to fill the first matching tray from the left or drag to choose. Each tray needs its own portion.",
- "beginnt mit drei Leben. Das Tempo steigt allmählich. Jede Zutat, die gerade kein Tablett braucht, landet im Fundkorb und kostet ein Leben. Nach drei Fehlgriffen endet die Runde. Socken kosten kein Leben.": "starts with three lives. The game speeds up. Each ingredient that no tray needs goes into the basket and costs one life. Three mistakes end the round. Socks never cost a life.",
+ "beginnt mit drei Leben. Das Tempo steigt allmählich. Jede Zutat, die gerade kein Tablett braucht, landet im Fundkorb und kostet ein Leben. Ohne Leben endet die Runde. Socken kosten kein Leben.": "starts with three lives. The game speeds up. Each ingredient that no tray needs goes into the basket and costs one life. The round ends when you run out of lives. Socks never cost a life.",
  "läuft ohne Lebenslimit. Mit dem Regler neben Pause bestimmst du jederzeit das Tempo von 0,5× bis 4×. Du siehst die Animationen, schaltest aber keine Rezeptsticker frei. In beiden Modi wird jedes fertige Gericht sofort ersetzt. Die drei Tabletts zeigen in diesen beiden Modi verschiedene Rezepte.": "has unlimited lives. Adjust the speed from 0.5× to 4× at any time using the slider beside Pause. You can watch the animations, but recipe stickers stay locked. In both modes completed dishes are replaced immediately. In these two modes, all three recipes are different.",
  "Gerade nicht benötigte Zutaten und Socken landen im Fundkorb. Er hat fünf Plätze. Mit „Leeren“ entfernst du alles darin, auch deine Socken. Bei vollem Korb ist das Sammeln gesperrt, bis du ihn leerst.": "Unused ingredients and socks go into the five-slot basket. Empty removes everything, including socks. When full, empty it to collect again.",
  "Fünf Socken gleichzeitig im Korb bringen 250 Punkte. Nach jedem Sockenbonus leert sich der Korb automatisch. Verdiente Punkte bleiben erhalten.": "Five socks together earn 250 points. The basket then empties automatically. You keep your points.",

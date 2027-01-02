@@ -75,8 +75,9 @@ function speed(){
  if(mode==='free')return practiceSpeed
  if(loveRun())return 2.6+0.9*(1-Math.exp(-activeTime/60000))
  if(!hasLives())return 1
- const ramp=1-Math.exp(-activeTime/180000)
- return 1+2.5*ramp+(mode==='solo'?0.5*ramp*ramp:0)
+ const progress=Math.min(1,activeTime/1800000)
+ const maximum=mode==='solo'?4:3.5
+ return .9+(maximum-.9)*progress*(2-progress)
 }
 function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'));render();hud();}
 function completed(){return served}
@@ -104,19 +105,21 @@ function renderBoard(){
 }
 const dropInterval=650,fallDuration=9*dropInterval
 function spawn(born=clock){
- const glassTurn=hasLives()&&turn%13===5
+ // One glass per 39 drops. Follow every twentieth glass with a heart.
+ const glassTurn=hasLives()&&turn%39===18
+ const heartTurn=hasLives()&&turn%(39*20)===39*19+19
  if(glassTurn&&!glassBag.length)glassBag=shuffle([0,1,2,3,4])
  const glass=glassTurn?glassBag.pop():null
- let id=glassTurn?'glass':!loveRun()&&turn%16===7?'bird':deck.pop()
+ let id=heartTurn?'heart':glassTurn?'glass':!loveRun()&&turn%16===7?'bird':deck.pop()
  if(!id){deck=freshBoard();id=deck.pop()}
  const el=document.createElement('button'),lane=(turn++*3)%5
  el.className='drop';el.style.height=dropHeight+'px';el.style.left=(lane*20+10)+'%'
- if(glassTurn)el.className+=' glass'
- el.innerHTML=glassTurn?'<img draggable="false" alt="" src="assets/glass/'+glass+'.svg">':id==='bird'?'<img src="assets/woodstock.png" alt="Woodstock">':itemArt(id)
- el.setAttribute('aria-label',glassTurn?translate(glassNames[glass]):id==='bird'?translate('Woodstock fangen'):ITEMS[id].name)
+ if(glassTurn||heartTurn)el.className+=' pickup'
+ el.innerHTML=heartTurn?'<img draggable="false" alt="" src="assets/ui/life.svg">':glassTurn?'<img draggable="false" alt="" src="assets/glass/'+glass+'.svg">':id==='bird'?'<img src="assets/woodstock.png" alt="Woodstock">':itemArt(id)
+ el.setAttribute('aria-label',heartTurn?translate('Herz fangen'):glassTurn?translate(glassNames[glass]):id==='bird'?translate('Woodstock fangen'):ITEMS[id].name)
  const d={el,id,glass,born,laneLeft:el.style.left};drops.push(d);$('board').append(el)
  el.onpointerdown=e=>{
-  if(glassTurn&&e.button===0){take(d);return}
+  if((glassTurn||heartTurn)&&e.button===0){take(d);return}
   if(finished||full()||e.button!==0||d.pressed||holds.has(e.pointerId))return
   d.pressed=true
   holds.set(e.pointerId,{d,x:e.clientX,y:e.clientY,slop:e.pointerType==='mouse'?9:20})
@@ -168,6 +171,15 @@ window.onpointerup=e=>{
 }
 function take(d,slot){
  if(finished||!drops.includes(d))return
+ if(d.id==='heart'){
+  removeDrop(d)
+  const healed=lives<3
+  if(healed)lives++
+  hud()
+  sound(healed)
+  setStatus(healed?translate('Ein Leben zurück!'):translate('Alle Leben voll!'))
+  return
+ }
  if(d.id==='glass'){
   removeDrop(d)
   sound()
