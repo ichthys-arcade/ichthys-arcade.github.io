@@ -1,6 +1,8 @@
 // data-i keys stay stable when the German copy changes.
 (() => {
 const en = {
+  "date194":"1.9.4 · 2 Jan 2027",
+  "pairNote":"Privacy information for two-device Kitchen duel.",
   "date193": "1.9.3 · 1 Jan 2027",
   "guideNote": "Step-by-step installation instructions for phones, tablets and computers.",
   "runningApp": "You’re already using the arcade as an app.",
@@ -42,7 +44,7 @@ const en = {
   "cafeNote":"Küchenzauber now has 15 recipes and saves your Survival high score locally.",
   "date19":"1.9 · 1 Jan 2027",
   "kzNote":"Collect ingredients for eleven recipes and unlock animated stickers in Küchenzauber.",
-  "kzData":"Küchenzauber runs on GitHub Pages. Stickers, badges, survival high score, language and sound settings stay on your device until you delete them under Info & settings or your browser clears them. Offline files remain until updated or removed by your browser. Sharing a duel sends the round seed and score in the URL fragment to your chosen app or recipient. This fragment is not sent to GitHub. No account or game server is required.",
+  "kzData":"Küchenzauber runs on GitHub Pages. Stickers, badges, survival high score, language and sound settings stay on your device until you delete them under Info & settings or your browser clears them. Offline files remain until updated or removed by your browser. The optional Kitchen duel connects two devices directly over WebRTC without game or signaling servers. Invitation and reply links carry mode, seed and temporary connection details, potentially including local IP addresses, in the URL fragment. GitHub does not receive this fragment. Anyone receiving the link or scanning the code can read it. Share privately. Your chosen messaging service may retain links under its own policies. Open game tabs in the same browser may pass the reply locally. During the round, the devices exchange actions, lives, scores and any shared game state. The game does not persist connection details. Links may remain in browser or message history.",
   "date18":"1.8 · 1 Jan 2027",
   "starNote":"Sternpfad adds a digital scoreboard to your Dixit cards.",
   "starData":"Sternpfad runs on GitHub Pages. Names, pieces, scores and language stay on your device until you erase them in Help or your browser removes them. Offline files remain until you or the browser clear site data. Game data is never sent to other players or servers.",

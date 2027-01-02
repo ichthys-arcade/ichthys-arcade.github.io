@@ -57,7 +57,22 @@ function freshBoard(){
  const shared=pantry.filter(id=>COOKBOOK.filter(r=>r.needs.includes(id)).length>=3)
  return shuffle([...pantry,...pantry,...shared,...Array(9).fill('sock')])
 }
+// The next 1v1 recipe depends only on the match seed and number served.
+// A slow-motion pickup or the choice of tray never advances this sequence.
+let recipeState,recipeHistory
+function nextMatchRecipe(){
+ recipeState=(Math.imul(1664525,recipeState)+1013904223)>>>0
+ const choices=COOKBOOK.filter(r=>!recipeHistory.includes(r.id))
+ const next=choices[Math.floor(recipeState/4294967296*choices.length)]
+ recipeHistory=[...recipeHistory.slice(-2),next.id]
+ return next
+}
 function replaceTray(slot){
+ if(mode==='versus'){
+  RECIPES[slot]=nextMatchRecipe()
+  found[slot]=new Set()
+  return
+ }
  const choices=COOKBOOK.filter(r=>r.id!==RECIPES[slot].id&&
   (COOKBOOK.length<5||!RECIPES.some(active=>active.id===r.id)))
  RECIPES[slot]=choices[Math.floor(randomDraw()*choices.length)]
@@ -68,29 +83,34 @@ function accepts(slot,id){
 }
 function firstTray(id){return RECIPES.findIndex((_,slot)=>accepts(slot,id))}
 let lives=3,activeTime=0,streak=0,heartsCaught=0,socksCaught=0
-const hasLives=()=>mode==='solo'||mode==='mission'
-const timed=()=>mode==='host'||mode==='guest'
+const paired=()=>mode==='coop'||mode==='versus'
+const hasLives=()=>mode==='solo'||mode==='mission'||paired()
+const maxLives=()=>mode==='coop'?5:3
+let match=null
+const mirror=()=>mode==='coop'&&match&&!match.host
+
 let practiceSpeed=1
 function speed(){
  if(mode==='free')return practiceSpeed
  if(loveRun())return 2.6+0.9*(1-Math.exp(-activeTime/60000))
- if(!hasLives())return 1
  const progress=Math.min(1,activeTime/1800000)
- const maximum=mode==='solo'?4:3.5
+ const maximum=mode==='mission'?3.5:4
  return .9+(maximum-.9)*progress*(2-progress)
 }
 function startRound(){
  newMedal=false
  hidePrize()
  $('award').hidden=true
- lives=3
+ lives=maxLives()
  activeTime=streak=heartsCaught=socksCaught=0
  setSky()
  round++
  holds.clear()
  state=seed
  RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3)
- remaining=60000
+ recipeHistory=RECIPES.map(r=>r.id)
+ recipeState=state
+
  last=performance.now()
  $('resetBtn').hidden=mode!=='free'
  board=freshBoard()
@@ -123,25 +143,11 @@ if(window.ResizeObserver){
 }else window.onresize=()=>{fieldHeight=field.clientHeight;resizeDrops(field.clientWidth)}
 const glassNames=['Wasserglas','Weinglas','Cocktailglas','Glaskrug','Sektflöte']
 let glassBag=[],glassCount=0,heartDue=false,birdDue=false
-// A duel needs enough copies for ANY three trays. Reserve five socks for
-// the bonus and leave time for all three possible Woodstock slowdowns.
-// Keep the original shuffle for invitations created before version 1.10.1.
-function duelDeck(pool){
- const early=[],late=[],counts=new Map()
- for(const id of pool){
-  const count=counts.get(id)||0
-  const limit=id==='sock'?5:Math.min(3,COOKBOOK.filter(r=>r.needs.includes(id)).length)
-  counts.set(id,count+1)
-  if(count<limit)early.push(id)
-  else late.push(id)
- }
- return late.concat(early) // spawn consumes the deck from the end
-}
 function renderBoard(){
  glassBag=[];glassCount=0;heartDue=birdDue=false
  drops=[];clock=next=turn=slow=0
  deck=shuffle(board.filter(Boolean))
- if(timed()&&opponent?.version!==1)deck=duelDeck(deck)
+
  $('board').innerHTML=''
  $('garden').classList.remove('slow')
 }
@@ -159,13 +165,21 @@ function spawn(born=clock){
  const glass=glassTurn?glassBag.pop():null
  let id=heartTurn?'heart':glassTurn?'glass':birdTurn?'bird':deck.pop()
  if(!id){deck=freshBoard();id=deck.pop()}
- const el=document.createElement('button'),lane=(turn++*3)%5
+ addDrop(++turn,id,glass,born)
+}
+function addDrop(num,id,glass,born){
+ const glassTurn=id==='glass',heartTurn=id==='heart'
+ const el=document.createElement('button'),lane=((num-1)*3)%5
  el.className='drop';el.style.height=dropHeight+'px';el.style.left=(lane*20+10)+'%'
  if(glassTurn||heartTurn)el.className+=' pickup'
  el.innerHTML=heartTurn?'<img draggable="false" alt="" src="assets/ui/life.svg">':glassTurn?'<img draggable="false" alt="" src="assets/glass/'+glass+'.svg">':id==='bird'?'<img src="assets/woodstock.png" alt="Woodstock">':itemArt(id)
  el.setAttribute('aria-label',heartTurn?translate('Herz fangen'):glassTurn?translate(glassNames[glass]):id==='bird'?translate('Woodstock fangen'):ITEMS[id].name)
- const d={el,id,glass,born,laneLeft:el.style.left};drops.push(d);$('board').append(el)
+ const d={el,num,id,glass,born,laneLeft:el.style.left};drops.push(d);$('board').append(el)
  el.onpointerdown=e=>{
+  if(mode==='coop'){
+   if(e.button===0&&!inactive())take(d)
+   return
+  }
   if((glassTurn||heartTurn)&&e.button===0){take(d);return}
   if(finished||full()||e.button!==0||d.pressed||holds.has(e.pointerId))return
   d.pressed=true
@@ -173,7 +187,7 @@ function spawn(born=clock){
   el.setPointerCapture?.(e.pointerId)
  }
  el.onlostpointercapture=e=>{if(holds.get(e.pointerId)?.d===d)cancelHold(e)}
- el.onclick=e=>{if((!e.detail||!d.pressed)&&!inactive())take(d)}
+ el.onclick=e=>{if(mode==="coop"&&e.detail)return;if((!e.detail||!d.pressed)&&!inactive())take(d)}
 }
 function zone(e){return document.elementFromPoint(e.clientX,e.clientY)?.closest('.recipe,.basket')}
 function clean(){document.querySelectorAll('.over').forEach(n=>n.classList.remove('over'))}
@@ -217,10 +231,18 @@ window.onpointerup=e=>{
  take(d)
 }
 function take(d,slot){
+ if(mirror()){
+  if(!finished&&drops.includes(d)&&!inactive())match.send({type:'catch',num:d.num})
+  return
+ }
+ applyCatch(d,slot)
+ if(mode==='coop'&&match&&!finished)match.sync()
+}
+function applyCatch(d,slot){
  if(finished||!drops.includes(d))return
  if(d.id==='heart'){
   removeDrop(d)
-  const healed=lives<3
+  const healed=lives<maxLives()
   if(healed)lives++
   if(activeGoal()?.id==='hearts'){
    heartsCaught++
@@ -246,7 +268,7 @@ function take(d,slot){
 }
 let framePending=false
 function inactive(){
- return finished||document.hidden||document.querySelector('dialog[open]')
+ return finished||match?.paused||document.hidden||document.querySelector('dialog[open]')
 }
 function suspendPlay(){
  last=null
@@ -271,13 +293,12 @@ function tick(t){
  if(inactive()){suspendPlay();return}
  if(last===null)last=t
  const elapsed=Math.max(0,t-last)
- const delta=timed()?elapsed:Math.min(60,elapsed)
+ const delta=Math.min(60,elapsed)
  last=t
- if(timed()){
-  const seconds=Math.ceil(remaining/1000)
-  remaining=Math.max(0,remaining-elapsed)
-  if(Math.ceil(remaining/1000)!==seconds)hud()
-  if(!remaining){finished=true;holds.clear();showEnd();return}
+ if(mirror()){
+  clock=Math.min(match.anchor+300*match.rate,clock+delta*match.rate)
+  for(const d of drops)placeDrop(d)
+  return true
  }
  const slowed=Math.min(slow,delta)
  if(slow){slow-=slowed;if(!slow)$('garden').classList.remove('slow')}
@@ -287,23 +308,28 @@ function tick(t){
  for(let d of drops){
  if(d.pressed)continue
  const progress=(clock-d.born)/fallDuration
- const y=progress*(fieldHeight+dropHeight)-dropHeight
  if(progress>=1){
   removeDrop(d)
   if(d.id==='glass'&&hasLives()){
    lives--
    glassBreak(d.glass)
+   if(mode==='coop')match?.send({type:'break',glass:d.glass})
    setStatus(translate('Glas zerbrochen! −1 Leben'),true)
    hud()
    if(!lives){finished=true;holds.clear();showEnd();return}
   }
- }else d.el.style.transform='translate3d(-50%,'+y+'px,0)'
+ }else placeDrop(d)
  }
+ if(mode==='coop'&&match&&t-match.lastSync>=180){match.lastSync=t;match.sync()}
  return true
+}
+function placeDrop(d){
+ const y=(clock-d.born)/fallDuration*(fieldHeight+dropHeight)-dropHeight
+ d.el.style.transform='translate3d(-50%,'+y+'px,0)'
 }
 function renderRecipes(){$('recipes').innerHTML=RECIPES.map((r,slot)=>{let count=found[slot].size,done=count===r.needs.length;return '<article class="recipe '+(done?'complete':'')+'" style="--dishcolor:'+r.color+'"><div class="recipe-head"><div class="dish-icon">'+'<img class="dish-art" src="assets/'+r.id+'.png" alt="">'+'</div><div class="recipe-info"><h3>'+r.title+'</h3>'+tier(r)+'</div><span class="pill">'+(done?'<i class="dish-ready" role="img" aria-label="'+translate('Fertig')+'"></i>' :count+'/'+r.needs.length)+'</span></div><div class="slots '+(r.needs.length>3?'many':'')+'">'+r.needs.map(id=>'<div class="slot '+(found[slot].has(id)?'filled':'')+'" title="'+ITEMS[id].name+'"><span class="item-emoji">'+itemArt(id)+'</span><small>'+ITEMS[id].name+'</small></div>').join('')+'</div></article>'}).join('')}
 function renderBasket(){$('garden').classList.toggle('locked',full());$('clearBtn').classList.toggle('urgent',full());$('clearBtn').disabled=!basket.length||finished;$('basketCount').textContent=basket.length+'/5';$('basket').innerHTML=Array.from({length:5},(_,i)=>'<div class="basket-slot '+(basket[i]?'is-filled':'')+'"'+(basket[i]?' title="'+ITEMS[basket[i]].name+'"':'')+'>'+ (basket[i]?itemArt(basket[i]):'')+'</div>').join('')}
-function render(){renderRecipes();renderBasket();renderAlbumCount();const n=completed(),free=!timed()&&!loveRun()
+function render(){renderRecipes();renderBasket();renderAlbumCount();const n=completed(),free=!loveRun()
  const goal=activeGoal()
  $('progressName').textContent=goal?goal.name:translate('Gerichte fertig')
  $('progressText').textContent=goal?goal.value()+' / '+goal.limit:free?String(n):n+' / '+RECIPES.length
@@ -326,7 +352,7 @@ function collect(i,slot){
    served++;streak++
    if(mode==='free')recent.push({r:target,fresh:false})
    else unlock(target)
-   if(!timed()&&!loveRun()){
+   if(!loveRun()){
     replaceTray(slot)
     setStatus(target.title+translate(' fertig! Neu: ')+RECIPES[slot].title)
    }else if(completed()===RECIPES.length){finished=true;endPending=true}
@@ -358,6 +384,7 @@ let prizeTimer
 function hidePrize(){clearTimeout(prizeTimer);$('prize').hidden=true}
 function showReward(){
  const {r,fresh}=recent.shift()
+ if(mode==='coop'&&match?.host)match.send({type:'reward',id:r.id})
  $('rewardImage').src='assets/'+r.id+'.png'
  $('rewardImage').alt=r.reward
  $('fresh').textContent=fresh?translate('Neuer Sticker freigeschaltet!'):''
@@ -366,10 +393,10 @@ function showReward(){
  prizeTimer=setTimeout(hidePrize,4300)
 }
 function showEnd(){
- const timeout=(hasLives()&&lives===0)||(timed()&&remaining<=0&&completed()<RECIPES.length)
- const final=timeout?{r:{id:'sandwich',reward:translate('Woodstock im Sandwich')}}:recent.shift()
+ const lost=hasLives()&&lives===0
+ const final=lost?{r:{id:'sandwich',reward:translate('Woodstock im Sandwich')}}:recent.shift()
  const picture=$('endPicture')
- const badge=activeGoal()&&!timeout&&selectedGoal.value()>=selectedGoal.limit
+ const badge=activeGoal()&&!lost&&selectedGoal.value()>=selectedGoal.limit
  picture.src=badge?'assets/'+selectedGoal.id+'.svg':'assets/'+(final?.r.id||'chefs')+'.png'
  picture.alt=badge?selectedGoal.name:final?.r.reward||translate('Die beiden Köche')
  $('finalNew').textContent=[badge&&newMedal?translate('Neues Abzeichen freigeschaltet!'):'',final?.fresh?translate('Neuer Sticker freigeschaltet!'):''].filter(Boolean).join(' ')
@@ -411,12 +438,14 @@ $('search').oninput=()=>{
 function closeAlbum(){$('albumDialog').close();}
 $('clearBtn').addEventListener('click',()=>{
  if(finished||!basket.length)return
+ if(mirror()){match.send({type:'empty',revision:match.revision});return}
  basket=[]
  puff();renderBasket()
  setStatus(translate('Fundkorb geleert!'))
+ if(mode==='coop')match?.sync()
 })
 $('albumClose').addEventListener('click',closeAlbum);$('albumDone').addEventListener('click',closeAlbum);
-$('nextRound').addEventListener('click',()=>{begin(mode==='guest'?'host':mode)});
+$('nextRound').addEventListener('click',()=>{if(paired()){home();$('multi').click()}else begin(mode)});
 $('resetBtn').addEventListener('click',()=>{if(finished)return;suspendPlay();$('resetDialog').showModal()});
 $('confirmReset').addEventListener('click',()=>{$('resetDialog').close();begin('free')});$('cancelReset').addEventListener('click',()=>$('resetDialog').close());
 $('albumDialog').addEventListener('cancel',e=>{e.preventDefault();closeAlbum()});$('endDialog').addEventListener('cancel',e=>{e.preventDefault()});

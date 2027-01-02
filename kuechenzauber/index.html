@@ -15,7 +15,7 @@
 #rewardDialog[open] .spark{animation:burst .93s ease-out var(--delay) both}
 @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.1)}35%{opacity:1}70%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(90deg)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y) + 10px)) rotate(150deg) scale(.1)}}
 @media(prefers-reduced-motion:reduce){.spark{display:none}}
-.reward-art{container-type:inline-size}</style><link rel="stylesheet" href="rain.css"><link rel="stylesheet" href="home.css"><link rel="manifest" href="app.webmanifest"></head>
+.reward-art{container-type:inline-size}</style><link rel="stylesheet" href="rain.css"><link rel="stylesheet" href="home.css"><link rel="manifest" href="app.webmanifest"><link rel="stylesheet" href="pair.css"></head>
 <body>
 <div class="app" id="gameScreen" hidden>
 <header>
@@ -24,7 +24,7 @@
    <label for="tempo"><span>Tempo</span><output id="tempoValue" for="tempo">1×</output></label>
    <input id="tempo" type="range" min="0.5" max="4" step="0.25" value="1">
   </div>
-  <button class="small-btn" id="pauseBtn">Pause</button>
+  <div id="otherScore" hidden></div><button class="small-btn" id="pauseBtn">Pause</button>
 </header>
 <section class="hero">
   <div class="hero-copy"><span id="livesArt" hidden></span><span class="round-label" id="roundLabel">REZEPT-RUNDE 1</span><h2>Heute wird gekocht!</h2><p id="subtitle">Tippe die Zutaten an und fülle eure Rezepttabletts.</p><div class="progress-label"><span id="progressName">Gerichte fertig</span><b id="progressText">0 / 3</b></div><div class="progress-track"><div id="progressBar"></div></div></div>
@@ -46,7 +46,7 @@
 <div class="hint"><img src="assets/burger.png" alt="Woodstock mit Burger"><div><strong>Woodstocks Tipp</strong><p id="hint">Sammle fünf Socken für den Bonus!</p></div></div>
 </section>
 </main>
-<footer><span>Inoffizielles Fanprojekt · 1.11</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
+<footer><span>Inoffizielles Fanprojekt · 1.12</span><button id="resetBtn" class="text-btn">Neue Runde</button></footer>
 </div>
 <dialog id="albumDialog">
 <div class="modal"><div class="modal-header"><div><div class="modal-tag">DEINE SAMMLUNG</div><h2>Stickeralbum</h2></div><button class="close-btn" id="albumClose" aria-label="Album schließen"></button></div>
@@ -57,29 +57,42 @@
 <p class="album-intro" id="summary"></p><input id="search" type="search" placeholder="Sticker oder Zutat suchen" aria-label="Sticker oder Zutat suchen">
 <div id="albumGrid" class="album-grid"></div><button class="primary-btn" id="albumDone">Zum Hauptmenü</button></div>
 </dialog>
+<section id="watch" hidden><div id="watchScore"></div><button class="text-btn" id="leaveWatch">Runde verlassen</button></section>
+<dialog id="remotePause"><div class="modal"><h2>Pause</h2><p>Die andere Person pausiert.</p><button class="secondary-btn" id="leaveRemote">Runde verlassen</button></div></dialog>
 <dialog id="endDialog">
-<div class="modal reward"><div class="modal-tag">RUNDE FERTIG</div><h2 id="endTitle">Bon appétit!</h2><div class="end-art"><img id="endPicture" src="assets/chefs.png" alt="Die beiden Köche"></div><small id="finalNew"></small><p id="endText"></p><p id="recordResult" hidden></p><div id="sharing" hidden><button class="primary-btn" id="pass">Gerät weitergeben</button><button class="secondary-btn" id="share">Einladung teilen</button><input id="link" readonly aria-label="Duell-Link" onclick="this.select()"><p id="shareStatus" role="status"></p><small>Der Link enthält Punktestand und Startzahl.</small></div><button id="nextRound" class="primary-btn">Noch eine Runde</button><button class="text-btn" id="home">Hauptmenü</button></div>
+<div class="modal reward"><div class="modal-tag">RUNDE FERTIG</div><h2 id="endTitle">Bon appétit!</h2><div class="end-art"><img id="endPicture" src="assets/chefs.png" alt="Die beiden Köche"></div><small id="finalNew"></small><p id="endText"></p><p id="recordResult" hidden></p><button id="nextRound" class="primary-btn">Noch eine Runde</button><button class="text-btn" id="home">Hauptmenü</button></div>
 </dialog>
 <dialog id="resetDialog"><div class="modal"><h2>Neue Runde?</h2><p>Die Zutaten dieser Runde gehen verloren. Deine gesammelten Sticker bleiben erhalten.</p><button id="confirmReset" class="primary-btn">Neu starten</button><button id="cancelReset" class="secondary-btn">Weiterspielen</button></div></dialog>
 <dialog id="menu"><div class="launch">
 <div class="poster"><b>SNOOPY &amp; WOODSTOCK</b><h2>Küchenzauber</h2><img src="assets/kitchen.svg" alt="Snoopy und Woodstock kochen"></div>
 <section><div id="choices"><h3>Was spielen wir?</h3>
 <button id="solo"><img src="assets/pizza.png" alt=""><span>Überleben<small>3 Leben · Steigendes Tempo</small><small id="survivalBest"></small></span></button>
-<button id="multi"><img src="assets/halloween.png" alt=""><span>Küchenduell<small>Zu zweit · vor Ort oder per Link</small></span></button>
+<button id="multi"><img src="assets/halloween.png" alt=""><span>Küchenduell<small>1v1 oder Koop · Zwei Geräte</small></span></button>
 <button id="free"><img src="assets/burger.png" alt=""><span>Freies Spiel<small>Üben ohne Stickerfreischaltung</small></span></button>
 <button id="goalsBtn"><img src="assets/ui/star.svg" alt=""><span>Herausforderungen<small>Aufgabe wählen · 3 Leben</small></span></button>
 <button id="collection"><img src="assets/pierogi.png" alt=""><span>Stickeralbum<small id="owned"></small></span></button>
 </div>
-<div id="duel" hidden><h3>Küchenduell</h3><p>Spielt nacheinander je 60 Sekunden mit denselben Zutaten. Gib nach deiner Runde das Gerät weiter oder teile deinen Ergebnislink.</p>
-<button class="primary-btn" id="host">Erste Runde starten</button>
-<details><summary>Mit Link beitreten</summary><input type="url" id="joinUrl" placeholder="Einladungslink einfügen" aria-label="Einladungslink"><button class="secondary-btn" id="joinBtn">Einladung öffnen</button></details>
-<p id="error" role="status"></p><button class="text-btn" id="back">Zurück</button></div>
-<div id="challenge" hidden><p id="target"></p><button class="primary-btn" id="accept">Herausforderung starten</button><button class="text-btn" id="decline">Zum Hauptmenü</button></div>
+<div id="duel" hidden>
+<h3>Küchenduell</h3>
+<strong>Zwei Geräte im selben WLAN</strong>
+<div id="pairModes">
+<button id="versus"><img src="assets/pizza.png" alt=""><span><b>1v1 · Je 3 Leben</b><small>Gleiche Rezeptfolge, getrennte Punkte. Wenn beide ausgeschieden sind, gewinnt die höhere Punktzahl.</small></span></button>
+<button id="coop"><img src="assets/chefs.png" alt=""><span><b>Koop · 5 gemeinsame Leben</b><small>Tippt gemeinsam auf Zutaten. Ihr teilt euch Rezepte, Korb und Punkte.</small></span></button>
+</div>
+<p class="pair-info">Beide Seiten teilen einen Link oder zeigen einen QR-Code. Lasst die Spielseiten geöffnet. Die Links enthalten Verbindungsdaten und können lokale IP-Adressen enthalten. Nur privat teilen.</p>
+<div id="pairBox" hidden><h4 id="pairTitle"></h4><p id="pairHelp"></p>
+<canvas id="pairQR" aria-label="QR-Code zum Verbinden"></canvas>
+<input id="outLink" aria-label="Spiellink" readonly onclick="this.select()">
+<button class="secondary-btn" id="sendPair">Link teilen</button></div>
+<div id="joinPanel"><label for="inLink" id="pairLabel">Einladungslink</label>
+<input id="inLink" type="url" autocomplete="off" spellcheck="false" placeholder="Link einfügen">
+<button id="joinBtn" class="primary-btn">Einladung öffnen</button></div>
+<p id="pairNote" role="status"></p><button class="text-btn" id="back">Zurück</button></div>
 <div class="menu-tools"><button type="button" id="shareGame"><img src="assets/ui/share.svg" alt=""><span>Teilen</span></button><button class="text-btn" id="guideBtn">Spielanleitung</button><button class="text-btn" id="menuAudio"></button></div><div id="gameShareNotice" role="status"></div><input id="gameShareLink" readonly hidden aria-label="Spiellink">
 <div class="links"><label><i class="world" aria-hidden="true"></i> <select id="language" aria-label="Sprache"><option value="auto">Automatisch</option><option value="de" lang="de">Deutsch</option><option value="en" lang="en">English</option><option value="pl" lang="pl">Polski</option></select></label>
 <details><summary>Info &amp; Einstellungen</summary>
 <p>Zum Installieren im Browsermenü „App installieren“ oder unter Teilen „Zum Home-Bildschirm“ wählen. Nach dem ersten vollständigen Laden auch offline spielbar.</p>
-<p>1.11 · 02.01.2027 · Polnisch als dritte Sprache</p><p>1.10.1 · 02.01.2027 · Faire Duelle, kompaktere Tabletts und ein bebildertes Rezeptbuch</p><p>1.10 · 02.01.2027 · Spiel teilen und die Herausforderung „Voller Liebe“ meistern</p><p>1.9.2 · 02.01.2027 · Woodstock fällt halb so oft, Gläser 10 % häufiger.</p><p>1.9.1 · 02.01.2027 · Sticker durch Tippen auf die ganze Karte erneut abspielen</p><p>1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen</p><p>1.8 · 01.01.2027 · Freies Tempo und schnelleres Überleben</p><p>1.7 · 01.01.2027 · Überlebensrekord, drei neue Rezepte und freies Üben ohne Freischaltungen</p><p>1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.</p><p>1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen</p><p>1.6 · 01.01.2027 · Pierogi Love und fünf zerbrechliche Gläser</p><p>1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!</p><p>1.4 · 01.01.2027 · Herausforderungen als eigener Spielmodus</p><p>1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.</p><p>1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen</p><p>1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff</p><p>1.1 · 01.01.2027 · Neue handgezeichnete Symbole</p><p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
+<p>1.12 · 02.01.2027 · Küchenduell auf zwei Geräten mit 1v1 und Koop</p><p>1.11 · 02.01.2027 · Polnisch als dritte Sprache</p><p>1.10.1 · 02.01.2027 · Faire Duelle, kompaktere Tabletts und ein bebildertes Rezeptbuch</p><p>1.10 · 02.01.2027 · Spiel teilen und die Herausforderung „Voller Liebe“ meistern</p><p>1.9.2 · 02.01.2027 · Woodstock fällt halb so oft, Gläser 10 % häufiger.</p><p>1.9.1 · 02.01.2027 · Sticker durch Tippen auf die ganze Karte erneut abspielen</p><p>1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen</p><p>1.8 · 01.01.2027 · Freies Tempo und schnelleres Überleben</p><p>1.7 · 01.01.2027 · Überlebensrekord, drei neue Rezepte und freies Üben ohne Freischaltungen</p><p>1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.</p><p>1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen</p><p>1.6 · 01.01.2027 · Pierogi Love und fünf zerbrechliche Gläser</p><p>1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!</p><p>1.4 · 01.01.2027 · Herausforderungen als eigener Spielmodus</p><p>1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.</p><p>1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen</p><p>1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff</p><p>1.1 · 01.01.2027 · Neue handgezeichnete Symbole</p><p>1.0 · 01.01.2027 · Elf Rezepte, Herausforderungen und Duelle</p>
 <button id="erase">Spieldaten löschen</button></details>
 <footer><a href="/">ΙΧΘΥΣ Arcade</a> · <a href="/datenschutz/">Datenschutz</a> · <a href="/datenschutz/#impressum">Impressum</a><br>Made by LH (Eitoon) · Inoffizielles Fanprojekt</footer></div></section></div></dialog>
 <dialog id="goals"><div class="modal"><div class="modal-tag">AUFGABE WÄHLEN</div><h2>Herausforderungen</h2><p>Deine Abzeichen findest du im Stickeralbum unter Herausforderungen.</p><div id="goalList"></div><button id="goalClose" class="primary-btn">Zurück</button></div></dialog>
@@ -93,8 +106,9 @@
 <p><strong>Freies Spiel</strong> läuft ohne Lebenslimit. Mit dem Regler neben Pause bestimmst du jederzeit das Tempo von 0,5× bis 4×. Du siehst die Animationen, schaltest aber keine Rezeptsticker frei. In beiden Modi wird jedes fertige Gericht sofort ersetzt. Die drei Tabletts zeigen in diesen beiden Modi verschiedene Rezepte.</p>
 <p>Gerade nicht benötigte Zutaten und Socken landen im Fundkorb. Er hat fünf Plätze. Mit „Leeren“ entfernst du alles darin, auch deine Socken. Bei vollem Korb ist das Sammeln gesperrt, bis du ihn leerst.</p>
 <p>Fünf Socken gleichzeitig im Korb bringen 250 Punkte. Nach jedem Sockenbonus leert sich der Korb automatisch. Verdiente Punkte bleiben erhalten.</p>
-<p>Fange Woodstock für fünf Sekunden Zeitlupe. Im Duell läuft die Uhr dabei weiter. Sticker unterbrechen das Spiel nicht.</p>
-<h3>Wertung</h3><p>Jede passende Zutat zählt 100 Punkte. Im Duell gibt es für alle drei Gerichte zusätzlich 10 Punkte je voller Restsekunde. Im Duell gewinnt die höhere Punktzahl. Die Ergebnisse werden per Link geteilt, ohne Live-Verbindung.</p>
+<p>Für das Küchenduell braucht ihr zwei Geräte im selben WLAN. Wählt 1v1 oder Koop. Öffnet die Einladung auf dem zweiten Gerät und sendet den Antwortlink zurück. Alternativ scannt ihr beide Codes nacheinander mit der Kamera. Bei offenen Spielseiten im selben Browser wird die Antwort automatisch übergeben. Sonst fügt ihr sie im ersten Fenster ein. Tippt beide auf „Bereit“.</p>
+<p>Im 1v1 spielt ihr mit je drei Leben. Nach dem Ausscheiden siehst du nur noch die Leben und Punkte der anderen Person. Erst wenn beide ausgeschieden sind, entscheidet die Punktzahl. Im Koop teilt ihr fünf Leben, einen Korb und ein Spielfeld. Jede Zutat zählt nur einmal. Beide Modi folgen den Überlebensregeln.</p>
+<p>Fange Woodstock für fünf Sekunden Zeitlupe. Jede passende Zutat zählt 100 Punkte.</p>
 <button class="primary-btn" id="okGuide">Alles klar</button></div></dialog>
 <dialog id="roundPreview" aria-labelledby="previewTitle">
  <div class="modal">
@@ -111,10 +125,10 @@
 #menu .text-btn,summary{margin-top:17px;cursor:pointer}
 #guide li{margin:8px 0}dialog input{width:100%;font-size:16px;padding:10px;border:1px solid #bbb;border-radius:10px;margin-top:12px}
 #roundLabel{font-size:.92rem;letter-spacing:0;font-variant-numeric:tabular-nums}
-#pauseBtn{margin-left:auto}#shareStatus{font-size:.85rem}#home{margin-top:14px}
+#pauseBtn{margin-left:auto}#home{margin-top:14px}
 </style>
 <script src="release.js"></script>
 <script src="english.js"></script>
 <script src="polish.js"></script>
 <script src="i18n.js"></script>
-<script src="game.js"></script><script src="effects.js"></script><script src="menu.js"></script><script src="scenes.js"></script></body></html>
+<script src="game.js"></script><script src="effects.js"></script><script src="menu.js"></script><script src="scenes.js"></script><script src="qr.js"></script><script src="match.js"></script><script src="pair.js"></script></body></html>

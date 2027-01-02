@@ -1,0 +1,31 @@
+#duel [hidden],#otherScore[hidden],#watch[hidden]{display:none}
+#duel h3{margin-bottom:5px}
+#duel>strong{font-size:.87rem;color:#486353}
+#pairModes button{background:#ffcf77;border:1px solid #163f3420;padding:13px;width:100%;margin-top:12px;display:flex;align-items:center;text-align:left;gap:12px;border-radius:16px;box-shadow:0 3px #153d3526}
+#pairModes #coop{background:#cce9df}
+#pairModes img{width:18%;max-height:68px;object-fit:contain}
+#pairModes small{display:block;margin-top:5px;line-height:1.35}
+#duel p{font-size:.86rem;line-height:1.35;margin:10px 0}
+#duel .pair-info{font-size:.79rem;color:#486353}
+#duel #back{min-height:40px;margin:0}
+#pairQR{width:min(100%,330px);margin:auto;display:block;image-rendering:pixelated;border-radius:10px}
+#duel #pairQR[hidden]{display:none}
+#pairNote{color:#8e391f;font-weight:700}
+#pairBox h4{margin:8px 0}
+#joinPanel{border-top:1px solid #c6ccb1;margin-top:12px;padding-top:12px;font-weight:bold}
+#duel input,#duel button.primary-btn,#duel button.secondary-btn{margin-top:6px;min-height:43px}
+#otherScore,#watchScore{font-size:.81rem;font-weight:bold;display:grid;justify-items:center;gap:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#otherScore span,#watchScore span{display:flex;gap:3px}
+#otherScore img{width:18px}
+#watch{min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:30px}
+#watchScore{background:#fffaf0;border-radius:24px;padding:24px;font-size:clamp(1rem,5vw,1.9rem);box-shadow:var(--shadow);gap:14px}
+#watchScore img{width:42px}
+#watch button{min-height:44px}
+#gameScreen:has(#otherScore:not([hidden])) #pauseBtn{margin-left:0}
+@media(max-width:520px){
+ #gameScreen:has(#otherScore:not([hidden])) .brand{display:none}
+ #gameScreen:has(#otherScore:not([hidden])) #otherScore{display:flex;gap:8px}
+ #gameScreen:has(#livesArt i:nth-child(5)) #livesArt i{width:15px;height:15px}
+ #gameScreen:has(#livesArt i:nth-child(5)) #roundLabel{font-size:.73rem}
+ #menu:has(#duel:not([hidden])) .poster img{display:none}
+}

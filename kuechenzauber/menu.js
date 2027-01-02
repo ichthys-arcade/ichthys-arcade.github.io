@@ -1,9 +1,9 @@
-let mode='free',seed=1,state=1,remaining=60000,opponent=null
+let mode='free',seed=1,state=1
 function randomDraw(){
  state=(Math.imul(1664525,state)+1013904223)>>>0
  return state/4294967296
 }
-function points(){return correct*100+bonus+(timed()&&completed()===RECIPES.length?Math.floor(remaining/1000)*10:0)}
+function points(){return correct*100+bonus}
 function savedBest(){
  const value=Number(pref('survivalBest'))
  return Number.isSafeInteger(value)&&value>0?value:0
@@ -20,17 +20,24 @@ function hud(){
  }
  const meter=$('livesArt')
  if(meter.hidden!==(!hasLives()))meter.hidden=!hasLives()
- if(hasLives()&&meter.shownLives!==lives){
-  meter.shownLives=lives
-  meter.innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<lives?'life':'lost')+'" aria-hidden="true"></i>').join('')
+ if(hasLives()&&meter.shownLives!==lives+'/'+maxLives()){
+  meter.shownLives=lives+'/'+maxLives()
+  meter.innerHTML=Array.from({length:maxLives()},(_,i)=>'<i class="'+(i<lives?'life':'lost')+'" aria-hidden="true"></i>').join('')
   meter.setAttribute('role','img')
-  meter.setAttribute('aria-label',translate('Leben')+': '+lives+'/3')
+  meter.setAttribute('aria-label',translate('Leben')+': '+lives+'/'+maxLives())
  }
- const label=hasLives()?''+(correct*100+bonus)+translate(' Pkt.'):mode==='free'?translate('Freies Spiel · ')+(correct*100+bonus)+translate(' Pkt.'):Math.ceil(remaining/1000)+' s · '+(correct*100+bonus)+translate(' Pkt.')
+ const label=(hasLives()?'':translate('Freies Spiel · '))+points()+translate(' Pkt.')
+ if(mode==='versus')match?.publish()
  if($('roundLabel').textContent!==label)$('roundLabel').textContent=label
 }
-function screen(id){for(const key of ['choices','duel','challenge'])$(key).hidden=key!==id}
+function screen(id){for(const key of ['choices','duel'])$(key).hidden=key!==id}
 function home(){
+ match?.close()
+ match=null
+ $('otherScore').hidden=true
+ $('watch').hidden=true
+ $('startCooking').disabled=false
+ $('startCooking').textContent=translate('Runde starten')
  finished=true;holds.clear()
  $('gameScreen').hidden=true
  hidePrize()
@@ -38,7 +45,7 @@ function home(){
  for(const id of ['board','basket','recipes'])$(id).innerHTML=''
  $('garden').classList.remove('slow')
  $('menu').scrollTop=0
- for(const d of ['pause','endDialog','roundPreview'])if($(d).open)$(d).close()
+ for(const d of ['guide','pause','endDialog','roundPreview','remotePause'])if($(d).open)$(d).close()
  screen('choices');if(!$('menu').open)$('menu').showModal()
 }
 function updateTempo(){
@@ -51,7 +58,7 @@ $('tempo').oninput=()=>{
  updateTempo()
 }
 function begin(m,other=null){
- prepareAudio();mode=m;opponent=other
+ prepareAudio();mode=m
  $('tempoBox').hidden=m!=='free'
  if(m==='free'){$('tempo').value=String(practiceSpeed);updateTempo()}
  if(m==='solo'){best=Math.max(best,savedBest());roundBest=best}
@@ -64,13 +71,20 @@ function begin(m,other=null){
  resizeDrops(field.clientWidth)
  startRound()
  if(mode==='free'){schedulePlay();return}
- $('previewMode').textContent=timed()?translate('60 SEKUNDEN'):translate('ÜBERLEBEN · 3 LEBEN')
- $('previewRule').textContent=timed()?translate('Koche alle drei Gerichte vor Ablauf der Zeit.'):translate('Das Tempo steigt. Jede überzählige Zutat kostet ein Leben und landet im Korb. Socken sind sicher.')
+ $('previewMode').textContent=translate('ÜBERLEBEN · 3 LEBEN')
+ $('previewRule').textContent=translate('Das Tempo steigt. Jede überzählige Zutat kostet ein Leben und landet im Korb. Socken sind sicher.')
  if(activeGoal()){
   $('previewMode').textContent=selectedGoal.name+' · '+translate('3 Leben')
   $('previewRule').textContent=selectedGoal.desc+' '+$('previewRule').textContent
  }
  if(loveRun())$('previewRule').textContent=selectedGoal.desc
+ if(paired()){
+  $('previewMode').textContent=mode==='coop'?translate('Koop · 5 gemeinsame Leben'):translate('1v1 · Je 3 Leben')
+  $('previewRule').textContent=translate(mode==='coop'?'Tippt gemeinsam auf Zutaten. Ihr teilt euch Rezepte, Korb und Punkte.':'Gleiche Rezeptfolge, getrennte Punkte. Wenn beide ausgeschieden sind, gewinnt die höhere Punktzahl.')+' '+$('previewRule').textContent
+  $('startCooking').textContent=translate('Bereit')
+  $('otherScore').hidden=mode!=='versus'
+  match.paint()
+ }
  if(hasLives())$('previewRule').textContent+=' '+translate('Jedes verpasste Glas kostet ein Leben.')
  $('previewList').innerHTML=RECIPES.map(r=>
   '<article><img src="assets/'+r.id+'.png" alt=""><div><h3>'+r.title+'</h3>'+tier(r,true)+
@@ -81,35 +95,23 @@ function begin(m,other=null){
 }
 $('startCooking').onclick=()=>{
  if(!$('roundPreview').open)return
+ if(paired()){match.ready();return}
  $('roundPreview').close()
  last=performance.now()
  schedulePlay()
 }
 $('previewBack').onclick=home
 $('roundPreview').oncancel=e=>{e.preventDefault();home()}
-function parseInvite(value){
- try{
- const u=new URL(value)
- if(u.origin!==location.origin||u.pathname!==location.pathname)return null
- const match=/^#duel([12])=(\d{1,10})-(\d{1,4})$/.exec(u.hash)
- if(!match)return null
- const [,version,roundSeed,score]=match.map(Number)
- if(roundSeed>4294967295||score>COOKBOOK.map(r=>r.needs.length).sort((a,b)=>b-a).slice(0,3).reduce((sum,n)=>sum+100*n,600)+4*SOCK_BONUS||score%10)return null
- return {version,seed:roundSeed,score}
- }catch{return null}
-}
-function invite(other){
- if(!other){$('error').textContent=translate('Bitte füge einen gültigen Duell-Link ein.');return}
- screen('challenge');$('target').textContent=translate('Schaffst du mehr als ')+other.score+translate(' Punkte? Du hast 60 Sekunden und dieselbe Zutatenfolge.')
- $('accept').onclick=()=>begin('guest',other)
-}
 function result(){
- const score=points(),duel=mode==='host'||mode==='guest'
+ const score=points()
  $('recordResult').hidden=mode!=='solo'
- $('sharing').hidden=!duel
- $('shareStatus').textContent=''
- $('pass').hidden=mode!=='host'
- $('nextRound').textContent=duel?translate('Neues Duell'):translate('Noch eine Runde')
+ $('nextRound').textContent=translate('Noch eine Runde')
+ if(paired()){
+  $('nextRound').textContent=translate('Küchenduell')
+  $('endTitle').textContent=translate(mode==='coop'?'Keine Leben mehr!':score===match.other.score?'Unentschieden!':score>match.other.score?'Du gewinnst!':'Dein Gegenüber gewinnt!')
+  $('endText').textContent=score+translate(' Punkte')+(mode==='coop'?' · '+translate('Gerichte fertig')+' '+served:translate(' · Gegenseite: ')+match.other.score+translate(' Punkte'))
+  return
+ }
  if(activeGoal()){
   const won=lives>0&&selectedGoal.value()>=selectedGoal.limit
   $('endTitle').textContent=won?translate('Aufgabe geschafft!'):translate('Keine Leben mehr!')
@@ -124,47 +126,20 @@ function result(){
   $('endText').textContent=score+translate(' Punkte · ')+counted(served,' Gerichte · ')+counted(socksCaught,' Socken')
   return
  }
- if(mode==='free'){$('endText').textContent=translate('Alle drei Gerichte sind fertig!')+' '+score+translate(' Punkte')+translate(' · davon ')+bonus+translate(' Punkte Sockenbonus');return}
- if(!remaining)$('endTitle').textContent=translate('Zeit ist um!')
- $('endText').textContent=score+translate(' Punkte · ')+completed()+translate(' von ')+RECIPES.length+translate(' Gerichten · ')+Math.floor(remaining/1000)+translate(' s übrig')+(bonus?translate(' · davon ')+bonus+translate(' Punkte Sockenbonus'):'')
- if(opponent){
- $('endTitle').textContent=score===opponent.score?translate('Unentschieden!'):score>opponent.score?translate('Du gewinnst!'):translate('Dein Gegenüber gewinnt!')
- $('endText').textContent+=translate(' · Gegenseite: ')+opponent.score+translate(' Punkte')
- }
- if(!duel)return
- const url=new URL(location.pathname,location.origin)
- const version=opponent?.version??2
- url.hash='duel'+version+'='+seed+'-'+score
- $('link').value=url.href
- $('pass').onclick=()=>{ home();invite({seed,score,version}) }
- $('share').textContent=opponent?translate('Revanche teilen'):translate('Einladung teilen')
- $('share').onclick=async()=>{
- try{if(navigator.share){await navigator.share({title:translate('Küchenduell'),text:score+translate(' Punkte – schaffst du mehr?'),url:url.href});return}
- await navigator.clipboard.writeText(url.href);$('shareStatus').textContent=translate('Link kopiert.')
- }catch(e){if(e.name!=='AbortError'){$('link').select();$('shareStatus').textContent=translate('Bitte kopiere den markierten Link.')}}
- }
 }
 $('solo').onclick=()=>begin('solo')
 $('free').onclick=()=>begin('free')
-$('multi').onclick=()=>screen('duel')
-$('host').onclick=()=>begin('host')
-$('joinBtn').onclick=()=>invite(parseInvite($('joinUrl').value.trim()))
-$('back').onclick=$('decline').onclick=()=>screen('choices')
 $('home').onclick=$('quit').onclick=home
 $('menu').oncancel=e=>e.preventDefault()
-$('pauseBtn').onclick=()=>{if(!finished){suspendPlay();$('goalProgress').innerHTML=activeGoal()?'<div class="goal">'+goalCard(selectedGoal,true)+'</div>':'';$('pause').showModal()}}
-$('resume').onclick=()=>$('pause').close()
+$('pauseBtn').onclick=()=>{if(!finished){match?.pause(true);suspendPlay();$('goalProgress').innerHTML=activeGoal()?'<div class="goal">'+goalCard(selectedGoal,true)+'</div>':'';$('pause').showModal()}}
+$('resume').onclick=()=>{$('pause').close();match?.pause(false)}
+$('pause').oncancel=e=>{e.preventDefault();$('resume').onclick()}
 $('guideBtn').onclick=$('rules').onclick=()=>{
  $('guide').showModal()
  $('guide').scrollTop=0
 }
 $('closeGuide').onclick=$('okGuide').onclick=()=>$('guide').close()
-function route(){
- const other=parseInvite(location.href)
- if(other){home();invite(other);history.replaceState(null,'',location.pathname+location.search)}
-}
-initExtras();displayBest();renderAlbumCount();home();route()
-window.addEventListener('hashchange',()=>{if($('menu').open)route()})
+initExtras();displayBest();renderAlbumCount();home()
 $('cookbook').innerHTML=COOKBOOK.map(r=>
  '<li><strong>'+r.title+'</strong><div>'+r.needs.map(id=>
   '<span>'+itemArt(id)+ITEMS[id].name+'</span>'
