@@ -98,19 +98,24 @@ if(window.ResizeObserver){
  new window.ResizeObserver(([entry])=>{fieldHeight=entry.contentRect.height;resizeDrops(entry.contentRect.width)}).observe(field)
 }else window.onresize=()=>{fieldHeight=field.clientHeight;resizeDrops(field.clientWidth)}
 const glassNames=['Wasserglas','Weinglas','Cocktailglas','Glaskrug','Sektflöte']
-let glassBag=[]
+let glassBag=[],glassCount=0,heartDue=false,birdDue=false
 function renderBoard(){
- glassBag=[]
+ glassBag=[];glassCount=0;heartDue=birdDue=false
  drops=[];clock=next=turn=slow=0;deck=shuffle(board.filter(Boolean));$('board').innerHTML='';$('garden').classList.remove('slow')
 }
 const dropInterval=650,fallDuration=9*dropInterval
 function spawn(born=clock){
- // One glass per 39 drops. Follow every twentieth glass with a heart.
- const glassTurn=hasLives()&&turn%39===18
- const heartTurn=hasLives()&&turn%(39*20)===39*19+19
+ // Eleven glasses per 390 drops, spaced 35 or 36 slots apart.
+ const glassTurn=hasLives()&&((turn+18)*11)%390<11
+ const heartTurn=heartDue
+ heartDue=glassTurn&&++glassCount%20===0
+ // If a bonus shares a slot with Woodstock, let him follow it.
+ if(!loveRun()&&turn%32===7)birdDue=true
+ const birdTurn=birdDue&&!glassTurn&&!heartTurn
+ if(birdTurn)birdDue=false
  if(glassTurn&&!glassBag.length)glassBag=shuffle([0,1,2,3,4])
  const glass=glassTurn?glassBag.pop():null
- let id=heartTurn?'heart':glassTurn?'glass':!loveRun()&&turn%16===7?'bird':deck.pop()
+ let id=heartTurn?'heart':glassTurn?'glass':birdTurn?'bird':deck.pop()
  if(!id){deck=freshBoard();id=deck.pop()}
  const el=document.createElement('button'),lane=(turn++*3)%5
  el.className='drop';el.style.height=dropHeight+'px';el.style.left=(lane*20+10)+'%'
