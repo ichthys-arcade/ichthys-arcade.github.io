@@ -67,7 +67,7 @@ function accepts(slot,id){
  return RECIPES[slot]?.needs.includes(id)&&!found[slot].has(id)
 }
 function firstTray(id){return RECIPES.findIndex((_,slot)=>accepts(slot,id))}
-let lives=3,activeTime=0,streak=0,socksCaught=0
+let lives=3,activeTime=0,streak=0,heartsCaught=0,socksCaught=0
 const hasLives=()=>mode==='solo'||mode==='mission'
 const timed=()=>mode==='host'||mode==='guest'
 let practiceSpeed=1
@@ -79,7 +79,7 @@ function speed(){
  const maximum=mode==='solo'?4:3.5
  return .9+(maximum-.9)*progress*(2-progress)
 }
-function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'));render();hud();}
+function startRound(){newMedal=false;hidePrize();$('award').hidden=true;lives=3;activeTime=streak=heartsCaught=socksCaught=0;setSky();round++;holds.clear();state=seed;RECIPES=loveRun()?Array(3).fill(COOKBOOK.find(r=>r.id==='pierogi')):shuffle(COOKBOOK).slice(0,3);remaining=60000;last=performance.now();$('resetBtn').hidden=mode!=='free';board=freshBoard();renderBoard();found=RECIPES.map(()=>new Set());served=0;basket=[];correct=0;bonus=0;finished=false;recent=[];endPending=false;$('roundLabel').textContent=translate('REZEPT-RUNDE ')+round;$('subtitle').textContent=translate('Ziehe die Zutaten aufs Tablett oder tippe sie an.');setStatus(hasLives()?translate('Fange alle Gläser!'):translate('Fange Woodstock für Zeitlupe!'));render();hud();}
 function completed(){return served}
 function full(){return basket.length>=5}
 function setStatus(t,bad=false,lostLife=false){
@@ -180,8 +180,14 @@ function take(d,slot){
   removeDrop(d)
   const healed=lives<3
   if(healed)lives++
+  if(activeGoal()?.id==='hearts'){
+   heartsCaught++
+   updateTasks()
+   render()
+  }
   hud()
   sound(healed)
+  if(endPending){showEnd();return}
   setStatus(healed?translate('Ein Leben zurück!'):translate('Alle Leben voll!'))
   return
  }

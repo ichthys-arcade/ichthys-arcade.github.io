@@ -188,3 +188,9 @@ html, body, body * { touch-action: manipulation; }
 #albumGrid button.album-card>*{pointer-events:none;-webkit-user-drag:none}
 #albumGrid button.album-card:active{background:#ffefc9;border-color:#c69142}
 #albumGrid button.album-card:focus-visible{outline:3px solid #34765c;outline-offset:2px}
+.menu-tools{display:flex;align-items:center;justify-content:center;gap:16px;margin:15px auto 4px;flex-wrap:wrap}
+#menu .menu-tools #guideBtn{margin:0}
+#shareGame{display:inline-flex;align-items:center;gap:6px;border-radius:20px;border:1px solid #9dbdaa;color:#174839;background:#e2f0df;padding:7px 14px;font-weight:700;font-size:.88rem;box-shadow:0 2px #b6c8ae}
+#shareGame img{width:22px;height:22px}
+#gameShareNotice{font-size:.84rem}
+#gameShareLink[hidden]{display:none}

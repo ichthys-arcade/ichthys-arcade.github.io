@@ -39,7 +39,7 @@ function mount(img){
  parent.querySelector('canvas,.delivery')?.remove()
  img.onload=null
  const original=img.src
- const asset=({toast:'toast',applecake:'applecake',tiramisu:'tiramisu',love:'love',perfect:'perfect',ten:'ten',sandwich:'peek',sacher:'sacher',zapiekanka:'zapiekanka',carbonara:'carbonara',pancake:'pancake',waffles:'waffles',fondue:'fondue',ragu:'ragu',pierogi:'dumplings',schlipfkrapfen:'tyrol',pizza:'delivery',chefs:'stir',halloween:'magic',socks:'laundry',agnes:'cookies',burger:'snack'})[original.split('/').pop().split('.')[0]]
+ const asset=({toast:'toast',applecake:'applecake',tiramisu:'tiramisu',hearts:'hearts',love:'love',perfect:'perfect',ten:'ten',sandwich:'peek',sacher:'sacher',zapiekanka:'zapiekanka',carbonara:'carbonara',pancake:'pancake',waffles:'waffles',fondue:'fondue',ragu:'ragu',pierogi:'dumplings',schlipfkrapfen:'tyrol',pizza:'delivery',chefs:'stir',halloween:'magic',socks:'laundry',agnes:'cookies',burger:'snack'})[original.split('/').pop().split('.')[0]]
  if(asset&&parent.matches('button.album-card')){
   albumReplay(parent,img,'assets/'+asset+'.svg')
   return

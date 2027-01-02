@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="530" viewBox="0 0 420 530">
+<style>
+@media(prefers-reduced-motion:no-preference){
+.beat{transform-origin:210px 285px;animation:pulse 1.12s 3 ease-in-out}
+.head{transform-origin:304px 174px;animation:nod 1.12s 3 ease-in-out}
+.eyes{transform-origin:281px 94px;animation:blink 1.6s 2}
+.bird{transform-origin:119px 232px;animation:hop 1.12s 3 ease-in-out}
+.ear{transform-origin:371px 80px;animation:flop 1.12s 3 ease-in-out}
+.foot{transform-origin:249px 224px;animation:kick 1.12s 3 ease-in-out}
+.kiss{animation:float 1.12s 3 ease-out;transform-origin:155px 154px}
+@keyframes pulse{0%,55%,100%{transform:scale(1)}15%{transform:scale(1.035)}35%{transform:scale(1.013)}}
+@keyframes nod{0%,100%{transform:rotate(0)}40%,62%{transform:rotate(-9deg)}}
+@keyframes blink{0%,36%,46%,100%{transform:scaleY(1)}41%{transform:scaleY(.08)}}
+@keyframes hop{0%,20%,80%,100%{transform:translateY(0)}48%{transform:translateY(-21px) rotate(7deg)}}
+@keyframes flop{50%{transform:rotate(-8deg)}}
+@keyframes kick{0%,100%{transform:rotate(-14deg)}45%{transform:rotate(3deg)}}
+@keyframes float{0%,20%{opacity:0;transform:scale(.3)}45%{opacity:1}100%{opacity:0;transform:translate(24px,-67px) scale(1.1)}}
+}
+</style>
+<g stroke="#312128" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="#fffdf7">
+<g class="beat">
+<path d="M209 282C167 192 22 209 23 322C22 410 129 453 214 515C291 454 396 418 395 317C394 211 263 194 209 282Z" stroke="#fffdf7" stroke-width="13"/>
+<path fill="#fa2335" d="M209 282C167 192 22 209 23 322C22 410 129 453 214 515C291 454 396 418 395 317C394 211 263 194 209 282Z"/>
+<path fill="#d51732" stroke="none" d="M74 406Q141 463 214 505C296 441 382 418 389 311C362 398 291 427 211 477Q135 444 74 406Z"/>
+<path stroke="#ff9896" stroke-width="11" fill="none" d="M48 324Q47 289 72 271M90 260L98 257"/>
+<path d="M316 227Q356 220 389 234L339 244Z"/>
+<path d="M298 167L278 193Q250 207 260 231Q277 253 327 238Q365 235 355 214Q351 207 339 214L317 169Z"/>
+<path d="M319 188Q333 204 328 222M350 216Q345 228 332 227" fill="none"/>
+<g class="head">
+<path d="M298 180Q297 163 275 166C218 173 189 157 192 119C196 81 225 56 269 61Q286 61 288 43C312 -8 375 19 389 77C403 134 380 160 343 152Q322 151 316 179Z"/>
+<path d="M285 55L272 52M314 48L319 51" fill="none" stroke-width="3"/>
+<path class="ear" fill="#242234" d="M374 72C353 77 342 140 351 158C361 181 391 156 392 123Q393 83 374 72Z"/>
+<g class="eyes" fill="#242132" stroke="none"><ellipse cx="273" cy="94" rx="4.6" ry="8" transform="rotate(-16 273 94)"/><ellipse cx="289" cy="93" rx="4.6" ry="8" transform="rotate(-16 289 93)"/></g>
+<ellipse cx="244" cy="121" rx="15" ry="8" fill="#1e2030" stroke="none"/><ellipse cx="239" cy="119" rx="4" ry="2.5" stroke="none"/>
+<path fill="none" d="M216 157Q237 167 250 154" stroke-width="3"/>
+</g>
+<path d="M293 174Q308 179 322 172L325 181Q310 189 292 182Z" fill="#e4303b"/>
+<g class="foot" transform="rotate(-14 249 224)"><ellipse cx="249" cy="224" rx="31" ry="36"/><path d="M230 206L230 241M242 196V252M255 195V252M267 203V245" stroke-width="3"/></g>
+<g transform="rotate(9 306 221)"><ellipse cx="306" cy="221" rx="29" ry="36"/><path d="M288 202V239M300 193V249M313 193V249M324 202V239" stroke-width="3"/></g>
+<g class="bird" fill="#ffdf29" stroke-width="4">
+<path d="M106 219L72 211L82 231L111 226Q132 234 144 217L131 202Z"/>
+<path d="M99 218L101 205L85 207L97 195L79 188L94 185L84 169L101 176Q98 161 110 151L114 171C138 153 165 166 151 181Q133 193 129 205L140 218Q119 232 99 218Z"/>
+<ellipse cx="124" cy="181" rx="3" ry="6" stroke="none" fill="#312128"/>
+<path fill="none" d="M106 208Q118 202 122 215M134 193Q124 199 118 194"/>
+<path d="M118 225Q116 205 127 211L133 228ZM139 225Q148 202 158 208L146 229Z"/>
+</g>
+</g>
+<g opacity="0" class="kiss"><path fill="#ff6d79" stroke-width="3" d="M164 140C148 121 132 147 165 164C199 138 172 125 164 140Z"/></g>
+</g></svg>

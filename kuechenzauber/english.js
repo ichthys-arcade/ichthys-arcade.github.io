@@ -1,4 +1,9 @@
 const words={
+ "Voller Liebe":"Full of Love",
+ "Fange drei Herzen in einer Runde. Auch bei vollen Leben zählt jedes Herz. Nach je 20 Gläsern erscheint eines.":"Catch three hearts in one round. Hearts count even at full health. One appears after every 20 glasses.",
+ "Teilen":"Share",
+ "Spiellink":"Game link",
+ "1.10 · 02.01.2027 · Spiel teilen und die Herausforderung „Voller Liebe“ meistern":"1.10 · 2 Jan 2027 · Share the game and complete the Full of Love challenge",
  "1.9.2 · 02.01.2027 · Woodstock fällt halb so oft, Gläser 10 % häufiger.":"1.9.2 · 2 Jan 2027 · Woodstock falls half as often and glasses 10% more often.",
  "1.9.1 · 02.01.2027 · Sticker durch Tippen auf die ganze Karte erneut abspielen":"1.9.1 · 2 Jan 2027 · Tap anywhere on a card to replay the sticker",
  "1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen":"1.9 · 2 Jan 2027 · Fewer glasses, slower acceleration and hearts to restore lives",
@@ -74,7 +79,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.9.2": "Unofficial fan project · 1.9.2",
+ "Inoffizielles Fanprojekt · 1.10": "Unofficial fan project · 1.10",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",

@@ -38,6 +38,7 @@ function puff(){
  }
 }
 const goals=[
+ {id:'hearts',name:translate('Voller Liebe'),desc:translate('Fange drei Herzen in einer Runde. Auch bei vollen Leben zählt jedes Herz. Nach je 20 Gläsern erscheint eines.'),limit:3,value:()=>heartsCaught},
  {id:'love',name:'Pierogi Love',desc:translate('Koche drei Portionen Pierogi bei hohem Tempo. Fange nur Zwiebeln, Kartoffeln, Topfen und Mehl sowie alle Gläser.'),limit:3,value:()=>served},
  {id:'perfect',name:translate('Fehlerfrei'),desc:translate('Koche drei Gerichte in Folge ohne Fehlgriff. Socken zählen nicht als Fehler.'),limit:3,value:()=>streak},
  {id:'ten',name:translate('Sockenjäger'),desc:translate('Sammle zehn Socken in einer Runde. Leeren setzt den Zähler nicht zurück.'),limit:10,value:()=>socksCaught}

@@ -12,7 +12,7 @@ document.getElementById('language').onchange=e=>{
 }
 document.getElementById('erase').onclick=()=>{
  if(!confirm(useEnglish?'Delete stickers, badges, survival record and settings for Küchenzauber on this device?':'Sticker, Abzeichen, Überlebensrekord und Einstellungen für Küchenzauber auf diesem Gerät löschen?'))return
- try{for(const key of ['lang','audio','survivalBest','perfect','ten','love','album.v1'])localStorage.removeItem('kuechenzauber.'+key)}catch{}
+ try{for(const key of ['lang','audio','survivalBest','perfect','ten','love','hearts','album.v1'])localStorage.removeItem('kuechenzauber.'+key)}catch{}
  if(location.search||location.hash)location.replace(location.pathname);else location.reload()
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})

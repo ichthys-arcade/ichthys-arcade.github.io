@@ -158,3 +158,24 @@ function route(){
 initExtras();displayBest();renderAlbumCount();home();route()
 window.addEventListener('hashchange',()=>{if($('menu').open)route()})
 $('cookbook').innerHTML=COOKBOOK.map(r=>'<li><strong>'+r.title+'</strong> · '+r.needs.map(id=>ITEMS[id].name).join(', ')+'</li>').join('')
+
+$('shareGame').onclick=async()=>{
+ const url='https://ichthys-arcade.github.io/kuechenzauber/'
+ const note=$('gameShareNotice'),input=$('gameShareLink')
+ note.textContent=''
+ input.hidden=true
+ if(navigator.share){
+  try{await navigator.share({title:'Küchenzauber',url});return}
+  catch(error){if(error.name==='AbortError')return}
+ }
+ try{
+  await navigator.clipboard.writeText(url)
+  note.textContent=translate('Link kopiert.')
+ }catch{
+  input.value=url
+  input.hidden=false
+  input.focus()
+  input.select()
+  note.textContent=translate('Bitte kopiere den markierten Link.')
+ }
+}
