@@ -1,19 +1,19 @@
-const words={
- "Schließen":"Close",
- "1.10.1 · 02.01.2027 · Faire Duelle, kompaktere Tabletts und ein bebildertes Rezeptbuch":"1.10.1 · 2 Jan 2027 · Fairer duels, compact trays and an illustrated cookbook",
- "Voller Liebe":"Full of Love",
- "Fange drei Herzen in einer Runde. Auch bei vollen Leben zählt jedes Herz. Nach je 20 Gläsern erscheint eines.":"Catch three hearts in one round. Hearts count even at full health. One appears after every 20 glasses.",
- "Teilen":"Share",
- "Spiellink":"Game link",
- "1.10 · 02.01.2027 · Spiel teilen und die Herausforderung „Voller Liebe“ meistern":"1.10 · 2 Jan 2027 · Share the game and complete the Full of Love challenge",
- "1.9.2 · 02.01.2027 · Woodstock fällt halb so oft, Gläser 10 % häufiger.":"1.9.2 · 2 Jan 2027 · Woodstock falls half as often and glasses 10% more often.",
- "1.9.1 · 02.01.2027 · Sticker durch Tippen auf die ganze Karte erneut abspielen":"1.9.1 · 2 Jan 2027 · Tap anywhere on a card to replay the sticker",
- "1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen":"1.9 · 2 Jan 2027 · Fewer glasses, slower acceleration and hearts to restore lives",
- "Herz fangen":"Catch heart",
- "Ein Leben zurück!":"One life restored!",
- "Alle Leben voll!":"Full lives!",
- "Tempo":"Speed",
- "1.8 · 01.01.2027 · Freies Tempo und schnelleres Überleben":"1.8 · 1 Jan 2027 · Adjustable Free Play speed and faster Survival",
+const englishWords={
+ "Schließen": "Close",
+ "1.10.1 · 02.01.2027 · Faire Duelle, kompaktere Tabletts und ein bebildertes Rezeptbuch": "1.10.1 · 2 Jan 2027 · Fairer duels, compact trays and an illustrated cookbook",
+ "Voller Liebe": "Full of Love",
+ "Fange drei Herzen in einer Runde. Auch bei vollen Leben zählt jedes Herz. Nach je 20 Gläsern erscheint eines.": "Catch three hearts in one round. Hearts count even at full health. One appears after every 20 glasses.",
+ "Teilen": "Share",
+ "Spiellink": "Game link",
+ "1.10 · 02.01.2027 · Spiel teilen und die Herausforderung „Voller Liebe“ meistern": "1.10 · 2 Jan 2027 · Share the game and complete the Full of Love challenge",
+ "1.9.2 · 02.01.2027 · Woodstock fällt halb so oft, Gläser 10 % häufiger.": "1.9.2 · 2 Jan 2027 · Woodstock falls half as often and glasses 10% more often.",
+ "1.9.1 · 02.01.2027 · Sticker durch Tippen auf die ganze Karte erneut abspielen": "1.9.1 · 2 Jan 2027 · Tap anywhere on a card to replay the sticker",
+ "1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen": "1.9 · 2 Jan 2027 · Fewer glasses, slower acceleration and hearts to restore lives",
+ "Herz fangen": "Catch heart",
+ "Ein Leben zurück!": "One life restored!",
+ "Alle Leben voll!": "Full lives!",
+ "Tempo": "Speed",
+ "1.8 · 01.01.2027 · Freies Tempo und schnelleres Überleben": "1.8 · 1 Jan 2027 · Adjustable Free Play speed and faster Survival",
  "Toastbrot": "Toast bread",
  "Schinken": "Ham",
  "Kaffee": "Coffee",
@@ -26,10 +26,9 @@ const words={
  "Rekord": "High score",
  "Neuer Rekord!": "New high score!",
  "Üben ohne Stickerfreischaltung": "Practice without unlocking stickers",
- "1.7 · 01.01.2027 · Überlebensrekord, drei neue Rezepte und freies Üben ohne Freischaltungen": "1.7 · 1 Jan 2027 · Survival high score, three new recipes and practice without unlocks"
-,
- "1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.":"1.6.2 · 1 Jan 2027 · Sock alert now counts as a bonus only.",
- "1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen":"1.6.1 · 1 Jan 2027 · Translucent glasses without frames",
+ "1.7 · 01.01.2027 · Überlebensrekord, drei neue Rezepte und freies Üben ohne Freischaltungen": "1.7 · 1 Jan 2027 · Survival high score, three new recipes and practice without unlocks",
+ "1.6.2 · 01.01.2027 · Sockenalarm zählt nur noch als Bonus.": "1.6.2 · 1 Jan 2027 · Sock alert now counts as a bonus only.",
+ "1.6.1 · 01.01.2027 · Transparente Gläser ohne Rahmen": "1.6.1 · 1 Jan 2027 · Translucent glasses without frames",
  "Wasserglas": "Tumbler",
  "Weinglas": "Wine glass",
  "Cocktailglas": "Cocktail glass",
@@ -42,29 +41,27 @@ const words={
  "Jedes verpasste Glas kostet ein Leben.": "Each missed glass costs one life.",
  "Koche drei Portionen Pierogi bei hohem Tempo. Fange nur Zwiebeln, Kartoffeln, Topfen und Mehl sowie alle Gläser.": "Make three servings of pierogi at high speed. Catch only onions, potatoes, quark and flour, plus every glass.",
  "1.6 · 01.01.2027 · Pierogi Love und fünf zerbrechliche Gläser": "1.6 · 1 Jan 2027 · Pierogi Love and five breakable glasses",
- "Bei Überleben und allen Herausforderungen fallen auch Gläser. Tippe jedes Glas an, bevor es ganz unten verschwindet. Sonst verlierst du ein Leben. Nach jeweils 20 Gläsern fällt ein Herz. Es gibt dir ein Leben zurück, wenn du weniger als drei hast. Gläser und Herzen brauchen keinen Platz im Korb.": "Glasses fall in Survival and all challenges. Tap each glass before it leaves the bottom of the field or lose a life. A heart falls after every 20 glasses. It restores one life if you have fewer than three. Glasses and hearts take no space in the basket."
-,
- "Rezepte":"Recipes",
- "Neues Abzeichen freigeschaltet!":"New badge unlocked!",
- "Deine Abzeichen findest du im Stickeralbum unter Herausforderungen.":"Find your badges under Challenges in the sticker album.",
- "1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!":"1.5 · 1 Jan 2027 · Album section for badges and Sock alert!",
-
- "Aufgabe wählen · 3 Leben":"Choose a goal · 3 lives",
- "AUFGABE WÄHLEN":"CHOOSE A GOAL",
- "3 Leben":"3 lives",
- "Aufgabe geschafft!":"Challenge complete!",
- "Erneut versuchen":"Try again",
- "Noch einmal spielen":"Play again",
- "Herausforderungen spielen sich wie Überleben. Wähle eine Aufgabe. Du gewinnst sofort, wenn du sie erfüllst. Verlierst du alle drei Leben, endet die Runde.":"Challenges use Survival rules. Pick a goal. You win as soon as you reach it. Losing all three lives ends the round.",
- "1.4 · 01.01.2027 · Herausforderungen als eigener Spielmodus":"1.4 · 1 Jan 2027 · Dedicated challenge mode",
- "Schnittlauch":"Chives",
- "1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.":"1.3 · 1 Jan 2027 · Pierogi and Schlipfkrapfen now have separate recipes and stickers.",
- "1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen":"1.2.1 · 1 Jan 2027 · Double-tap zoom disabled",
- " im Korb · −1 Leben":" in basket · −1 life",
- "1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff":"1.2 · 1 Jan 2027 · Survival: One life per mistake",
- "1.1 · 01.01.2027 · Neue handgezeichnete Symbole":"1.1 · 1 Jan 2027 · New hand-drawn icons",
- "Leben":"Lives",
- "Fertig":"Complete",
+ "Bei Überleben und allen Herausforderungen fallen auch Gläser. Tippe jedes Glas an, bevor es ganz unten verschwindet. Sonst verlierst du ein Leben. Nach jeweils 20 Gläsern fällt ein Herz. Es gibt dir ein Leben zurück, wenn du weniger als drei hast. Gläser und Herzen brauchen keinen Platz im Korb.": "Glasses fall in Survival and all challenges. Tap each glass before it leaves the bottom of the field or lose a life. A heart falls after every 20 glasses. It restores one life if you have fewer than three. Glasses and hearts take no space in the basket.",
+ "Rezepte": "Recipes",
+ "Neues Abzeichen freigeschaltet!": "New badge unlocked!",
+ "Deine Abzeichen findest du im Stickeralbum unter Herausforderungen.": "Find your badges under Challenges in the sticker album.",
+ "1.5 · 01.01.2027 · Eigene Albumseite für Abzeichen und Sockenalarm!": "1.5 · 1 Jan 2027 · Album section for badges and Sock alert!",
+ "Aufgabe wählen · 3 Leben": "Choose a goal · 3 lives",
+ "AUFGABE WÄHLEN": "CHOOSE A GOAL",
+ "3 Leben": "3 lives",
+ "Aufgabe geschafft!": "Challenge complete!",
+ "Erneut versuchen": "Try again",
+ "Noch einmal spielen": "Play again",
+ "Herausforderungen spielen sich wie Überleben. Wähle eine Aufgabe. Du gewinnst sofort, wenn du sie erfüllst. Verlierst du alle drei Leben, endet die Runde.": "Challenges use Survival rules. Pick a goal. You win as soon as you reach it. Losing all three lives ends the round.",
+ "1.4 · 01.01.2027 · Herausforderungen als eigener Spielmodus": "1.4 · 1 Jan 2027 · Dedicated challenge mode",
+ "Schnittlauch": "Chives",
+ "1.3 · 01.01.2027 · Pierogi und Schlipfkrapfen sind jetzt zwei Rezepte mit eigenen Stickern.": "1.3 · 1 Jan 2027 · Pierogi and Schlipfkrapfen now have separate recipes and stickers.",
+ "1.2.1 · 01.01.2027 · Kein Zoom beim Doppeltippen": "1.2.1 · 1 Jan 2027 · Double-tap zoom disabled",
+ " im Korb · −1 Leben": " in basket · −1 life",
+ "1.2 · 01.01.2027 · Überleben: Ein Leben pro Fehlgriff": "1.2 · 1 Jan 2027 · Survival: One life per mistake",
+ "1.1 · 01.01.2027 · Neue handgezeichnete Symbole": "1.1 · 1 Jan 2027 · New hand-drawn icons",
+ "Leben": "Lives",
+ "Fertig": "Complete",
  "Küchenzauber – Snoopy & Woodstock": "Küchenzauber – Snoopy & Woodstock",
  "SNOOPY & WOODSTOCK": "SNOOPY & WOODSTOCK",
  "Küchenzauber": "Küchenzauber",
@@ -81,7 +78,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.10.1": "Unofficial fan project · 1.10.1",
+ "Inoffizielles Fanprojekt · 1.11": "Unofficial fan project · 1.11",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",
@@ -183,7 +180,6 @@ const words={
  "Belgische Waffeln": "Belgian waffles",
  "Käsefondue": "Cheese fondue",
  "Pizza-Party": "Pizza party",
-
  "Leicht": "Easy",
  "Mittel": "Medium",
  "Schwer": "Hard",
@@ -256,19 +252,15 @@ const words={
  " – erneut abspielen": " – replay",
  "REZEPT-RUNDE ": "RECIPE ROUND ",
  "Ziehe die Zutaten aufs Tablett oder tippe sie an.": "Drag ingredients to a tray or tap them.",
- "Fünf Socken bringen 250 Punkte. Einen gemischten Korb musst du selbst leeren.": "Five socks earn 250 points. Empty mixed baskets manually."
+ "Fünf Socken bringen 250 Punkte. Einen gemischten Korb musst du selbst leeren.": "Five socks earn 250 points. Empty mixed baskets manually.",
+ "1.11 · 02.01.2027 · Polnisch als dritte Sprache": "1.11 · 2 Jan 2027 · Polish added as a third language",
+ "Polski": "Polski",
+ "Butter": "Butter",
+ "Baguette": "Baguette",
+ "Orange": "Orange",
+ "Sachertorte": "Sachertorte",
+ "Pancake": "Pancake",
+ "Gourmet": "Gourmet",
+ "Sticker, Abzeichen, Überlebensrekord und Einstellungen für Küchenzauber auf diesem Gerät löschen?": "Delete stickers, badges, survival record and settings for Küchenzauber on this device?",
+ "Zutaten sammeln, Gerichte kochen und Sticker entdecken.": "Collect ingredients, cook dishes and discover stickers."
 }
-if(useEnglish){
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
- while(walker.nextNode()){
-  const n=walker.currentNode,k=n.data.trim()
-  if(Object.hasOwn(words,k))n.data=n.data.replace(k,words[k])
- }
- for(const el of document.querySelectorAll('[alt],[aria-label],[placeholder]')){
-  for(const a of ['alt','aria-label','placeholder']){
-   const v=el.getAttribute(a)
-   if(v && Object.hasOwn(words,v))el.setAttribute(a,words[v])
-  }
- }
-}
-function translate(key){return useEnglish?words[key]||key:key}

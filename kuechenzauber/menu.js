@@ -42,7 +42,7 @@ function home(){
  screen('choices');if(!$('menu').open)$('menu').showModal()
 }
 function updateTempo(){
- const text=practiceSpeed.toLocaleString(useEnglish?'en':'de')+'×'
+ const text=practiceSpeed.toLocaleString(language)+'×'
  $('tempoValue').textContent=text
  $('tempo').setAttribute('aria-valuetext',text)
 }
@@ -121,10 +121,10 @@ function result(){
  if(mode==='solo'){
   $('recordResult').textContent=(score>roundBest&&score===best?translate('Neuer Rekord!'):translate('Rekord'))+' · '+best+translate(' Pkt.')
   $('endTitle').textContent=translate('Keine Leben mehr!')
-  $('endText').textContent=score+translate(' Punkte · ')+served+translate(' Gerichte · ')+socksCaught+translate(' Socken')
+  $('endText').textContent=score+translate(' Punkte · ')+counted(served,' Gerichte · ')+counted(socksCaught,' Socken')
   return
  }
- if(mode==='free'){$('endText').textContent='Alle Gerichte fertig! '+score+' Punkte · davon '+bonus+' Sockenbonus';return}
+ if(mode==='free'){$('endText').textContent=translate('Alle drei Gerichte sind fertig!')+' '+score+translate(' Punkte')+translate(' · davon ')+bonus+translate(' Punkte Sockenbonus');return}
  if(!remaining)$('endTitle').textContent=translate('Zeit ist um!')
  $('endText').textContent=score+translate(' Punkte · ')+completed()+translate(' von ')+RECIPES.length+translate(' Gerichten · ')+Math.floor(remaining/1000)+translate(' s übrig')+(bonus?translate(' · davon ')+bonus+translate(' Punkte Sockenbonus'):'')
  if(opponent){

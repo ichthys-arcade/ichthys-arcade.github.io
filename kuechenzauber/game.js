@@ -2,8 +2,8 @@
 
 const ITEMS={
  toastbread:{name:translate('Toastbrot')},ham:{name:translate('Schinken')},coffee:{name:translate('Kaffee')},mascarpone:{name:'Mascarpone'},ladyfingers:{name:translate('Biskotten')},cocoa:{name:translate('Kakao')},apple:{name:translate('Apfel')},cinnamon:{name:translate('Zimt')},
- chives:{name:translate('Schnittlauch')},egg:{name:translate('Ei')},butter:{name:'Butter'},milk:{name:translate('Milch')},sugar:{name:translate('Zucker')},bread:{name:'Baguette'},pasta:{name:translate('Nudeln')},bacon:{name:translate('Speck')},pepper:{name:translate('Pfeffer')},meat:{name:translate('Faschiertes')},garlic:{name:translate('Knoblauch')},yeast:{name:translate('Hefe')},ketchup:{name:'Ketchup'},
- walnut:{name:translate('Walnuss')},lemon:{name:translate('Zitrone')},jam:{name:translate('Marmelade')},orange:{name:'Orange'},vanilla:{name:translate('Vanille')},peanut:{name:translate('Erdnuss')},chocolate:{name:translate('Schokolade')},
+ chives:{name:translate('Schnittlauch')},egg:{name:translate('Ei')},butter:{name:translate('Butter')},milk:{name:translate('Milch')},sugar:{name:translate('Zucker')},bread:{name:translate('Baguette')},pasta:{name:translate('Nudeln')},bacon:{name:translate('Speck')},pepper:{name:translate('Pfeffer')},meat:{name:translate('Faschiertes')},garlic:{name:translate('Knoblauch')},yeast:{name:translate('Hefe')},ketchup:{name:'Ketchup'},
+ walnut:{name:translate('Walnuss')},lemon:{name:translate('Zitrone')},jam:{name:translate('Marmelade')},orange:{name:translate('Orange')},vanilla:{name:translate('Vanille')},peanut:{name:translate('Erdnuss')},chocolate:{name:translate('Schokolade')},
  flour:{name:translate('Mehl')},mushroom:{name:translate('Pilz')},broccoli:{name:translate('Brokkoli')},
  tomato:{name:translate('Tomate')},cheese:{name:translate('Käse')},salami:{name:'Salami'},onion:{name:translate('Zwiebel')},potato:{name:translate('Kartoffel')},curd:{name:translate('Topfen')},pumpkin:{name:translate('Kürbis')},spider:{name:translate('Spinne')},sock:{name:translate('Socke')},carrot:{name:translate('Karotte')}
 };
@@ -14,10 +14,10 @@ const COOKBOOK=[
  {id:'pierogi',title:'Pierogi',color:'#f5e5c9',needs:['onion','potato','curd','flour'],reward:'Pierogi',desc:'Zwiebeln, Kartoffeln, Topfen und Mehl – fertig sind die kleinen Lieblinge!'},
  {id:'halloween',title:translate('Halloween-Brühe'),color:'#e4ddf2',needs:['pumpkin','spider','carrot','mushroom','broccoli'],reward:translate('Hexenküche'),desc:'Snoopy und Woodstock haben einen magischen Kessel gebraut.'},
  {id:'agnes',title:translate('Agnes Kekse'),color:'#ffe0c0',needs:['walnut','lemon','jam','orange','vanilla','peanut','chocolate','flour','egg'],reward:translate('Agnes Kekse'),desc:'Sieben Sorten in einer Dose!'},
- {id:'sacher',title:'Sachertorte',reward:'Sachertorte',color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
+ {id:'sacher',title:translate('Sachertorte'),reward:translate('Sachertorte'),color:'#ffe6b9',needs:['chocolate', 'flour', 'butter', 'sugar', 'egg', 'jam']},
  {id:'zapiekanka',title:'Zapiekanka',reward:'Zapiekanka',color:'#ffe6b9',needs:['bread', 'mushroom', 'cheese', 'ketchup']},
  {id:'carbonara',title:'Carbonara',reward:'Carbonara',color:'#ffe6b9',needs:['pasta', 'egg', 'bacon', 'cheese', 'pepper']},
- {id:'pancake',title:'Pancake',reward:'Pancake',color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter']},
+ {id:'pancake',title:translate('Pancake'),reward:translate('Pancake'),color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter']},
  {id:'waffles',title:translate('Belgische Waffeln'),reward:translate('Belgische Waffeln'),color:'#ffe6b9',needs:['flour', 'milk', 'egg', 'butter', 'sugar', 'yeast', 'vanilla']},
  {id:'fondue',title:translate('Käsefondue'),reward:translate('Käsefondue'),color:'#ffe6b9',needs:['cheese', 'bread', 'garlic']},
  {id:'ragu',title:'Pasta al Ragù',reward:'Pasta al Ragù',color:'#ffe6b9',needs:['pasta', 'meat', 'tomato', 'carrot', 'onion', 'garlic']},
@@ -28,7 +28,7 @@ const COOKBOOK=[
 ];
 function difficulty(n){
  if(!Number.isInteger(n)||n<3||n>9)throw new RangeError('Rezepte brauchen 3 bis 9 Zutaten')
- return [translate('Leicht'),translate('Mittel'),translate('Schwer'),translate('Profi'),translate('Meister'),translate('Legende'),'Gourmet'][n-3]
+ return [translate('Leicht'),translate('Mittel'),translate('Schwer'),translate('Profi'),translate('Meister'),translate('Legende'),translate('Gourmet')][n-3]
 }
 for(const {needs} of COOKBOOK){
  difficulty(needs.length)
@@ -37,7 +37,7 @@ for(const {needs} of COOKBOOK){
 function tier(r,detail=false){
  if(!r.needs)return ''
  const n=r.needs.length
- return '<b class="tier level-'+n+'">'+difficulty(n)+(detail?' · '+n+translate(' Zutaten'):'')+'</b>'
+ return '<b class="tier level-'+n+'">'+difficulty(n)+(detail?' · '+counted(n,' Zutaten'):'')+'</b>'
 }
 const SOCK_BONUS=250
 const SOCKS={id:'socks',title:translate('Sockenalarm!'),reward:translate('Sockenalarm!'),desc:translate('5 Socken im Korb · +250 Punkte')}
@@ -374,7 +374,7 @@ function showEnd(){
  picture.alt=badge?selectedGoal.name:final?.r.reward||translate('Die beiden Köche')
  $('finalNew').textContent=[badge&&newMedal?translate('Neues Abzeichen freigeschaltet!'):'',final?.fresh?translate('Neuer Sticker freigeschaltet!'):''].filter(Boolean).join(' ')
  hidePrize()
- $('endTitle').textContent='Bon appétit!';$('endText').textContent=translate('Alle drei Gerichte sind fertig!');result();$('endDialog').showModal();endPending=false;}
+ $('endTitle').textContent=translate('Bon appétit!');$('endText').textContent=translate('Alle drei Gerichte sind fertig!');result();$('endDialog').showModal();endPending=false;}
 let albumSummary=''
 function openAlbum(challenges=false){
  const recipes=COOKBOOK.map(r=>({...r,known:album.has(r.id),src:'assets/'+r.id+'.png'}))
