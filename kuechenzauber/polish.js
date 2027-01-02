@@ -78,7 +78,7 @@ const polishWords={
  "Fülle alle drei Tabletts.": "Zapełnij wszystkie trzy tace.",
  "Woodstocks Tipp": "Rada Woodstocka",
  "Sammle fünf Socken für den Bonus!": "Zbierz pięć skarpetek, aby zdobyć premię!",
- "Inoffizielles Fanprojekt · 1.12": "Nieoficjalny projekt fanowski · 1.12",
+ "Inoffizielles Fanprojekt · 1.12.1": "Nieoficjalny projekt fanowski · 1.12.1",
  "Neue Runde": "Nowa runda",
  "DEINE SAMMLUNG": "TWOJA KOLEKCJA",
  "Stickeralbum": "Album z naklejkami",
@@ -302,5 +302,10 @@ const polishWords={
  "Runde verlassen": "Opuść rundę",
  "Für das Küchenduell braucht ihr zwei Geräte im selben WLAN. Wählt 1v1 oder Koop. Öffnet die Einladung auf dem zweiten Gerät und sendet den Antwortlink zurück. Alternativ scannt ihr beide Codes nacheinander mit der Kamera. Bei offenen Spielseiten im selben Browser wird die Antwort automatisch übergeben. Sonst fügt ihr sie im ersten Fenster ein. Tippt beide auf „Bereit“.": "Do pojedynku potrzebujecie dwóch urządzeń w tej samej sieci Wi-Fi. Wybierzcie 1v1 lub współpracę. Otwórzcie zaproszenie na drugim urządzeniu i odeślijcie link z odpowiedzią. Możecie też kolejno zeskanować oba kody aparatem. W tej samej przeglądarce odpowiedź trafi automatycznie do otwartej karty gry. W innym przypadku wklejcie ją w pierwszym oknie. Oboje wybierzcie „Gotowe”.",
  "Im 1v1 spielt ihr mit je drei Leben. Nach dem Ausscheiden siehst du nur noch die Leben und Punkte der anderen Person. Erst wenn beide ausgeschieden sind, entscheidet die Punktzahl. Im Koop teilt ihr fünf Leben, einen Korb und ein Spielfeld. Jede Zutat zählt nur einmal. Beide Modi folgen den Überlebensregeln.": "W 1v1 macie po trzy życia. Po utracie ostatniego życia widzisz tylko życia i punkty przeciwnika. Wynik rozstrzyga się po odpadnięciu obu osób. We współpracy macie pięć wspólnych żyć, jeden koszyk i jedną planszę. Każdy składnik liczy się raz. Oba tryby działają na zasadach przetrwania.",
- "Fange Woodstock für fünf Sekunden Zeitlupe. Jede passende Zutat zählt 100 Punkte.": "Złap Woodstocka, aby na pięć sekund spowolnić grę. Każdy pasujący składnik daje 100 punktów."
+ "Fange Woodstock für fünf Sekunden Zeitlupe. Jede passende Zutat zählt 100 Punkte.": "Złap Woodstocka, aby na pięć sekund spowolnić grę. Każdy pasujący składnik daje 100 punktów.",
+ "1.12.1 · 02.01.2027 · Verbindungsaufbau und Hinweise zum lokalen Netzwerk verbessert": "1.12.1 · 02.01.2027 · Ulepszone łączenie i komunikaty o sieci lokalnej",
+ "Dieser Browser unterstützt keine direkten WebRTC-Verbindungen.": "Ta przeglądarka nie obsługuje bezpośrednich połączeń WebRTC.",
+ "Der Browser meldet keine lokale Netzwerkadresse. Prüfe den Zugriff auf das lokale Netzwerk oder probiere einen anderen Browser im selben WLAN.": "Przeglądarka nie udostępniła adresu lokalnego. Sprawdź dostęp do sieci lokalnej lub spróbuj innej przeglądarki w tej samej sieci Wi-Fi.",
+ "Die Verbindungsdaten sind nicht kompatibel. Nutzt auf beiden Geräten die aktuelle Version.": "Niezgodne dane połączenia. Użyjcie najnowszej wersji gry na obu urządzeniach.",
+ "Der Browser konnte die Verbindung nicht vorbereiten. Öffne das Spiel direkt im Browser.": "Nie udało się przygotować połączenia. Otwórz grę bezpośrednio w przeglądarce."
 }

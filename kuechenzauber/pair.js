@@ -4,9 +4,10 @@
 function linkFor(desc,kind,token,seed){
  const lines=desc.sdp.split(/\r?\n/)
  const attr=name=>lines.find(l=>l.startsWith('a='+name+':'))?.slice(name.length+3)
- const candidates=lines.filter(l=>l.startsWith('a=candidate:')).map(l=>l.split(' '))
+ const candidates=lines.filter(l=>l.startsWith('a=candidate:')).map(l=>l.trim().split(/\s+/))
   .filter(c=>c[2].toLowerCase()==='udp'&&c[7]==='host')
   .map(c=>[c[4],Number(c[5]),Number(c[3])]).slice(0,8)
+ if(!candidates.length)throw Error('no local candidates')
  const data=[desc.type,kind,token,seed,attr('mid'),attr('ice-ufrag'),attr('ice-pwd'),
   attr('fingerprint')?.split(' ')[1].replaceAll(':',''),attr('setup'),Number(attr('sctp-port')),candidates]
  const hash=btoa(JSON.stringify(data)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
@@ -47,14 +48,20 @@ function drawCode(url){
  g.fillStyle='#102f29'
  for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(qr.isDark(r,j))g.fillRect((j+4)*scale,(r+4)*scale,scale,scale)
 }
-function gather(pc){
+// Some browsers report candidates in events before updating localDescription.
+function gather(pc,ice){
+
  return new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>done(),5000)
   function done(){
    clearTimeout(timer)
    pc.onicegatheringstatechange=null
-   if(pc.localDescription?.sdp.includes('a=candidate:'))resolve(pc.localDescription)
-   else reject(Error('no local candidates'))
+   pc.onicecandidate=null
+   const desc=pc.localDescription
+   if(!desc)return reject(Error('no local candidates'))
+   const lines=new Set(desc.sdp.trim().split(/\r?\n/))
+   for(const candidate of ice)lines.add('a='+candidate)
+   resolve({type:desc.type,sdp:[...lines].join('\r\n')})
   }
   pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')done()}
   if(pc.iceGatheringState==='complete')done()
@@ -118,10 +125,12 @@ async function connect(kind,invite){
  $('pairModes').hidden=$('joinPanel').hidden=true
  $('language').disabled=true
  say('Verbindung wird vorbereitet …')
- if(!window.RTCPeerConnection){lobby(failed);return}
- let r
+ if(!window.RTCPeerConnection){lobby('Dieser Browser unterstützt keine direkten WebRTC-Verbindungen.');return}
+ let r,stage='setup'
  try{
   const pc=new RTCPeerConnection({iceServers:[]})
+  const ice=new Set()
+  pc.onicecandidate=e=>{if(e.candidate?.candidate)ice.add(e.candidate.candidate)}
   const random=crypto.getRandomValues(new Uint32Array(4))
   r=room={pc,kind,host:!invite,seed:invite?.seed??random[0],token:invite?.token??Array.from(random.slice(1),n=>n.toString(16).padStart(8,'0')).join('')}
   timeout(r,180000)
@@ -134,7 +143,8 @@ async function connect(kind,invite){
    wire(r,pc.createDataChannel('kz3'))
    await pc.setLocalDescription(await pc.createOffer())
   }
-  const desc=await gather(pc)
+  const desc=await gather(pc,ice)
+  stage='encode'
   if(room!==r||match)return
   const link=linkFor(desc,kind,r.token,r.seed)
   $('outLink').value=link
@@ -147,7 +157,12 @@ async function connect(kind,invite){
   $('pairQR').hidden=false
   try{drawCode(link)}catch{$('pairQR').hidden=true}
   say(invite?'Warte auf die Verbindung …':'Warte auf die Antwort …')
- }catch{if(room===r||!r)lobby(failed)}
+ }catch(error){
+  if(r&&room!==r)return
+  if(error.message==='no local candidates')lobby('Der Browser meldet keine lokale Netzwerkadresse. Prüfe den Zugriff auf das lokale Netzwerk oder probiere einen anderen Browser im selben WLAN.')
+  else if(stage==='encode'||error.name==='OperationError')lobby('Die Verbindungsdaten sind nicht kompatibel. Nutzt auf beiden Geräten die aktuelle Version.')
+  else lobby('Der Browser konnte die Verbindung nicht vorbereiten. Öffne das Spiel direkt im Browser.')
+ }
 }
 async function answer(info){
  const r=room

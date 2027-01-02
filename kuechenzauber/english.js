@@ -78,7 +78,7 @@ const englishWords={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.12": "Unofficial fan project · 1.12",
+ "Inoffizielles Fanprojekt · 1.12.1": "Unofficial fan project · 1.12.1",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",
@@ -302,5 +302,10 @@ const englishWords={
  "Runde verlassen": "Leave round",
  "Für das Küchenduell braucht ihr zwei Geräte im selben WLAN. Wählt 1v1 oder Koop. Öffnet die Einladung auf dem zweiten Gerät und sendet den Antwortlink zurück. Alternativ scannt ihr beide Codes nacheinander mit der Kamera. Bei offenen Spielseiten im selben Browser wird die Antwort automatisch übergeben. Sonst fügt ihr sie im ersten Fenster ein. Tippt beide auf „Bereit“.": "For Kitchen duel, use two devices on the same Wi-Fi. Choose 1v1 or co-op. Open the invitation on the second device and send the reply link back. Alternatively, scan each code in turn with your camera. The reply transfers automatically between open tabs in the same browser. Otherwise paste it in the first window. Both players tap Ready.",
  "Im 1v1 spielt ihr mit je drei Leben. Nach dem Ausscheiden siehst du nur noch die Leben und Punkte der anderen Person. Erst wenn beide ausgeschieden sind, entscheidet die Punktzahl. Im Koop teilt ihr fünf Leben, einen Korb und ein Spielfeld. Jede Zutat zählt nur einmal. Beide Modi folgen den Überlebensregeln.": "In 1v1 you each have three lives. Once out, you see only your opponent’s lives and score. Scores decide the winner when both are out. In co-op you share five lives, one basket and one field. Each ingredient counts once. Both modes use Survival rules.",
- "Fange Woodstock für fünf Sekunden Zeitlupe. Jede passende Zutat zählt 100 Punkte.": "Catch Woodstock for five seconds of slow motion. Each matching ingredient earns 100 points."
+ "Fange Woodstock für fünf Sekunden Zeitlupe. Jede passende Zutat zählt 100 Punkte.": "Catch Woodstock for five seconds of slow motion. Each matching ingredient earns 100 points.",
+ "1.12.1 · 02.01.2027 · Verbindungsaufbau und Hinweise zum lokalen Netzwerk verbessert": "1.12.1 · 2 Jan 2027 · Improved pairing and local network messages",
+ "Dieser Browser unterstützt keine direkten WebRTC-Verbindungen.": "This browser does not support direct WebRTC connections.",
+ "Der Browser meldet keine lokale Netzwerkadresse. Prüfe den Zugriff auf das lokale Netzwerk oder probiere einen anderen Browser im selben WLAN.": "The browser returned no local network address. Check local network access or try another browser on the same Wi-Fi.",
+ "Die Verbindungsdaten sind nicht kompatibel. Nutzt auf beiden Geräten die aktuelle Version.": "Incompatible connection data. Use the latest version on both devices.",
+ "Der Browser konnte die Verbindung nicht vorbereiten. Öffne das Spiel direkt im Browser.": "Could not prepare the connection. Open the game directly in your browser."
 }
