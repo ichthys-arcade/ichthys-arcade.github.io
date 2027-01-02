@@ -183,3 +183,8 @@ html, body, body * { touch-action: manipulation; }
 #tempoValue{font-variant-numeric:tabular-nums;background:#ffdd93;border-radius:8px;padding:1px 5px}
 #tempo{width:100%;min-width:0;height:26px;margin:0;accent-color:#287052;cursor:pointer;touch-action:pan-y}
 @media(max-width:370px){#gameScreen header:has(#tempoBox:not([hidden])) h1{font-size:.98rem}#tempoBox label{font-size:.7rem}#tempoBox{padding:0 2px}}
+
+#albumGrid button.album-card{appearance:none;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer}
+#albumGrid button.album-card>*{pointer-events:none;-webkit-user-drag:none}
+#albumGrid button.album-card:active{background:#ffefc9;border-color:#c69142}
+#albumGrid button.album-card:focus-visible{outline:3px solid #34765c;outline-offset:2px}

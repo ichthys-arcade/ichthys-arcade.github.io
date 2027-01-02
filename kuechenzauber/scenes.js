@@ -1,6 +1,38 @@
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const {sin,cos,PI}=Math
+// A native button handles taps, scrolling and keyboard activation. A unique
+// image resource starts each SVG timeline at zero even with the offline cache.
+function albumReplay(card,img,path){
+ let source,revision=0
+ const original=img.src
+ card.onclick=async()=>{
+  const current=++revision
+  try{
+   source??=fetch(path).then(response=>{
+    if(!response.ok)throw Error('Sticker unavailable')
+    return response.text()
+   })
+   const svg=await source
+   if(current!==revision||!card.isConnected)return
+   const content=reduce.matches?svg.replace('@media(prefers-reduced-motion:no-preference)','@media all'):svg
+   const url=URL.createObjectURL(new Blob([content],{type:'image/svg+xml'}))
+   const next=new Image()
+   next.alt=''
+   next.draggable=false
+   next.onload=()=>{
+    if(current===revision&&card.isConnected){img.replaceWith(next);img=next}
+    URL.revokeObjectURL(url)
+   }
+   next.onerror=()=>URL.revokeObjectURL(url)
+   next.src=url
+  }catch{
+   source=null
+   if(current===revision&&card.isConnected)img.src=path+'?run='+Date.now()
+  }
+ }
+ if(!reduce.matches&&original!==new URL(path,document.baseURI).href)img.src=path
+}
 function mount(img){
  if(!img)return
  const parent=img.parentElement
@@ -8,6 +40,10 @@ function mount(img){
  img.onload=null
  const original=img.src
  const asset=({toast:'toast',applecake:'applecake',tiramisu:'tiramisu',love:'love',perfect:'perfect',ten:'ten',sandwich:'peek',sacher:'sacher',zapiekanka:'zapiekanka',carbonara:'carbonara',pancake:'pancake',waffles:'waffles',fondue:'fondue',ragu:'ragu',pierogi:'dumplings',schlipfkrapfen:'tyrol',pizza:'delivery',chefs:'stir',halloween:'magic',socks:'laundry',agnes:'cookies',burger:'snack'})[original.split('/').pop().split('.')[0]]
+ if(asset&&parent.matches('button.album-card')){
+  albumReplay(parent,img,'assets/'+asset+'.svg')
+  return
+ }
  if(asset&&!reduce.matches){
  img.hidden=false;img.style.display=''
  const movie=new Image()

@@ -1,4 +1,5 @@
 const words={
+ "1.9.1 · 02.01.2027 · Sticker durch Tippen auf die ganze Karte erneut abspielen":"1.9.1 · 2 Jan 2027 · Tap anywhere on a card to replay the sticker",
  "1.9 · 02.01.2027 · Weniger Gläser, mehr Zeit zum Aufwärmen und Herzen zum Auffüllen":"1.9 · 2 Jan 2027 · Fewer glasses, slower acceleration and hearts to restore lives",
  "Herz fangen":"Catch heart",
  "Ein Leben zurück!":"One life restored!",
@@ -72,7 +73,7 @@ const words={
  "Fülle alle drei Tabletts.": "Fill all three trays.",
  "Woodstocks Tipp": "Woodstock’s tip",
  "Sammle fünf Socken für den Bonus!": "Collect five socks for a bonus!",
- "Inoffizielles Fanprojekt · 1.9": "Unofficial fan project · 1.9",
+ "Inoffizielles Fanprojekt · 1.9.1": "Unofficial fan project · 1.9.1",
  "Neue Runde": "New round",
  "DEINE SAMMLUNG": "YOUR COLLECTION",
  "Stickeralbum": "Sticker album",

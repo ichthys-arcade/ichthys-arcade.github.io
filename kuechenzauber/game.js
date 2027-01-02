@@ -307,8 +307,9 @@ function openAlbum(challenges=false){
  $('search').value=''
  $('albumGrid').innerHTML=entries.sort((a,b)=>Number(b.known)-Number(a.known)).map(r=>{
   const ingredients=(r.needs||[]).map(id=>ITEMS[id].name).join(' · ')
-  const art=r.known?'<img src="'+r.src+'" alt="'+r.reward+'">':'<div class="locked-art" aria-hidden="true"></div>'
-  return '<div class="album-card">'+art+'<strong>'+(r.known?r.reward:r.title)+'</strong><span>'+(r.needs&&!r.known?translate('Noch gesperrt'):ingredients||r.desc)+'</span>'+tier(r,true)+'</div>'
+  const art=r.known?'<img src="'+r.src+'" alt="" draggable="false">':'<div class="locked-art" aria-hidden="true"></div>'
+  const card=r.known?'<button type="button" class="album-card" aria-label="'+r.reward+translate(' – erneut abspielen')+'">':'<div class="album-card">'
+  return card+art+'<strong>'+(r.known?r.reward:r.title)+'</strong><span>'+(r.needs&&!r.known?translate('Noch gesperrt'):ingredients||r.desc)+'</span>'+tier(r,true)+(r.known?'</button>':'</div>')
  }).join('')
  if(!$('albumDialog').open)$('albumDialog').showModal()
  $('albumDialog').scrollTop=0
